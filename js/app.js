@@ -216,9 +216,9 @@
   /* ---------- Chips ---------- */
   function renderChips(counts) {
     const all = [{ id: "todos", nome: "Todos" }, ...D.categorias.filter((c) => servicos.some((s) => s.categoria === c.id))];
-    if (FISC) all.push({ id: FISC.id, nome: FISC.chipName(lang) });
+    if (FISC) all.splice(1, 0, { id: FISC.id, nome: FISC.chipName(lang) });
     $("#chips").innerHTML = all.map((c) => `
-      <button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">
+      <button class="chip${c.id === FISC?.id ? " chip-fisc" : ""}" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">
         ${esc(c.id === "todos" || c.id === FISC?.id ? c.nome : categoryName(c.id))}<span class="n">${counts[c.id] || 0}</span>
       </button>`).join("");
   }
@@ -244,7 +244,7 @@
         ${icon(s.icone)}<span>${highlight(s.nome, toks)}</span><b>${s.tel.length <= 3 ? s.tel : icon("arrow")}</b>
       </button>`).join("") || `<button type="button" data-sos>${t("Não encontrou? Abrir SOS", "¿No lo encuentras? Abrir SOS")}</button>`;
     $("#empty").hidden = n > 0;
-    $("#grid").innerHTML = list.map((s, i) => {
+    $("#grid").innerHTML = (FISC && !state.q && state.cat === "todos" ? FISC.banner(lang) : "") + list.map((s, i) => {
       const cat = categoryName(s.categoria);
       const num = telFmt(s);
       return `

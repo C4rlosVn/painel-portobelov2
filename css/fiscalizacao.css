@@ -3,31 +3,64 @@
    Usa a paleta, a tipografia e os componentes de styles.css.
    ========================================================= */
 
-/* ---------- Aba no menu ---------- */
-.nav-links .nav-fisc { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
-.nav-links .nav-fisc::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cultura); flex: none; }
+/* ---------- Aba no menu: primeira e em destaque ---------- */
+.nav-links .nav-fisc { display: inline-flex; align-items: center; gap: 7px; background: var(--cultura-deep); color: #fff; font-weight: 700; }
+.nav-links .nav-fisc:hover { background: var(--ink); color: #fff; }
+.nav-links .nav-fisc::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sol); flex: none; }
 
-/* ---------- ABRIR CHAMADO na página inicial ---------- */
+/* ---------- Bloco ABRIR CHAMADO na página inicial ---------- */
 .fisc-cta {
-  margin-top: 16px;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
-  padding: 12px 12px 12px 14px; border-radius: 20px;
-  background: var(--paper); color: var(--ink); text-decoration: none;
-  border: 1.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  position: relative; overflow: hidden; margin-top: 18px;
+  padding: 20px 20px 18px; border-radius: var(--r-lg);
+  background: var(--ink); color: #fff; box-shadow: 0 5px 0 var(--cultura-deep);
+  animation: fadeUp .5s var(--ease) .1s both;
 }
-.fisc-cta:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
-.fisc-cta:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
-.fisc-cta-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--cultura); color: #fff; }
-.fisc-cta-ico .ico { width: 24px; height: 24px; }
-.fisc-cta-body { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
-.fisc-cta-body strong { font-size: 17px; letter-spacing: -.01em; }
-.fisc-cta-body span { font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+.fisc-cta-art { position: absolute; right: -36px; top: -40px; width: 150px; opacity: .9; pointer-events: none; }
+.fisc-cta > :not(.fisc-cta-art) { position: relative; }
+.fisc-cta-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sol); }
+.fisc-cta-kicker .ico { width: 18px; height: 18px; }
+.fisc-cta h2 { margin: 8px 0 4px; max-width: 78%; font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; color: #fff; }
+.fisc-cta-text { max-width: 78%; font-size: 15px; color: rgba(255, 255, 255, .82); }
 .fisc-cta-btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px;
-  background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .04em; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 56px; padding: 0 26px; border: 0; border-radius: 999px;
+  background: var(--cultura-deep); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 17px; letter-spacing: .05em; white-space: nowrap;
+  box-shadow: 0 4px 0 #8f2410; transition: transform .15s, box-shadow .15s, background .2s;
 }
-.fisc-cta-btn .ico { width: 18px; height: 18px; }
+.fisc-cta .fisc-cta-btn { margin-top: 16px; width: 100%; }
+.fisc-cta-btn:hover { background: #c23a15; transform: translateY(-1px); box-shadow: 0 5px 0 #8f2410; }
+.fisc-cta-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f2410; }
+.fisc-cta-btn .ico { width: 20px; height: 20px; }
+.fisc-cta-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fisc-cta-quick:empty { display: none; }
+.fisc-quick-btn {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px;
+  border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .07);
+  color: #fff; font-size: 14.5px; font-weight: 600; transition: background .15s, border-color .15s;
+}
+.fisc-quick-btn:hover { background: rgba(255, 255, 255, .16); border-color: #fff; }
+.fisc-quick-btn .ico { width: 18px; height: 18px; color: var(--sol); }
+.fisc-quick-more { border-style: dashed; }
+.fisc-quick-more .ico { color: #fff; }
+
+/* ---------- Filtro Fiscalização ---------- */
+.chip.chip-fisc { border-color: var(--cultura-deep); color: var(--cultura-deep); font-weight: 700; }
+.chip.chip-fisc .n { background: var(--cultura-deep); color: #fff; }
+.chip.chip-fisc[aria-pressed="true"] { background: var(--cultura-deep); color: #fff; }
+.chip.chip-fisc[aria-pressed="true"] .n { background: #fff; color: var(--cultura-deep); }
+
+/* ---------- Faixa na lista "Todos" ---------- */
+.fisc-banner {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 24px; border-radius: var(--r-lg); background: var(--ink); color: #fff;
+  box-shadow: 0 5px 0 var(--cultura-deep); animation: fadeUp .45s var(--ease) both;
+}
+.fisc-banner .fisc-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--sol); }
+.fisc-banner .fisc-kicker .ico { width: 17px; height: 17px; }
+.fisc-banner h3 { margin: 6px 0 4px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.fisc-banner p:last-child { font-size: 15px; color: rgba(255, 255, 255, .82); max-width: 640px; }
+.fisc-banner .fisc-cta-btn { flex: none; }
 
 /* ---------- Botão SOS (mesmo vermelho do SOS do topo) ---------- */
 .fisc-sos-btn {
@@ -203,10 +236,14 @@
   .fisc-intro { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (max-width: 640px) {
-  .fisc-cta { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 12px; border-radius: 18px; }
-  .fisc-cta-ico { width: 40px; height: 40px; border-radius: 12px; }
-  .fisc-cta-body strong { font-size: 16px; }
-  .fisc-cta-btn { grid-column: 1 / -1; justify-content: center; height: 50px; font-size: 16px; }
+  .fisc-cta { padding: 18px 16px 16px; border-radius: var(--r); }
+  .fisc-cta-art { width: 116px; right: -30px; top: -34px; }
+  .fisc-cta h2 { font-size: 23px; max-width: 85%; }
+  .fisc-cta-text { max-width: 100%; font-size: 14.5px; }
+  .fisc-quick-btn { flex: 1 1 calc(50% - 4px); justify-content: flex-start; padding: 0 12px; font-size: 14.5px; }
+  .fisc-quick-more { justify-content: center; flex-basis: 100%; }
+  .fisc-banner { flex-direction: column; align-items: stretch; padding: 18px 16px; border-radius: var(--r); }
+  .fisc-banner h3 { font-size: 21px; }
   .fisc-intro { padding: 18px 16px; border-radius: var(--r); }
   .fisc-sos-mini { flex-wrap: wrap; }
   .fisc-sos-mini p { flex: 1 1 200px; }
@@ -221,4 +258,8 @@
   .fisc-urgent .fisc-sos-btn { flex: 1 1 100%; }
   .fisc-preview-actions { grid-template-columns: 1fr; }
   .fisc-msg { min-height: 260px; font-size: 15px; }
+}
+@media (max-width: 360px) {
+  .fisc-cta-art { display: none; }
+  .fisc-cta h2 { max-width: 100%; }
 }

@@ -76,15 +76,22 @@ test("Fiscalização de Praias", async (t) => {
     assert.equal(await page.locator("#grid [data-open]:is(button)").count(), 19, "contatos existentes continuam");
     const chip = page.locator('.chip[data-cat="fiscalizacao"]');
     assert.match(await chip.textContent(), /Fiscalização\s*9/);
-    await page.click(".fisc-cta");
+    await page.click(".fisc-cta .fisc-cta-btn");
     await page.waitForFunction(() => document.querySelector('.chip[data-cat="fiscalizacao"]').getAttribute("aria-pressed") === "true");
     assert.equal(await page.locator("#fiscIntroTitle").textContent(), "O que está acontecendo?");
     assert.equal(await page.locator(".fisc-card").count(), 9);
-    assert.equal(await page.locator("[data-fisc-open]").count(), 9);
+    assert.equal(await page.locator("#grid [data-fisc-open]").count(), 9);
     const chipsTop = await page.locator("#chips").evaluate((el) => el.getBoundingClientRect().top);
     assert.ok(chipsTop >= 0 && chipsTop < 200, "leva até os filtros");
     await page.click('.chip[data-cat="todos"]');
     assert.equal(await page.locator("#grid [data-open]:is(button)").count(), 19);
+    assert.equal(await page.locator("#grid .fisc-banner").count(), 1, "faixa da fiscalização na lista");
+    assert.equal(await page.locator(".nav-links a").first().getAttribute("href"), "#fiscalizacao", "primeira aba do menu");
+    assert.equal(await page.locator("#chips .chip").nth(1).getAttribute("data-cat"), "fiscalizacao", "filtro logo após Todos");
+    // Atalho do bloco inicial abre a janela direto no assunto.
+    await page.click('#fiscQuick [data-fisc-open="som"]');
+    assert.match(await page.locator("#fiscSheetTitle").textContent(), /Som/);
+    await page.click("#fiscSheetClose");
     await chip.click();
   });
 
@@ -192,7 +199,7 @@ test("Fiscalização de Praias", async (t) => {
 
   await t.test("sem WhatsApp confirmado e com GPS recusado", async () => {
     const p = await newPage({ geo: false, contatos: (js) => js.replace(/ativo: true/g, "ativo: false") });
-    await p.click(".fisc-cta");
+    await p.click(".fisc-cta .fisc-cta-btn");
     assert.match(await p.locator(".fisc-card-contact").first().textContent(), /Contato a confirmar/);
     await p.click('[data-fisc-open="som"]');
     assert.match(await p.locator(".fisc-sheet-org").textContent(), /contato a confirmar/);

@@ -117,6 +117,36 @@
       ${cats.map(cardHTML).join("")}`;
   }
 
+  // Atalhos do bloco ABRIR CHAMADO e da faixa na lista de contatos.
+  const ATALHOS = [
+    ["som", "Som alto", "Música alta"],
+    ["fogo", "Churrasco", "Parrilla"],
+    ["comercio", "Comércio", "Comercio"],
+    ["veiculos", "Veículos", "Vehículos"],
+  ];
+  function atalhos() {
+    return ATALHOS.map(([id, pt, es]) => {
+      const cat = catById(id);
+      return cat ? `<button type="button" class="fisc-quick-btn" data-fisc-open="${id}" aria-haspopup="dialog">${icon(cat.icone)}<span>${t(pt, es)}</span></button>` : "";
+    }).join("") + `<button type="button" class="fisc-quick-btn fisc-quick-more" data-fisc-go>${t(`Mais ${optCount - ATALHOS.length}`, `${optCount - ATALHOS.length} más`)}${icon("arrow")}</button>`;
+  }
+  function renderAtalhos() {
+    const box = $("#fiscQuick");
+    if (box) box.innerHTML = atalhos();
+  }
+  function banner(l) {
+    lang = l === "es" ? "es" : "pt";
+    return `
+      <article class="fisc-banner">
+        <div class="fisc-banner-copy">
+          <p class="fisc-kicker">${icon("megaphone")}${t("Fiscalização de Praias", "Fiscalización de Playas")}</p>
+          <h3>${t("Viu algo irregular na praia?", "¿Viste algo irregular en la playa?")}</h3>
+          <p>${t("Som alto, churrasco, comércio, veículos, lixo e outras situações. Prepare o aviso e envie pelo WhatsApp.", "Música alta, parrillas, comercio, vehículos, basura y otras situaciones. Prepara el aviso y envíalo por WhatsApp.")}</p>
+        </div>
+        <button type="button" class="fisc-cta-btn" data-fisc-go>${t("ABRIR CHAMADO", "ABRIR SOLICITUD")}${icon("arrow")}</button>
+      </article>`;
+  }
+
   // Interface usada pelo app.js para o filtro "Fiscalização".
   window.PB_FISC = {
     id: "fiscalizacao",
@@ -124,6 +154,7 @@
     chipName: (l) => (l === "es" ? "Fiscalización" : "Fiscalização"),
     countText: (l) => (l === "es" ? `${optCount} tipos de situación` : `${optCount} tipos de ocorrência`),
     cards,
+    banner,
   };
 
   /* =========================================================
@@ -596,12 +627,14 @@
     const m = h.match(/^#f=([\w-]+)/);
     if (m && catById(m[1])) { goFisc(false); open(m[1]); }
   }
+  renderAtalhos();
   window.addEventListener("hashchange", fromHash);
   document.addEventListener("DOMContentLoaded", fromHash);
 
   // Troca de idioma: o app.js já redesenhou a grade; aqui só a janela aberta.
   document.addEventListener("pb:lang", (e) => {
     lang = e.detail === "es" ? "es" : "pt";
+    renderAtalhos();
     if (sheet.open) render();
   });
 })();

@@ -29,11 +29,11 @@
         <span class="brand-sub"><span data-es="Guía de verano">Guia de verão</span><br />Porto Belo · SC</span>
       </a>
       <div class="nav-links">
+        <a href="#fiscalizacao" class="nav-fisc" data-fisc-go><span data-es="Fiscalización de Playas">Fiscalização de Praias</span></a>
         <a href="#contatos" data-spy="contatos"><span data-es="Contactos">Contatos</span></a>
         <a href="#praias" data-spy="praias"><span data-es="Playas y mar">Praias e mar</span></a>
         <a href="#eventos" data-spy="eventos">Eventos</a>
         <a href="#dicas" data-spy="dicas"><span data-es="Consejos de seguridad">Dicas e segurança</span></a>
-        <a href="#fiscalizacao" class="nav-fisc" data-fisc-go><span data-es="Fiscalización de Playas">Fiscalização de Praias</span></a>
       </div>
       <div class="languages" role="group" aria-label="Idioma">
         <button type="button" lang="pt-BR" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
@@ -73,14 +73,14 @@
           <h2 id="quickTitle" data-es="Emergencias en la playa">Emergências na praia</h2>
           <div id="beachSOS" class="quick-grid"></div>
         </section>
-        <a class="fisc-cta" href="#fiscalizacao" data-fisc-go>
-          <span class="fisc-cta-ico" aria-hidden="true"><svg class="ico"><use href="#i-megaphone" /></svg></span>
-          <span class="fisc-cta-body">
-            <strong data-es="¿Viste algo irregular en la playa?">Viu algo irregular na praia?</strong>
-            <span data-es="Prepara un aviso a la fiscalización en menos de un minuto.">Prepare um aviso para a fiscalização em menos de um minuto.</span>
-          </span>
-          <span class="fisc-cta-btn"><span data-es="ABRIR SOLICITUD">ABRIR CHAMADO</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-        </a>
+        <section class="fisc-cta" aria-labelledby="fiscCtaTitle">
+          <img class="fisc-cta-art" src="assets/marca/sol.svg" alt="" aria-hidden="true" />
+          <p class="fisc-cta-kicker"><svg class="ico" aria-hidden="true"><use href="#i-megaphone" /></svg><span data-es="Fiscalización de Playas">Fiscalização de Praias</span></p>
+          <h2 id="fiscCtaTitle" data-es="¿Viste algo irregular en la playa?">Viu algo irregular na praia?</h2>
+          <p class="fisc-cta-text" data-es="Prepara el aviso y envíalo por WhatsApp a la fiscalización en menos de un minuto.">Prepare o aviso e envie pelo WhatsApp para a fiscalização em menos de um minuto.</p>
+          <a class="fisc-cta-btn" href="#fiscalizacao" data-fisc-go><span data-es="ABRIR SOLICITUD">ABRIR CHAMADO</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          <div class="fisc-cta-quick" id="fiscQuick"></div>
+        </section>
         <a class="all-link" href="#contatos"><span data-es="Ver todos los contactos">Ver todos os contatos</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
 
