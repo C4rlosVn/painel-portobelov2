@@ -14,6 +14,8 @@
   const pad = (n) => String(n).padStart(2, "0");
 
   const servicos = D.servicos.filter((s) => s.ativo && s.tel);
+  // Filtro extra "Fiscalização" (js/fiscalizacao.js). Sem ele, o painel funciona como antes.
+  const FISC = window.PB_FISC || null;
   const categoryName = (id) => {
     const name = D.categorias.find((c) => c.id === id)?.nome || "";
     return t(name, ES.categorias[id] || name);
@@ -214,16 +216,24 @@
   /* ---------- Chips ---------- */
   function renderChips(counts) {
     const all = [{ id: "todos", nome: "Todos" }, ...D.categorias.filter((c) => servicos.some((s) => s.categoria === c.id))];
+    if (FISC) all.push({ id: FISC.id, nome: FISC.chipName(lang) });
     $("#chips").innerHTML = all.map((c) => `
       <button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">
-        ${esc(c.id === "todos" ? c.nome : categoryName(c.id))}<span class="n">${counts[c.id] || 0}</span>
+        ${esc(c.id === "todos" || c.id === FISC?.id ? c.nome : categoryName(c.id))}<span class="n">${counts[c.id] || 0}</span>
       </button>`).join("");
   }
 
   /* ---------- Cards ---------- */
   function renderGrid() {
     const { list, counts, toks } = results();
+    if (FISC) counts[FISC.id] = FISC.count;
     renderChips(counts);
+    if (FISC && state.cat === FISC.id) {
+      $("#count").textContent = FISC.countText(lang);
+      $("#empty").hidden = true;
+      $("#grid").innerHTML = FISC.cards(lang);
+      return;
+    }
     const n = list.length;
     const caption = n === 1 ? t("serviço encontrado", "servicio encontrado") : t("serviços encontrados", "servicios encontrados");
     $("#count").textContent = n === 0 ? "" : `${n} ${caption}${state.q ? ` para “${state.q}”` : ""}`;

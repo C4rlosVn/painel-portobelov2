@@ -1,63 +1,71 @@
 # Fiscalização de Praias — planejamento
 
-Branch: `fiscalizacao-praias` (criada a partir da `main` em 21/12/2026). Nada vai direto para a `main` nem para produção.
+Branch: `fiscalizacao-praias` (nada vai para a `main` sem PR aprovado).
 
-## O que existe hoje (análise do repositório)
+## Escopo da versão 1 (WhatsApp)
 
-- Site estático, sem build: `index.html` (uma página com seções), `css/styles.css`, `js/data.js` (dados em PT), `js/es.js` (traduções por ID), `js/app.js` (lógica num único IIFE), `sw.js` (offline, cache `pb-v5`), `manifest.webmanifest`.
-- Idiomas: textos fixos com `data-es` no HTML; textos gerados em JS com `t(pt, es)`; idioma salvo em `localStorage.pb_lang`. A troca de idioma não recarrega a página.
-- SOS: botão `#sosOpen`, barra fixa `.dock` (193/192/190/185), linha `#sosRow` e atalhos `#beachSOS`. **Não será alterado.**
-- Identidade visual: paleta Sol, Cultura, Areia, Natureza, Mar, Pesca; IBM Plex Sans; ilustrações em `assets/marca/`; ícones como `<symbol id="i-…">` no fim do `index.html`.
-- Praias cadastradas em `js/data.js`: Perequê, Centro, Ilha de Porto Belo, Caixa d'Aço e Araçá (sem coordenadas).
-- Testes de interface com Playwright em `tests/painel.test.cjs` (larguras de 320 a 1366, PT/ES, links do SOS).
-- Contato de "Fiscalização" existe em `data.js` com `ativo: false` (sem número oficial).
+O cidadão monta, no próprio celular, uma mensagem organizada para a fiscalização e envia pelo WhatsApp. Nada é gravado em servidor. Por isso o painel **nunca** diz que o chamado foi registrado e não gera protocolo.
 
-## Decisões de arquitetura
+Experiência inspirada no Painel Itapema, com a identidade visual da Prefeitura de Porto Belo (cores, IBM Plex Sans e ilustrações do manual de marca). Nenhuma lei, telefone, horário ou informação administrativa de Itapema foi usada.
 
-- **Cidadão**: o módulo fica dentro do `index.html` como uma "vista" aberta por endereço (`#fiscalizacao`, `#fiscalizacao/abrir`, `#fiscalizacao/acompanhar`, `#fiscalizacao/regras`). Assim o menu, o seletor de idioma, o SOS e a barra de emergência continuam os mesmos, sem duplicar código.
-- Código novo em arquivos próprios: `js/fiscalizacao-dados.js` (ocorrências, regras e textos PT/ES), `js/fiscalizacao.js` (telas e formulário), `css/fiscalizacao.css`.
-- Única mudança em `app.js`: avisar os outros scripts quando o idioma muda (um evento `pb:lang`). O resto do arquivo fica como está.
-- **Administração**: página separada `admin.html`, fora do menu e sem indexação, com login.
-- **Mapa**: Leaflet + OpenStreetMap, com os arquivos do Leaflet guardados no próprio repositório (funciona no modo offline e não depende de CDN).
-- **Backend**: Supabase.
-  - O cidadão **não grava direto nas tabelas**. O envio passa por uma Edge Function (`abrir-chamado`) que valida os dados, aplica limite de envios, gera o protocolo e o código de acesso e devolve só depois de gravar.
-  - O acompanhamento passa por outra função (`consultar-chamado`), que exige protocolo + código de acesso e devolve só status e linha do tempo pública. Nada de dados pessoais, fotos ou anotações internas.
-  - Anexos em bucket **privado**, com upload por URL assinada e validação de tipo e tamanho.
-  - Servidores entram com Supabase Auth; perfis (administrador, gestor, fiscal, setor) controlados por RLS.
-  - No front só vai a chave pública (publishable). A chave de serviço fica apenas nas Edge Functions.
-- **Protocolo**: `PB-PRAIA-AAAA-NNNNNN`, sequência por ano no Postgres. Nunca é gerado no aparelho.
-- **Sem conexão**: o rascunho fica salvo no aparelho e o envio só é feito com internet. O site não mostra protocolo nem "enviado" sem a confirmação do servidor.
+### Fluxo
 
-## Referência legal
+1. Filtro **Fiscalização** nos contatos, botão **ABRIR CHAMADO** na página inicial ou aba **Fiscalização de Praias** no menu.
+2. "O que está acontecendo?": 9 cards (ilustração, título, órgão, contato, **Ver opções**) e aviso de que chamado não é emergência, com o SOS.
+3. **Ver opções** abre a janela "Comunicar possível irregularidade" (de baixo para cima no celular), sem sair da página.
+4. Tipo de ocorrência em botões grandes; ao escolher, aparece a orientação legal resumida e **Consultar legislação**.
+5. Formulário: praia, local, rua ou referência, observações, data e hora (preenchidas), fotos (câmera ou galeria), localização (GPS só ao tocar; mapa para ajustar; preenchimento manual se recusar).
+6. **PREPARAR MENSAGEM**: prévia editável, **Abrir WhatsApp com mensagem** (`wa.me` com texto codificado), **Copiar**, **Editar informações** e **Ligar** (só com telefone cadastrado). Aviso de que as fotos vão manualmente.
 
-PDF "O que pode na praia?" (guia informativo independente, consulta em 21/12/2026). Fontes citadas: Lei federal 7.661/1988; Decreto 1.988/2018; Decreto 2.313/2019; Lei municipal 1.815/2010 (e Lei 2.709/2018); LC 35/2011 (Código de Posturas), arts. 57, 62 e 63; Edital FUMTUR 002/2024; Decreto 4.355/2026; Plano de Manejo da APA da Ponta do Araçá; Lei estadual 19.764/2026; Lei federal 11.126/2005.
+Links diretos: `#fiscalizacao` abre os cards; `#f=som`, `#f=fogo`, `#f=comercio`, `#f=ambiente`, `#f=veiculos`, `#f=nautica`, `#f=pesca`, `#f=animais`, `#f=outros` abrem a janela do card.
 
-Cada orientação será marcada como **Proibido**, **Permitido com restrição/condição** ou **Recomendação/orientação**, só com o que o PDF sustenta. Onde o PDF diz que não há artigo localizado (ex.: horário dos jogos na areia; pets na areia), o texto fala em orientação, nunca em infração ou multa.
+## Onde editar
 
-## Ordem de execução
+| Arquivo | O quê |
+|---|---|
+| `js/fiscalizacao-contatos.js` | Setores, WhatsApp, telefone, horário, `ativo`, data da confirmação e o setor `padrao`. |
+| `js/fiscalizacao-regras.js` | Cards, opções, setor de cada card, orientações legais, tipos de regra, normas (links), penalidades e praias com coordenadas. |
 
-A ordem abaixo deixa o que não depende do banco primeiro. Cada task é concluída e testada antes da próxima.
+### Encaminhamento
 
-| # | Task | Depende de |
-|---|---|---|
-| 01 | Nova aba no menu, destaque na página inicial e página com as 3 opções | — |
-| 11 | Aviso de que chamado não é emergência, com o SOS em destaque | 01 |
-| 09 | "O que pode e o que não pode na praia?" (verde/amarelo/vermelho) | 01 |
-| 02 | Tipos de ocorrência em cards, com orientação e classificação legal | 09 |
-| 03 | Formulário em 5 etapas (Leaflet, GPS, alfinete, fotos, vídeo) — ainda sem envio real | 02 |
-| 08 | Supabase: tabelas, migrations, RLS, bucket privado, Edge Functions, auditoria e limite de envios | decisões abaixo |
-| 04 | Envio real, protocolo e acompanhamento com código de acesso | 03, 08 |
-| 07 | Encaminhamento por tipo de ocorrência, configurável | 08 |
-| 05 | Painel administrativo (indicadores, tabela, filtros, ficha do chamado, histórico) | 08, 07 |
-| 06 | Mapa administrativo com alfinetes por status/prioridade e mapa de calor | 05 |
-| 10 | Acabamento visual (contraste ao sol, animações, progresso) — aplicado ao longo das tasks | — |
-| 12 | Testes completos (desktop/celular, PT/ES, GPS, anexos, protocolo, permissões, offline, regressão) | todas |
+Para cada ocorrência: setor da opção → setor do card → setor `padrao`. Usa o primeiro que estiver `ativo: true` com número. Sem nenhum ativo, o WhatsApp abre sem destinatário e o botão de ligar fica desativado com o aviso "Telefone ainda não cadastrado".
 
-## Decisões pendentes (Prefeitura / equipe)
+Hoje só **Fiscalização de Praias** está ativa, com WhatsApp (47) 98818-3001, então todos os cards vão para ela. Os setores sugeridos por card (a validar):
 
-1. Conta e projeto Supabase: qual conta e qual organização serão usadas.
-2. Chamado anônimo: liberado ou não. Até haver decisão, fica desligado por configuração.
-3. Setor padrão de cada tipo de ocorrência (Task 07): a sugestão inicial precisa ser validada pela Prefeitura.
-4. Coordenadas e limites das praias: o projeto só tem nomes. As posições iniciais serão aproximadas e precisam ser conferidas.
-5. Proteção contra robôs: limite por aparelho/IP já entra; um captcha (Cloudflare Turnstile ou hCaptcha) precisa de conta própria.
-6. Prazo de guarda dos dados pessoais e texto de privacidade (LGPD).
+| Card | Setor sugerido |
+|---|---|
+| Som e perturbação do sossego | Fiscalização de Posturas |
+| Churrasco, fogueira e acampamento | Fiscalização de Praias |
+| Comércio e ocupação da areia | Fundação Municipal de Turismo |
+| Meio ambiente e limpeza | FAMAP |
+| Veículos na praia | Guarda Municipal |
+| Atividades náuticas | Autoridade marítima |
+| Pesca e atividades esportivas | Fiscalização de Praias |
+| Animais na praia | Fiscalização de Posturas |
+| Outras ocorrências | Fiscalização de Praias |
+
+### Regras
+
+Fonte: guia "O que pode na praia?" (Porto Belo, verão 2026/2027) e as normas que ele cita: Lei 1.815/2010, Lei 2.709/2018, LC 35/2011, Decretos 1.988/2018, 2.313/2019 e 4.355/2026, Edital FUMTUR 002/2024, Plano de Manejo da APA Ponta do Araçá e Lei Estadual 19.764/2026.
+
+Cada regra tem um tipo, mostrado com cor própria: proibição legal, restrição de horário, permitido com condições, depende de licença, recomendação e orientação. Multas só aparecem onde a norma as prevê (Lei 1.815/2010). Não são tratados como infração automática: caixa de som por si só, animais na praia, esportes sem norma específica, vidro quando só há recomendação e tendas dentro das condições permitidas.
+
+## Arquitetura para o futuro (não implementado)
+
+`chamado()` em `js/fiscalizacao.js` devolve os dados estruturados (categoria, ocorrência, setor sugerido, praia, local, referência, observações, data e hora, coordenadas e origem, número de fotos, idioma), separados do texto da mensagem. As fotos ficam como arquivos na memória da página. Para evoluir:
+
+- **Supabase**: gravar `chamado()` numa tabela com RLS (inserção anônima, leitura só para fiscais) e as fotos no Storage; só então mostrar "chamado registrado" com protocolo gerado no servidor.
+- **Protocolo**: sequência no banco (ex. `PB-PRAIA-AAAA-NNNNNN`), nunca no navegador.
+- **Painel administrativo e app do fiscal**: autenticação, fila por setor, mapa em tempo real com as coordenadas, mudança de status.
+- **BBgove e relatórios**: exportar a partir do banco, com o mesmo esquema de `chamado()`.
+
+Nenhuma chave administrativa pode ir para o código do site.
+
+## Testes
+
+```
+npm install --no-save --no-package-lock playwright
+node --test tests/painel.test.cjs tests/fiscalizacao.test.cjs
+```
+
+`tests/fiscalizacao.test.cjs` cobre: configuração consistente, filtro e botão, as 9 janelas, orientação legal, validação, GPS e mapa, fotos, texto e codificação da mensagem, edição, ausência de "registrado"/"protocolo", espanhol (mensagem segue em português), ocorrência urgente com SOS, larguras de 320 a 1366 px e o caso sem WhatsApp confirmado e com GPS recusado.

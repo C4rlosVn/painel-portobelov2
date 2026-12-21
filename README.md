@@ -29,9 +29,12 @@ css/styles.css        visual
 js/data.js            telefones, serviços, praias e eventos em português
 js/es.js              textos dos serviços e praias em espanhol, por ID
 js/app.js             lógica
-js/fiscalizacao.js    Fiscalização de Praias (vista #fiscalizacao)
-css/fiscalizacao.css  visual da Fiscalização de Praias
-docs/fiscalizacao-praias/  planejamento do módulo
+js/fiscalizacao.js            Fiscalização de Praias: cards, janela, formulário e mensagem
+js/fiscalizacao-regras.js     ocorrências, orientações legais, normas e praias (editável)
+js/fiscalizacao-contatos.js   destinos por setor: WhatsApp, telefone, ativo (editável)
+css/fiscalizacao.css          visual da Fiscalização de Praias
+vendor/leaflet/               mapa (Leaflet 1.9.4), carregado só ao marcar o local
+docs/fiscalizacao-praias/     planejamento do módulo
 sw.js                 modo offline
 manifest.webmanifest  instalação como app
 assets/icon.svg       ícone (sol da marca)
@@ -102,6 +105,13 @@ Os contatos nacionais e estaduais também devem ser **confirmados em canal ofici
 - [ ] Fiscalização (ambulantes, som, faixa de areia)
 - [ ] Assistência Social / abordagem social (CRAS/CREAS)
 - [ ] Bem-estar animal (cães e gatos)
+
+**Fiscalização de Praias** (`js/fiscalizacao-contatos.js`): cada setor só recebe chamados com `ativo: true` e número preenchido. Sem destino ativo, o WhatsApp abre para o cidadão escolher o contato.
+
+- [x] Fiscalização de Praias: WhatsApp (47) 98818-3001 (destino padrão de todos os cards).
+- [ ] Fiscalização de Praias: telefone para ligar (o botão "Ligar" fica desativado até preencher).
+- [ ] Fiscalização de Posturas, Guarda Municipal, FAMAP, Fundação Municipal de Turismo, Vigilância Sanitária, Autoridade marítima e Ouvidoria: WhatsApp e telefone de cada um, se forem receber chamados direto.
+- [ ] Conferir qual setor responde por cada card (`setor` em `js/fiscalizacao-regras.js`).
 
 **Outros pontos:**
 
