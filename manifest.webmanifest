@@ -1,0 +1,14 @@
+{
+  "name": "Painel Porto Belo",
+  "short_name": "Porto Belo",
+  "description": "Para quem ligar em Porto Belo/SC na temporada: emergências, mar, saúde e serviços.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#0A1F33",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
