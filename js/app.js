@@ -2,6 +2,10 @@
 (() => {
   "use strict";
   const D = window.PB;
+  const ES = window.PB_ES || { categorias: {}, servicos: {}, sos: {}, praias: {} };
+  let lang = "pt";
+  try { if (localStorage.getItem("pb_lang") === "es") lang = "es"; } catch {}
+  const t = (pt, es) => lang === "es" ? es : pt;
   const TZ = "America/Sao_Paulo";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -10,7 +14,20 @@
   const pad = (n) => String(n).padStart(2, "0");
 
   const servicos = D.servicos.filter((s) => s.ativo && s.tel);
-  const catById = Object.fromEntries(D.categorias.map((c) => [c.id, c]));
+  const categoryName = (id) => {
+    const name = D.categorias.find((c) => c.id === id)?.nome || "";
+    return t(name, ES.categorias[id] || name);
+  };
+  function service(s) {
+    const translated = ES.servicos[s.id];
+    return lang === "es" && translated ? { ...s, ...translated } : s;
+  }
+  function emergencyNumbers() {
+    return D.sos.map((s) => {
+      const [nome, sub, curto] = ES.sos[s.tel] || [];
+      return lang === "es" && nome ? { ...s, nome, sub, curto } : s;
+    });
+  }
   const telFmt = (s) => s.telFormatado || s.tel;
 
   /* ---------- Hora local de Porto Belo (independe do fuso do aparelho) ---------- */
@@ -65,9 +82,32 @@
   /* =========================================================
      DISCAGEM RÁPIDA
      ========================================================= */
+  const beachCases = [
+    ["bombeiros", "Afogamento", "Ahogamiento"],
+    ["crianca", "Criança perdida", "Menor perdido"],
+    ["aguaviva", "Água-viva", "Medusas"],
+    ["samu", "Insolação", "Insolación"],
+    ["salvamar", "Barco em perigo", "Barco en peligro"],
+    ["pmp", "Animal marinho", "Animal marino"],
+  ];
+  function beachButtons() {
+    return beachCases.map(([id, pt, es]) => {
+      const s = servicos.find((item) => item.id === id);
+      if (!s) return "";
+      return `<button type="button" class="quick-btn" data-open="${id}" aria-haspopup="dialog">
+        <span>${icon(s.icone)}</span>${t(pt, es)}
+      </button>`;
+    }).join("");
+  }
   function renderSOS() {
-    $("#sosRow").innerHTML = D.sos.map((s) => `
-      <a class="sos-card" role="listitem" href="tel:${s.tel}" aria-label="Ligar ${s.tel}, ${esc(s.nome)}">
+    const numbers = emergencyNumbers();
+    $(".dock").innerHTML = numbers.map((s) => `
+      <a href="tel:${s.tel}" class="dock-btn" aria-label="${t("Ligar", "Llamar al")} ${s.tel}, ${esc(s.nome)}">
+        <span>${icon(s.icone)}${s.tel}</span><small>${esc(s.curto)}</small>
+      </a>`).join("");
+    $("#beachSOS").innerHTML = beachButtons();
+    $("#sosRow").innerHTML = numbers.map((s) => `
+      <a class="sos-card" href="tel:${s.tel}" aria-label="${t("Ligar", "Llamar al")} ${s.tel}, ${esc(s.nome)}">
         <span class="sos-badge">${icon(s.icone)}</span>
         <span class="sos-num">${s.tel}</span>
         <span class="sos-name">${esc(s.nome)}</span>
@@ -78,15 +118,36 @@
      BUSCA
      ========================================================= */
   const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, " ");
-  const STOP = new Set("a o e as os de da do das dos na no nas nos em um uma uns umas com para pra pro que meu minha tem ta esta estou aqui ai la por favor tipo quero preciso precisa ligar numero telefone contato sem".split(" "));
-  const index = servicos.map((s) => ({
-    s,
-    title: norm(s.nome),
-    org: norm(s.orgao),
-    kw: norm(s.keywords + " " + (s.quando || []).join(" ")),
-    cat: norm(catById[s.categoria]?.nome || ""),
-    tel: s.tel,
-  }));
+  const STOP = new Set(("a o e as os de da do das dos na no nas nos em um uma uns umas com para pra pro que meu minha tem ta esta estou aqui ai la por favor tipo quero preciso precisa ligar numero telefone contato sem nao " +
+    "el la los las lo en un una unos unas con mi mis al del estoy ayuda por favor quiero necesito llamar telefono contacto sin se").split(" "));
+  const index = servicos.map((s) => {
+    const es = ES.servicos[s.id] || {};
+    return {
+      s,
+      title: norm([s.nome, es.nome].join(" ")),
+      org: norm([s.orgao, es.orgao].join(" ")),
+      kw: norm([s.keywords, es.keywords, ...(s.quando || []), ...(es.quando || [])].join(" ")),
+      cat: norm([D.categorias.find((c) => c.id === s.categoria)?.nome, ES.categorias[s.categoria]].join(" ")),
+      tel: s.tel,
+    };
+  });
+
+  // Expressões completas têm precedência sobre palavras isoladas, inclusive na busca por voz.
+  const generalHelp = /^(socorro|ajuda|ayuda|emergencia|urgente|sos|auxilio|preciso de ajuda|necesito ayuda)$/;
+  function priority(q) {
+    const text = norm(q).replace(/\s+/g, " ").trim();
+    if (/\b((nao|no) (esta |ta |consegue |puede )?respira\w*|parou de respirar|dejo de respirar|engasg\w*|atragant\w*|sem ar|falta de (ar|aire)|dor no peito|dolor de pecho|inconsciente|convuls\w*|infarto|desmai\w*|desmay\w*)\b/.test(text)) return ["samu"];
+    if (/\b(afog\w*|ahog\w*|correnteza|corrente de retorno|corriente de retorno|arrastad[oa] pelo mar)\b/.test(text)) return ["bombeiros"];
+    if (/\b(agua ?viva\w*|medusas?|caravelas?|carabelas?)\b/.test(text)) return ["aguaviva", "samu"];
+    if (/\b(sem agua|sin agua|falta de agua|acabou a agua|corte de agua)\b/.test(text)) return ["agua"];
+    if (/\b(sem (luz|energia)|sin (luz|energia)|corte de luz)\b/.test(text)) return ["celesc"];
+    if (/\b(crianca|filh[oa]|nin[ao]|hij[oa]|nen[ae]|menor)\b/.test(text) &&
+        /\b(perdi\w*|sumiu|desaparec\w*|achei|encontrei|encontre|extravi\w*|nao acho|no encuentro|se perdio)\b/.test(text)) return ["crianca"];
+    if (/\b(roubaram|robaron|assalto|asalto)\b/.test(text)) return ["pm"];
+    if (/\b(perdi|extravi[eé])\b/.test(text) && /\b(carteira|billetera|celular|documentos?|passaporte|pasaporte)\b/.test(text)) return ["pc"];
+    if (generalHelp.test(text)) return ["bombeiros", "samu", "pm", "salvamar"];
+    return [];
+  }
 
   function tokens(q) {
     return norm(q).split(/\s+/).filter((t) => t && (t.length > 1 || /\d/.test(t)) && !STOP.has(t));
@@ -95,10 +156,6 @@
     const words = hay.split(/\s+/);
     if (words.some((w) => w === tok)) return 1;
     if (words.some((w) => w.startsWith(tok))) return 0.85;
-    if (tok.length >= 5) {
-      const stem = tok.slice(0, Math.max(4, tok.length - 3));
-      if (words.some((w) => w.startsWith(stem))) return 0.6;
-    }
     return 0;
   }
   function score(entry, toks) {
@@ -142,18 +199,24 @@
       const top = list[0]?.sc || 0;
       list = list.filter((x) => x.sc >= top * 0.3); // corta resultados fracos demais
     }
+    const ordered = priority(state.q);
+    if (ordered.length) {
+      list = ordered.map((id) => index.find((e) => e.s.id === id)).filter(Boolean).map((e) => ({ e }));
+    } else if (state.q.trim() && !toks.length) {
+      list = [];
+    }
     const counts = { todos: list.length };
     for (const x of list) counts[x.e.s.categoria] = (counts[x.e.s.categoria] || 0) + 1;
     if (state.cat !== "todos") list = list.filter((x) => x.e.s.categoria === state.cat);
-    return { list: list.map((x) => x.e.s), counts, toks };
+    return { list: list.map((x) => service(x.e.s)), counts, toks };
   }
 
   /* ---------- Chips ---------- */
   function renderChips(counts) {
     const all = [{ id: "todos", nome: "Todos" }, ...D.categorias.filter((c) => servicos.some((s) => s.categoria === c.id))];
     $("#chips").innerHTML = all.map((c) => `
-      <button class="chip" role="tab" type="button" data-cat="${c.id}" aria-selected="${state.cat === c.id}">
-        ${esc(c.nome)}<span class="n">${counts[c.id] || 0}</span>
+      <button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">
+        ${esc(c.id === "todos" ? c.nome : categoryName(c.id))}<span class="n">${counts[c.id] || 0}</span>
       </button>`).join("");
   }
 
@@ -162,16 +225,23 @@
     const { list, counts, toks } = results();
     renderChips(counts);
     const n = list.length;
-    $("#count").textContent = n === 0 ? "" : `${n} ${n === 1 ? "serviço encontrado" : "serviços encontrados"}${state.q ? ` para “${state.q}”` : ""}`;
+    const caption = n === 1 ? t("serviço encontrado", "servicio encontrado") : t("serviços encontrados", "servicios encontrados");
+    $("#count").textContent = n === 0 ? "" : `${n} ${caption}${state.q ? ` para “${state.q}”` : ""}`;
+    const matches = $("#matches");
+    matches.hidden = !state.q.trim();
+    matches.innerHTML = matches.hidden ? "" : list.slice(0, 4).map((s) => `
+      <button type="button" data-open="${s.id}" aria-haspopup="dialog">
+        ${icon(s.icone)}<span>${highlight(s.nome, toks)}</span><b>${s.tel.length <= 3 ? s.tel : icon("arrow")}</b>
+      </button>`).join("") || `<button type="button" data-sos>${t("Não encontrou? Abrir SOS", "¿No lo encuentras? Abrir SOS")}</button>`;
     $("#empty").hidden = n > 0;
     $("#grid").innerHTML = list.map((s, i) => {
-      const cat = catById[s.categoria];
+      const cat = categoryName(s.categoria);
       const num = telFmt(s);
       return `
       <article class="card" data-cat="${s.categoria}" style="animation-delay:${Math.min(i, 8) * 35}ms">
         <div class="card-top">
           <span class="card-ico">${icon(s.icone)}</span>
-          <span class="card-tag">${esc(cat?.nome || "")}</span>
+          <span class="card-tag">${esc(cat)}</span>
         </div>
         <div class="card-body">
           <h3>${highlight(s.nome, toks)}</h3>
@@ -182,17 +252,17 @@
         <div class="card-actions">
           ${s.canal === "whatsapp"
             ? `<a class="btn btn-call btn-call-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}WhatsApp</a>`
-            : `<a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}Ligar</a>
+            : `<a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}${t("Ligar", "Llamar")}</a>
           ${s.whatsapp ? `<a class="btn btn-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("whats")}</a>` : ""}`}
-          <button class="btn btn-ghost" type="button" data-open="${s.id}">Quando ligar ${icon("arrow")}</button>
+          <button class="btn btn-ghost" type="button" data-open="${s.id}">${t("Quando ligar", "Cuándo llamar")} ${icon("arrow")}</button>
         </div>
       </article>`;
     }).join("") + (!state.q && state.cat === "todos" ? `
       <article class="card card-cta" style="--span:${3 - (n % 3)}">
         <div class="card-body">
           <img src="assets/marca/barco.svg" alt="" aria-hidden="true" />
-          <h3>Não achou o que procura?</h3>
-          <p class="card-org">Em perigo, não espere: ligue <a href="tel:190">190</a> ou <a href="tel:193">193</a>. Sem saber qual setor procurar? Fale com a <a href="#s=prefeitura" data-open="prefeitura">Prefeitura e Ouvidoria</a>.</p>
+          <h3>${t("Não achou o que procura?", "¿No encontraste lo que buscabas?")}</h3>
+          <p class="card-org">${t("Em perigo, ligue", "En peligro, llama al")} <a href="tel:190">190</a> ${t("ou", "o")} <a href="tel:193">193</a>. ${t("Outros assuntos", "Otros asuntos")} · <a href="#s=prefeitura" data-open="prefeitura">${t("Prefeitura e Ouvidoria", "Municipalidad y atención ciudadana")}</a>.</p>
         </div>
       </article>` : "");
   }
@@ -205,11 +275,13 @@
   let lastFocus = null;
 
   function openSheet(html, cat) {
-    lastFocus = document.activeElement;
+    if (!sheet.open) lastFocus = document.activeElement;
     sheetContent.innerHTML = html;
     $(".sheet-card").className = "sheet-card card-like";
     $(".sheet-card").dataset.cat = cat || "";
-    sheet.showModal();
+    if (!sheet.open) sheet.showModal();
+    $(".sheet-card").scrollTop = 0;
+    $("#sheetClose").focus({ preventScroll: true });
   }
   function closeSheet() {
     sheet.close();
@@ -222,28 +294,30 @@
   $("#sheetClose").addEventListener("click", closeSheet);
 
   function openService(id) {
-    const s = servicos.find((x) => x.id === id);
-    if (!s) return;
-    const cat = catById[s.categoria];
+    const entry = servicos.find((x) => x.id === id);
+    if (!entry) return;
+    const s = service(entry);
+    const cat = categoryName(s.categoria);
     history.replaceState(null, "", `#s=${s.id}`);
     openSheet(`
       <div style="${catStyle(s.categoria)}">
         <span class="card-ico">${icon(s.icone)}</span>
         <h2 id="sheetTitle">${esc(s.nome)}</h2>
         <p class="card-org">${esc(s.orgao)}</p>
-        <div class="sheet-num"><span>${esc(telFmt(s))}</span><small>${esc(cat?.nome || "")}</small></div>
+        <div class="sheet-num"><span>${esc(telFmt(s))}</span><small>${esc(cat)}</small></div>
         ${s.horario ? `<p class="card-hours sheet-hours">${icon("clock")}<span>${esc(s.horario)}</span></p>` : ""}
         <div class="sheet-actions">
           ${s.canal === "whatsapp"
-            ? `<a class="btn btn-call btn-call-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}Chamar no WhatsApp</a>`
-            : `<a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}Ligar agora</a>
+            ? `<a class="btn btn-call btn-call-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}${t("Chamar no WhatsApp", "Abrir WhatsApp")}</a>`
+            : `<a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}${t("Ligar agora", "Llamar ahora")}</a>
           ${s.whatsapp ? `<a class="btn btn-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}WhatsApp</a>` : ""}`}
           <button class="btn btn-ghost" type="button" data-copy="${esc(telFmt(s))}">${icon("copy")}Copiar número</button>
-          <button class="btn btn-ghost" type="button" data-share="${s.id}">${icon("share")}Compartilhar</button>
+          <button class="btn btn-ghost" type="button" data-share="${s.id}">${icon("share")}${t("Compartilhar", "Compartir")}</button>
         </div>
-        ${s.quando?.length ? `<h4>Quando ligar</h4><ul>${s.quando.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>` : ""}
-        ${s.dica ? `<h4>Na ligação</h4><p class="sheet-tip">${icon("info")}<span>${esc(s.dica)}</span></p>` : ""}
-        ${s.link ? `<a class="sheet-link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.link.texto)} ${icon("ext")}</a>` : ""}
+        ${s.id === "crianca" ? childGuide() : ""}
+        ${s.quando?.length ? `<h4>${t("Quando ligar", "Cuándo llamar")}</h4><ul>${s.quando.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>` : ""}
+        ${s.dica ? `<h4>${t("Na ligação", "Durante la llamada")}</h4><p class="sheet-tip">${icon("info")}<span>${esc(s.dica)}</span></p>` : ""}
+        ${s.link ? `<a class="sheet-link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.linkTexto || s.link.texto)} ${icon("ext")}</a>` : ""}
       </div>`, s.categoria);
   }
   const CAT_COLOR = { agua: ["mar", "#fff"], areia: ["cultura", "#fff"], cidade: ["sol", "var(--ink)"], apoio: ["natureza", "#fff"] };
@@ -251,13 +325,25 @@
     const [c, on] = CAT_COLOR[cat] || CAT_COLOR.agua;
     return `--c:var(--${c});--on-c:${on}`;
   }
+  function childGuide() {
+    return `<div class="child-guide">
+      <details open>
+        <summary>${t("Perdi uma criança", "Perdí a un menor")}</summary>
+        <p>${t("Avise o guarda-vidas imediatamente. Diga onde a criança foi vista por último, idade, roupa e características. Se houver risco de afogamento, ligue 193 agora.", "Avisa al guardavidas de inmediato. Indica dónde se vio al menor por última vez, su edad, ropa y características. Si hay riesgo de ahogamiento, llama al 193 ahora.")}</p>
+      </details>
+      <details>
+        <summary>${t("Encontrei uma criança", "Encontré a un menor")}</summary>
+        <p>${t("Fique com a criança em local seguro e avise o guarda-vidas. Evite divulgar fotos ou dados pessoais.", "Quédate con el menor en un lugar seguro y avisa al guardavidas. Evita compartir fotos o datos personales.")}</p>
+      </details>
+    </div>`;
+  }
   function openSOS() {
     const colors = [["cultura", "#fff"], ["natureza", "#fff"], ["mar", "#fff"], ["pesca", "var(--ink)"]];
     openSheet(`
-      <h2 id="sheetTitle">Emergência</h2>
-      <p class="card-org">Toque para ligar. As ligações são gratuitas.</p>
+      <h2 id="sheetTitle">${t("Emergência", "Emergencia")}</h2>
+      <p class="card-org">${t("Toque para ligar. As ligações são gratuitas.", "Toca para llamar. Las llamadas son gratuitas.")}</p>
       <div class="sos-list">
-        ${D.sos.map((s, i) => `
+        ${emergencyNumbers().map((s, i) => `
           <a class="sos-item" href="tel:${s.tel}" style="--c:var(--${colors[i][0]});--on-c:${colors[i][1]}">
             <span class="card-ico">${icon(s.icone)}</span>
             <span><b>${esc(s.nome)}</b><small>${esc(s.sub)}</small></span>
@@ -265,10 +351,12 @@
           </a>`).join("")}
         <a class="sos-item" href="tel:199" style="--c:var(--sol);--on-c:var(--ink)">
           <span class="card-ico">${icon("storm")}</span>
-          <span><b>Defesa Civil</b><small>Alagamento, deslizamento, temporal</small></span>
+          <span><b>${t("Defesa Civil", "Defensa Civil")}</b><small>${t("Alagamento, deslizamento, temporal", "Inundación, deslizamiento o tormenta")}</small></span>
           <span class="sos-num">199</span>
         </a>
-      </div>`);
+      </div>
+      <h4>${t("Emergências na praia", "Emergencias en la playa")}</h4>
+      <div class="quick-grid">${beachButtons()}</div>`);
   }
 
   /* ---------- Copiar / compartilhar ---------- */
@@ -285,11 +373,13 @@
     catch { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Número copiado"); }
   }
   async function share(id) {
-    const s = servicos.find((x) => x.id === id);
+    const entry = servicos.find((x) => x.id === id);
+    if (!entry) return;
+    const s = service(entry);
     const url = `${location.origin}${location.pathname}#s=${id}`;
-    const data = { title: `${s.nome} · ${telFmt(s)}`, text: `${s.nome} em Porto Belo: ${telFmt(s)} (${s.orgao})`, url };
+    const data = { title: `${s.nome} · ${telFmt(s)}`, text: `${s.nome} ${t("em", "en")} Porto Belo · ${telFmt(s)} (${s.orgao})`, url };
     if (navigator.share) { try { await navigator.share(data); } catch {} }
-    else { try { await navigator.clipboard.writeText(`${data.text} ${url}`); toast("Link copiado"); } catch { toast(url); } }
+    else { try { await navigator.clipboard.writeText(`${data.text} ${url}`); toast(t("Link copiado", "Enlace copiado")); } catch { toast(url); } }
   }
 
   /* =========================================================
@@ -297,45 +387,50 @@
      ========================================================= */
   function renderBeaches() {
     $("#beaches").innerHTML = D.praias.map((p) => {
+      const [summary, ...tags] = ES.praias[p.id] || [];
       const q = encodeURIComponent(p.busca || `${p.nome}, Porto Belo - SC`);
       return `
       <li class="beach">
         <div>
           <h3>${esc(p.nome)}</h3>
-          <p>${esc(p.resumo)}</p>
-          <div class="beach-tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <p>${esc(t(p.resumo, summary || p.resumo))}</p>
+          <div class="beach-tags">${t(p.tags || [], tags.length ? tags : p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         </div>
-        <a class="beach-go" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" aria-label="Como chegar: ${esc(p.nome)}">${icon("nav")}Como chegar</a>
+        <a class="beach-go" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" aria-label="${t("Como chegar", "Cómo llegar")} ${esc(p.nome)}">${icon("nav")}${t("Como chegar", "Cómo llegar")}</a>
       </li>`;
     }).join("");
   }
 
-  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const MESES = {
+    pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  };
   function renderEvents() {
     const evs = [...(D.eventos || [])].sort((a, b) => a.data.localeCompare(b.data));
     $("#eventsEmpty").hidden = evs.length > 0;
-    if (!evs.length) $("#eventsEmpty").innerHTML = `${icon("calendar")}<span>${$("#eventsEmpty").textContent.trim()}</span>`;
-    $("#events").innerHTML = evs.map((e) => {
+
+    $("#events").innerHTML = evs.map((event) => {
+      const e = lang === "es" && event.es ? { ...event, ...event.es } : event;
       const [, m, d] = e.data.split("-");
       return `
       <article class="event">
-        <div class="event-date"><b>${+d}</b><small>${MESES[+m - 1]}</small></div>
+        <div class="event-date"><b>${+d}</b><small>${MESES[lang][+m - 1]}</small></div>
         <div>
           <h3>${esc(e.titulo)}</h3>
           <p>${[e.hora, e.local].filter(Boolean).map(esc).join(" · ")}</p>
           ${e.descricao ? `<p>${esc(e.descricao)}</p>` : ""}
-          ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">Ver programação ↗</a>` : ""}
+          ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">${t("Ver programação ↗", "Ver programa ↗")}</a>` : ""}
         </div>
       </article>`;
     }).join("");
   }
 
   const cdTarget = new Date(D.contagem.alvo).getTime();
-  $("#cdTitle").textContent = D.contagem.titulo;
+
   function tickCountdown() {
     let diff = Math.max(0, Math.floor((cdTarget - Date.now()) / 1000));
     if (diff === 0) {
-      $(".cd-units").innerHTML = `<div style="grid-column:1/-1"><span>Feliz ano novo!</span></div>`;
+      $(".cd-units").innerHTML = `<div style="grid-column:1/-1"><span>${t("Feliz ano novo!", "¡Feliz Año Nuevo!")}</span></div>`;
       return false;
     }
     const d = Math.floor(diff / 86400); diff %= 86400;
@@ -357,19 +452,25 @@
     80: ["Pancadas de chuva", "rain"], 81: ["Pancadas de chuva", "rain"], 82: ["Pancadas fortes", "rain"],
     95: ["Trovoadas", "storm"], 96: ["Trovoadas com granizo", "storm"], 99: ["Trovoadas com granizo", "storm"],
   };
+  const skyES = {
+    0: "Despejado", 1: "Mayormente soleado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla",
+    51: "Llovizna ligera", 53: "Llovizna", 55: "Llovizna intensa", 56: "Llovizna", 57: "Llovizna",
+    61: "Lluvia ligera", 63: "Lluvia", 65: "Lluvia intensa", 66: "Lluvia", 67: "Lluvia intensa",
+    80: "Chubascos", 81: "Chubascos", 82: "Chubascos intensos", 95: "Tormentas", 96: "Tormentas con granizo", 99: "Tormentas con granizo",
+  };
   function wxIcon(code, isDay) {
     const i = (WMO[code] || ["", "cloud"])[1];
     if (!isDay && (i === "sun" || i === "cloud-sun")) return "#i-moon";
     return "#i-" + i;
   }
   const DIRS = ["N", "NE", "L", "SE", "S", "SO", "O", "NO"];
-  const dir = (deg) => DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+  const dir = (deg) => t(DIRS, ["N", "NE", "E", "SE", "S", "SO", "O", "NO"])[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
   function uvLevel(u) {
     if (u == null) return null;
-    if (u < 3) return ["Baixo", "#00805f"];
+    if (u < 3) return [t("Baixo", "Bajo"), "#00805f"];
     if (u < 6) return ["Moderado", "#8a6a00"];
     if (u < 8) return ["Alto", "#c9431c"];
-    if (u < 11) return ["Muito alto", "#b3261e"];
+    if (u < 11) return [t("Muito alto", "Muy alto"), "#b3261e"];
     return ["Extremo", "#6a1fb0"];
   }
   const num = (v, d = 0) => (v == null || Number.isNaN(v) ? null : Number(v).toFixed(d).replace(".", ","));
@@ -398,10 +499,14 @@
       const t = Date.now();
       try { localStorage.setItem("pb_wx", JSON.stringify({ t, wx: W, sea: S })); } catch {}
       applyWeather(W, S, t);
-    } else if (!state.wx) {
-      $("#nowDesc").textContent = "Sem conexão com o serviço de clima";
-      $("#nowFoot").textContent = "Nascer e pôr do sol calculados localmente";
+    } else if (!state.weather) {
+      state.weatherUnavailable = true;
+      showUnavailable();
     }
+  }
+  function showUnavailable() {
+    $("#nowDesc").textContent = t("Clima indisponível", "Clima no disponible");
+    $("#nowFoot").textContent = t("Nascer e pôr do sol calculados localmente", "Amanecer y atardecer calculados en el dispositivo");
   }
 
   function hourVal(H, key) {
@@ -411,13 +516,25 @@
     return i >= 0 ? H.hourly[key]?.[i] : null;
   }
 
-  function applyWeather(W, S, t) {
+  function applyWeather(W, S, timestamp) {
+    state.weather = [W, S, timestamp];
     const now = spNow();
+    state.wx = W;
+    if (!W) {
+      showUnavailable();
+      $("#nowTemp").textContent = $("#nowWind").textContent = $("#nowUv").textContent = "--";
+      $("#sUv").textContent = "--";
+      $("#sUvSub").textContent = "—";
+    }
+    if (!S) {
+      state.wave = null;
+      $("#nowSea").textContent = $("#nowWave").textContent = $("#sSea").textContent = $("#sWave").textContent = "--";
+      $("#sWaveSub").textContent = "—";
+    }
     if (W) {
-      state.wx = W;
       const c = W.current;
       $("#nowTemp").textContent = num(c.temperature_2m) ?? "--";
-      $("#nowDesc").textContent = `${(WMO[c.weather_code] || ["—"])[0]} · sensação ${num(c.apparent_temperature)}°`;
+      $("#nowDesc").textContent = `${t(WMO[c.weather_code]?.[0], skyES[c.weather_code]) || "—"} · ${t("sensação", "sensación")} ${num(c.apparent_temperature)}°`;
       $("#nowWind").textContent = `${num(c.wind_speed_10m)} km/h ${dir(c.wind_direction_10m)}`;
       const uvNow = hourVal(W, "uv_index");
       const lvl = uvLevel(uvNow);
@@ -429,7 +546,7 @@
         const uvMax = W.daily.uv_index_max[di];
         const l2 = uvLevel(uvMax);
         $("#sUv").textContent = num(uvMax) ?? "--";
-        if (l2) $("#sUvSub").innerHTML = `<span class="lvl">${l2[0]}</span>${uvMax >= 6 ? " · use protetor" : ""}`;
+        if (l2) $("#sUvSub").innerHTML = `<span class="lvl">${l2[0]}</span>${uvMax >= 6 ? t(" · use protetor", " · usa protector") : ""}`;
       }
     }
     if (S) {
@@ -441,10 +558,10 @@
       $("#sSea").textContent = sst == null ? "--" : `${num(sst)}°`;
       $("#nowWave").textContent = wh == null ? "--" : `${num(wh, 1)} m`;
       $("#sWave").textContent = wh == null ? "--" : `${num(wh, 1)} m`;
-      if (wh != null) $("#sWaveSub").textContent = `${wh < 0.5 ? "Mar calmo" : wh < 1.2 ? "Mar moderado" : "Mar agitado"}${wp ? ` · período ${num(wp)} s` : ""}`;
+      if (wh != null) $("#sWaveSub").textContent = `${wh < 0.5 ? t("Mar calmo", "Mar en calma") : wh < 1.2 ? "Mar moderado" : "Mar agitado"}${wp ? ` · período ${num(wp)} s` : ""}`;
     }
-    const mins = Math.round((Date.now() - t) / 60000);
-    $("#nowFoot").textContent = `Dados: Open-Meteo · atualizado ${mins < 1 ? "agora" : `há ${mins} min`}`;
+    const time = new Date(timestamp).toLocaleTimeString(t("pt-BR", "es-AR"), { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    $("#nowFoot").textContent = `Open-Meteo · ${t("consulta às", "consulta a las")} ${time}`;
     applySun();
     updateSky();
     buildAlerts();
@@ -457,7 +574,7 @@
     $("#nowSet").textContent = minsToHHMM(sun.set);
     $("#sSet").textContent = minsToHHMM(sun.set);
     const left = sun.set - now.mins;
-    $("#sSetSub").textContent = left > 0 ? `em ${Math.floor(left / 60)}h${pad(Math.floor(left % 60))}` : "o sol já se pôs";
+    $("#sSetSub").textContent = left > 0 ? `${t("em", "en")} ${Math.floor(left / 60)}h${pad(Math.floor(left % 60))}` : t("o sol já se pôs", "el sol ya se puso");
   }
 
   /* =========================================================
@@ -470,14 +587,38 @@
     const c = state.wx?.current;
     const uv = state.wx ? hourVal(state.wx, "uv_index") : null;
     const list = [];
-    if (c && c.weather_code >= 95) list.push({ p: 10, c: "var(--cultura)", i: "storm", t: "Trovoadas na região", x: "Saia da água e da faixa de areia e procure abrigo coberto. Raios atingem o ponto mais alto, e na praia esse ponto é você." });
-    if (state.wave != null && state.wave >= 1.5) list.push({ p: 9, c: "var(--cultura)", i: "wave-h", t: `Mar agitado: ondas de ${num(state.wave, 1)} m`, x: "Entre na água só em frente a um posto de guarda-vidas e fique onde dá pé." });
-    if (now.mins > sun.set + 20 || now.mins < sun.rise) list.push({ p: 8, c: "var(--mar)", i: "moon", t: "À noite, fique fora do mar", x: "Guarda-vidas trabalham durante o dia. Sem luz, ninguém consegue te ver se você precisar de ajuda." });
-    else if (now.mins >= 600 && now.mins < 960) list.push({ p: 7, c: "var(--sol)", on: "var(--ink)", i: "uv", t: uv != null && uv >= 8 ? `Índice UV ${uvLevel(uv)[0].toLowerCase()} agora (${num(uv)})` : "Sol forte até as 16h", x: `Procure sombra e reaplique o protetor. Faltam <b data-until="960">--:--:--</b> para o sol ficar mais fraco.` });
-    else if (uv != null && uv >= 6) list.push({ p: 6, c: "var(--sol)", on: "var(--ink)", i: "uv", t: `Índice UV ${uvLevel(uv)[0].toLowerCase()} (${num(uv)})`, x: "Use protetor solar e chapéu, e beba água mesmo sem sede." });
-    list.push({ p: 2, c: "var(--natureza)", i: "turtle", t: "Viu um animal marinho na areia?", x: `Não toque e não devolva ao mar. Ligue <a href="tel:08006423341">0800 642 3341</a> (Monitoramento de Praias).` });
-    list.push({ p: 1, c: "var(--pesca)", on: "var(--ink)", i: "child", t: "Criança perdida? Vá ao guarda-vidas", x: `Combine um ponto de encontro e coloque pulseira com telefone. Emergência: <a href="tel:193">193</a>.` });
+    if (c && c.weather_code >= 95) list.push({
+      p: 10, c: "var(--cultura)", i: "storm", t: t("Trovoadas na região", "Tormentas en la zona"),
+      x: t("Saia da água e da areia. Procure abrigo em local fechado.", "Sal del agua y de la playa. Busca refugio en un lugar cerrado."),
+    });
+    if (state.wave != null && state.wave >= 1.5) list.push({
+      p: 9, c: "var(--cultura)", i: "wave-h", t: `${t("Mar agitado · ondas de", "Mar agitado · olas de")} ${num(state.wave, 1)} m`,
+      x: t("Respeite as bandeiras e consulte o guarda-vidas antes de entrar no mar.", "Respeta las banderas y consulta al guardavidas antes de entrar al mar."),
+    });
+    if (now.mins > sun.set + 20 || now.mins < sun.rise) list.push({
+      p: 8, c: "var(--mar)", i: "moon", t: t("À noite, fique fora do mar", "De noche, no entres al mar"),
+      x: t("No escuro, é difícil perceber se alguém precisa de ajuda.", "En la oscuridad es difícil ver si alguien necesita ayuda."),
+    });
+    else if (now.mins >= 600 && now.mins < 960) list.push({
+      p: 7, c: "var(--sol)", on: "var(--ink)", i: "uv",
+      t: uv != null && uv >= 8 ? `Índice UV ${uvLevel(uv)[0].toLowerCase()} (${num(uv)})` : t("Proteja-se do sol", "Protégete del sol"),
+      x: `${t("Procure sombra e reaplique o protetor. Tempo até as 16h", "Busca sombra y reaplica el protector. Tiempo hasta las 16 h")} · <b data-until="960">--:--:--</b>`,
+    });
+    else if (uv != null && uv >= 6) list.push({
+      p: 6, c: "var(--sol)", on: "var(--ink)", i: "uv", t: `Índice UV ${uvLevel(uv)[0].toLowerCase()} (${num(uv)})`,
+      x: t("Use protetor solar e chapéu e beba água mesmo sem sede.", "Usa protector solar y sombrero. Bebe agua aunque no tengas sed."),
+    });
+    const pmp = servicos.find((s) => s.id === "pmp");
+    if (pmp) list.push({
+      p: 2, c: "var(--natureza)", i: "turtle", t: t("Viu um animal marinho na areia?", "¿Viste un animal marino en la arena?"),
+      x: `${t("Não toque e não devolva ao mar. Ligue", "No lo toques ni lo devuelvas al mar. Llama al")} <a href="tel:${pmp.tel}">${esc(telFmt(pmp))}</a>.`,
+    });
+    list.push({
+      p: 1, c: "var(--pesca)", on: "var(--ink)", i: "child", t: t("Criança perdida?", "¿Menor perdido?"),
+      x: `${t("Avise o guarda-vidas imediatamente. Emergência", "Avisa al guardavidas de inmediato. Emergencia")} · <a href="tel:193">193</a>.`,
+    });
     alerts = list.sort((a, b) => b.p - a.p);
+    if (alerts[0]?.p >= 9) alerts = alerts.slice(0, 1);
     alertIdx = 0;
     showAlert(false);
     clearInterval(alertRot);
@@ -517,28 +658,28 @@
     mic.hidden = false;
     const label = $(".mic-label", mic);
     const hint = $("#searchHint");
-    const hintHTML = hint.innerHTML;
     let rec = null, downAt = 0, listening = false;
 
     function start() {
       if (listening) return;
       rec = new SR();
-      rec.lang = "pt-BR";
+      rec.lang = t("pt-BR", "es-AR");
       rec.interimResults = true;
       rec.maxAlternatives = 1;
       rec.onresult = (e) => {
         const txt = [...e.results].map((r) => r[0].transcript).join(" ");
         $("#q").value = txt;
+        state.cat = "todos";
         state.q = txt;
         renderGrid();
       };
-      rec.onend = () => { listening = false; mic.classList.remove("listening"); label.textContent = "Segure para falar"; hint.innerHTML = hintHTML; };
-      rec.onerror = (e) => { if (e.error === "not-allowed") toast("Permita o microfone para buscar por voz"); };
+      rec.onend = () => { listening = false; mic.classList.remove("listening"); label.textContent = t("Segure para falar", "Mantén pulsado para hablar"); hint.textContent = ""; };
+      rec.onerror = (e) => { if (e.error === "not-allowed") toast(t("Permita o microfone para buscar por voz", "Permite el acceso al micrófono para buscar por voz")); };
       try { rec.start(); } catch { return; }
       listening = true;
       mic.classList.add("listening");
-      label.textContent = "Ouvindo…";
-      hint.textContent = "Fale o que aconteceu. Solte o botão quando terminar.";
+      label.textContent = t("Ouvindo…", "Escuchando…");
+      hint.textContent = t("Fale o que aconteceu. Solte o botão quando terminar.", "Cuenta qué pasó. Suelta el botón al terminar.");
     }
     mic.addEventListener("pointerdown", (e) => { e.preventDefault(); downAt = Date.now(); if (listening) { rec.stop(); return; } start(); });
     const release = () => { if (listening && Date.now() - downAt > 450) rec.stop(); };
@@ -551,14 +692,6 @@
      NAVEGAÇÃO
      ========================================================= */
   function setupNav() {
-    const nav = $(".nav");
-    const dock = $(".dock");
-    const io = new IntersectionObserver(([e]) => {
-      nav.classList.toggle("stuck", !e.isIntersecting);
-      dock.classList.toggle("show", !e.isIntersecting);
-    }, { rootMargin: "-80px 0px 0px 0px" });
-    io.observe($(".hero-inner"));
-
     const links = $$("[data-spy]");
     const spy = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.dataset.spy === e.target.id));
@@ -569,24 +702,41 @@
   /* =========================================================
      EVENTOS DE UI
      ========================================================= */
-  let qT;
   $("#q").addEventListener("input", (e) => {
-    clearTimeout(qT);
-    qT = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 80);
+    state.q = e.target.value.trim();
+    state.cat = "todos";
+    renderGrid();
   });
   $("#q").addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.target.value = ""; state.q = ""; renderGrid(); }
-    if (e.key === "Enter") { const first = $("#grid [data-open]"); if (first && state.q) openService(first.dataset.open); }
+    if (e.key === "Enter" && state.q) {
+      e.preventDefault();
+      if (generalHelp.test(norm(state.q).trim())) openSOS();
+      else $("#matches button")?.click();
+    }
+  });
+  $("#goSearch").addEventListener("click", () => {
+    $("#q").focus();
+    $("#q").select();
+    $("#q").scrollIntoView({ block: "center" });
+  });
+  $(".all-link").addEventListener("click", () => {
+    $("#q").value = state.q = "";
+    state.cat = "todos";
+    renderGrid();
   });
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-cat].chip, [data-open], [data-copy], [data-share], .hint-chip, #sosOpen, #sosOpen2");
-    if (!t) return;
-    if (t.classList.contains("chip")) { state.cat = t.dataset.cat; renderGrid(); }
-    else if (t.dataset.open) { e.preventDefault(); openService(t.dataset.open); }
-    else if (t.dataset.copy) copy(t.dataset.copy);
-    else if (t.dataset.share) share(t.dataset.share);
-    else if (t.classList.contains("hint-chip")) { $("#q").value = t.textContent; state.q = t.textContent; state.cat = "todos"; renderGrid(); $("#q").focus(); }
-    else if (t.id === "sosOpen" || t.id === "sosOpen2") openSOS();
+    const control = e.target.closest("[data-cat].chip, [data-open], [data-copy], [data-share], [data-sos], #sosOpen, [data-lang]");
+    if (!control) return;
+    if (control.classList.contains("chip")) { state.cat = control.dataset.cat; renderGrid(); }
+    else if (control.dataset.open) { e.preventDefault(); openService(control.dataset.open); }
+    else if (control.dataset.copy) copy(control.dataset.copy);
+    else if (control.dataset.share) share(control.dataset.share);
+    else if (control.dataset.lang) {
+      lang = control.dataset.lang;
+      try { localStorage.setItem("pb_lang", lang); } catch {}
+      renderLanguage();
+    } else openSOS();
   });
 
   function openFromHash() {
@@ -598,18 +748,36 @@
   /* =========================================================
      INÍCIO
      ========================================================= */
-  $("#ftSeason").textContent = D.temporada;
-  $("#heroSeason").textContent = D.temporada;
-  const [ay, am, ad] = D.atualizadoEm.split("-");
-  $("#ftUpdated").textContent = `${ad}/${am}/${ay}`;
-
-  renderSOS();
-  renderGrid();
-  renderBeaches();
-  renderEvents();
-  applySun();
-  updateSky();
-  buildAlerts();
+  // Guarde o texto inicial para alternar sem recarregar a página ou perder a busca.
+  const labels = $$("[data-es]").map((el) => [el, el.textContent]);
+  const attributes = ["aria-label", "placeholder"].flatMap((attr) => {
+    const key = "data-" + attr.replace("aria-", "") + "-es";
+    return $$(`[${key}]`).map((el) => [el, attr, el.getAttribute(attr), el.getAttribute(key)]);
+  });
+  function renderLanguage() {
+    document.documentElement.lang = t("pt-BR", "es");
+    document.title = t("Painel Porto Belo · Para quem ligar na temporada", "Porto Belo · A quién llamar en temporada");
+    for (const [el, pt] of labels) el.textContent = t(pt, el.dataset.es);
+    for (const [el, attr, pt, es] of attributes) el.setAttribute(attr, t(pt, es));
+    for (const button of $$("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === lang);
+    $(".mic-label").textContent = t("Segure para falar", "Mantén pulsado para hablar");
+    $("#heroSeason").textContent = $("#ftSeason").textContent = D.temporada;
+    $("#cdTitle").textContent = t(D.contagem.titulo, D.contagem.tituloES || D.contagem.titulo);
+    tickCountdown();
+    renderSOS();
+    renderGrid();
+    renderBeaches();
+    renderEvents();
+    if (state.weather) applyWeather(...state.weather);
+    else {
+      if (state.weatherUnavailable) showUnavailable();
+      applySun();
+      updateSky();
+      buildAlerts();
+    }
+  }
+  $("#ftUpdated").textContent = D.atualizadoEm.split("-").reverse().join("/");
+  renderLanguage();
   setupVoice();
   setupNav();
   openFromHash();

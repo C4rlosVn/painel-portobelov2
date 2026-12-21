@@ -6,11 +6,13 @@ Site estático, sem framework e sem build: HTML, CSS e JavaScript puros. Abre di
 
 ## O que tem
 
+- **Português e espanhol** na barra superior. O idioma fica salvo no aparelho. A busca reconhece os dois idiomas e o microfone usa o idioma selecionado.
+- **Emergências na praia** no início e dentro do SOS fixo. Os atalhos incluem afogamento, criança perdida ou encontrada, água-viva, insolação, embarcação em perigo e animal marinho.
 - **Identidade visual oficial de Porto Belo**: logotipo, paleta (Sol, Cultura, Areia, Natureza, Mar, Pesca), tipografia IBM Plex Sans, tagline "Belo de ver. Melhor de viver." e as ilustrações do manual (tucano, onda, feira, camarão, igreja, boi, barco e ondas).
 - **Topo que muda com o dia**: amanhecer (Pesca), dia (Sol), pôr do sol (Cultura) e noite (Mar) seguem o horário real de Porto Belo, e o logo troca de cor junto.
 - **"Agora na orla"**: temperatura, sensação térmica, água do mar, ondas, índice UV, vento, nascer e pôr do sol. Os dados vêm da Open-Meteo, que é grátis e não pede chave. Sem internet, o nascer e o pôr do sol são calculados no próprio aparelho.
 - **Alertas que mudam sozinhos**: trovoada, mar agitado, sol forte (com contagem até as 16h), noite e animal marinho.
-- **Discagem rápida**: 193, 192, 190 e 185 no topo, botão SOS e barra fixa no celular.
+- **Discagem rápida** com 193, 192, 190 e 185. A barra do celular fica visível desde a abertura. O SOS também oferece acesso à Defesa Civil.
 - **Contatos por situação de praia e temporada**: Na água (afogamento, água-viva, embarcação, animal marinho), Na areia e na orla (criança perdida, insolação, furto, Guarda Municipal), Cidade e estrada (golpe do aluguel, água, luz, comida estragada, temporal, BR-101, Prefeitura) e Apoio e denúncia.
 - **Busca inteligente por texto ou voz**: entende "afogando", "som alto", "sem luz", "criança perdida", sem precisar de acento.
 - **Ficha de cada contato**: quando ligar, o que dizer na ligação, ligar, copiar número e compartilhar link direto (ex.: `/#s=pmp`).
@@ -24,7 +26,8 @@ Site estático, sem framework e sem build: HTML, CSS e JavaScript puros. Abre di
 ```
 index.html            página
 css/styles.css        visual
-js/data.js            TODOS os dados (telefones, praias, eventos), o único arquivo que você precisa editar no dia a dia
+js/data.js            telefones, serviços, praias e eventos em português
+js/es.js              textos dos serviços e praias em espanhol, por ID
 js/app.js             lógica
 sw.js                 modo offline
 manifest.webmanifest  instalação como app
@@ -54,6 +57,25 @@ python3 -m http.server 8000
 ```
 
 Depois abra http://localhost:8000.
+
+## Manter os dois idiomas
+
+- Use o mesmo ID em `js/data.js` e `js/es.js`. A descrição em português é usada se faltar uma tradução. Os botões de ligação e os destinos do WhatsApp usam os dados de `js/data.js`. Confira também os horários e números citados nos textos traduzidos.
+- Os nomes próprios das praias e os endereços de mapas ficam em português. Em eventos, o objeto opcional `es` permite traduzir `titulo`, `descricao` e `local`.
+- As traduções dos textos fixos estão em `data-es` no HTML e as das mensagens geradas em JavaScript usam `t(pt, es)`.
+- O idioma fica em `localStorage` com a chave `pb_lang`. O site abre em português na primeira visita. Voz, mapas, condições atualizadas e links externos podem depender de conexão. As chamadas precisam de rede telefônica.
+
+## Testes de interface
+
+Com Node.js 20 ou posterior, instale o Playwright para desenvolvimento e execute os testes. O painel continua funcionando sem instalação.
+
+```bash
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+node --test tests/painel.test.cjs
+```
+
+Para usar um Chromium já instalado, defina `CHROMIUM_PATH` com o caminho do executável. Os testes conferem os destinos dos botões sem discar e simulam o reconhecimento de voz.
 
 ## Checklist antes de publicar
 

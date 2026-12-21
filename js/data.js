@@ -1,8 +1,8 @@
 /* =========================================================
    Painel Porto Belo — DADOS EDITÁVEIS
    ---------------------------------------------------------
-   Tudo o que aparece no site sai daqui. Para mudar um
-   telefone, adicionar serviço ou evento, edite só este arquivo.
+   As traduções ficam em js/es.js. Para mudar um
+   telefone, edite aqui. Ao adicionar serviços, traduza os textos.
 
    Regra de ouro: só coloque número CONFIRMADO em canal oficial.
    Itens com `ativo: false` não aparecem no site (ficam
@@ -28,12 +28,12 @@ window.PB = {
     { id: "apoio", nome: "Apoio e denúncia" },
   ],
 
-  // Discagem rápida (topo + botão SOS)
+  // Discagem rápida (topo, barra fixa e botão SOS)
   sos: [
-    { tel: "193", nome: "Bombeiros", sub: "Afogamento, resgate, fogo", icone: "lifebuoy" },
-    { tel: "192", nome: "SAMU", sub: "Urgência médica", icone: "pulse" },
-    { tel: "190", nome: "Polícia Militar", sub: "Crime, briga, ameaça", icone: "shield" },
-    { tel: "185", nome: "Salvamar", sub: "Emergência no mar", icone: "anchor" },
+    { tel: "193", curto: "Resgate", nome: "Bombeiros", sub: "Afogamento, resgate, fogo", icone: "lifebuoy" },
+    { tel: "192", curto: "SAMU", nome: "SAMU", sub: "Urgência médica", icone: "pulse" },
+    { tel: "190", curto: "Polícia", nome: "Polícia Militar", sub: "Crime, briga, ameaça", icone: "shield" },
+    { tel: "185", curto: "No mar", nome: "Salvamar", sub: "Emergência no mar", icone: "anchor" },
   ],
 
   /* Contatos, na ordem em que aparecem no site.
@@ -56,7 +56,7 @@ window.PB = {
         "Banhista cansado, com câimbra ou sem conseguir voltar",
         "Incêndio, pessoa presa ou ferida em acidente",
       ],
-      dica: "Diga a praia e um ponto de referência (posto de guarda-vidas, quiosque, rua). Não entre no mar para salvar alguém sem saber nadar bem: jogue algo que flutue.",
+      dica: "Diga a praia e um ponto de referência (posto de guarda-vidas, quiosque, rua). Avise o guarda-vidas. Não entre na água para fazer o resgate. Se puder, jogue algo que flutue.",
       keywords: "afogamento afogando afogou correnteza repuxo vala corrente de retorno guarda vidas salva vidas resgate banhista caimbra nadar incendio fogo gas acidente preso bombeiros",
     },
     {
@@ -66,7 +66,7 @@ window.PB = {
       orgao: "Guarda-vidas — Corpo de Bombeiros Militar de SC",
       tel: "193",
       categoria: "agua",
-      icone: "lifebuoy",
+      icone: "jellyfish",
       quando: [
         "Queimadura de água-viva ou caravela",
         "Ferroada de bagre, arraia ou outro peixe",
@@ -275,7 +275,7 @@ window.PB = {
         "Veículo parado em local perigoso ou objeto na pista",
         "Motorista dirigindo de forma perigosa na rodovia",
       ],
-      dica: "Informe o sentido (Norte/Florianópolis ou Sul/Itapema) e o quilômetro aproximado ou a saída mais próxima.",
+      dica: "Informe o sentido da via, o quilômetro aproximado ou a saída mais próxima.",
       keywords: "prf rodovia br 101 br101 estrada acidente transito carro batida pista engarrafamento",
     },
     {
@@ -421,28 +421,28 @@ window.PB = {
   // Praias — descrições curtas e neutras. Links abrem a busca no Google Maps.
   praias: [
     {
-      nome: "Praia do Perequê",
+      id: "pereque", nome: "Praia do Perequê",
       resumo: "A maior praia da cidade, com cerca de 2,5 km de faixa de areia e mar aberto.",
       tags: ["Mais extensa", "Família"],
     },
     {
-      nome: "Praia do Centro",
+      id: "centro", nome: "Praia do Centro",
       resumo: "Orla central, junto ao píer turístico de onde saem os barcos para a ilha.",
       tags: ["Píer", "Passeios de barco"],
     },
     {
-      nome: "Ilha de Porto Belo",
+      id: "ilha", nome: "Ilha de Porto Belo",
       busca: "Ilha de Porto Belo, Porto Belo - SC",
       resumo: "Ilha de João da Cunha. Acesso só por barco, a partir do píer do Centro.",
       tags: ["Acesso por barco", "Passeio"],
     },
     {
-      nome: "Praia do Caixa d'Aço",
+      id: "caixa", nome: "Praia do Caixa d'Aço",
       resumo: "Porto natural de águas calmas e claras, famoso pelos bares flutuantes.",
       tags: ["Águas calmas", "Lanchas"],
     },
     {
-      nome: "Praia do Araçá",
+      id: "araca", nome: "Praia do Araçá",
       resumo: "Mar calmo, ponto de pescadores e bom para mergulho.",
       tags: ["Mergulho", "Pesca artesanal"],
     },
@@ -450,5 +450,5 @@ window.PB = {
 
   eventos: [],
 
-  contagem: { titulo: "Virada para 2027", alvo: "2027-01-01T00:00:00-03:00" },
+  contagem: { titulo: "Virada para 2027", tituloES: "Año Nuevo 2027", alvo: "2027-01-01T00:00:00-03:00" },
 };
