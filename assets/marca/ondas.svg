@@ -1,0 +1,82 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0.00 468.00 1440.00 342.00"><defs><clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 107 467.53 L 1440 467.53 L 1440 810 L 107 810 Z M 107 467.53 " />
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 1313.46 467.53 C 1095.61 467.53 979.11 555.32 900.87 594.28 C 834.53 627.32 780.44 642.92 699.52 642.92 C 641.23 642.92 569.02 634.83 468.28 619.31 C 404.53 609.48 349.22 605.87 302.35 605.87 C 172.38 605.87 107.40 633.64 107.40 633.64 L 107.40 873.26 L 1466.12 873.26 L 1466.12 480.64 C 1410.28 471.46 1359.59 467.53 1313.46 467.53 Z M 1313.46 467.53 " />
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 0.28 0.53 L 1333 0.53 L 1333 343 L 0.28 343 Z M 0.28 0.53 " />
+</clipPath>
+<clipPath id="clip-3">
+<path clip-rule="nonzero" d="M 1206.46 0.53 C 988.61 0.53 872.11 88.32 793.87 127.28 C 727.53 160.32 673.44 175.92 592.52 175.92 C 534.23 175.92 462.02 167.83 361.28 152.31 C 297.53 142.48 242.22 138.87 195.35 138.87 C 65.38 138.87 0.40 166.64 0.40 166.64 L 0.40 406.26 L 1359.12 406.26 L 1359.12 13.64 C 1303.28 4.46 1252.59 0.53 1206.46 0.53 Z M 1206.46 0.53 " />
+</clipPath>
+<clipPath id="clip-4">
+<rect x="0" y="0" width="1333" height="343" />
+</clipPath>
+<g id="source-5" clip-path="url(#clip-4)">
+<g clip-path="url(#clip-2)">
+<g clip-path="url(#clip-3)">
+<rect x="-423.8" y="-645.19" width="2073.6" height="1166.39" fill="rgb(0%, 65.48%, 49.40%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-5">
+<path clip-rule="nonzero" d="M 0 603 L 1284 603 L 1284 810 L 0 810 Z M 0 603 " />
+</clipPath>
+<clipPath id="clip-6">
+<path clip-rule="nonzero" d="M 170.69 603.10 C 46.96 603.10 -47.81 639.67 -48.00 639.75 L -48.00 873.26 L 1283.78 873.26 L 1283.78 668.60 C 1283.78 668.60 1154.89 645.14 1001.24 645.14 C 929.03 645.14 851.36 650.32 779.02 665.55 C 701.10 681.96 644.14 691.91 590.17 691.91 C 523.59 691.91 461.57 676.76 370.38 639.91 C 302.05 612.30 232.73 603.10 170.69 603.10 Z M 170.69 603.10 " />
+</clipPath>
+<clipPath id="clip-7">
+<path clip-rule="nonzero" d="M 0 0 L 1284 0 L 1284 207 L 0 207 Z M 0 0 " />
+</clipPath>
+<clipPath id="clip-8">
+<path clip-rule="nonzero" d="M 170.69 0.10 C 46.96 0.10 -47.81 36.67 -48.00 36.75 L -48.00 270.26 L 1283.78 270.26 L 1283.78 65.60 C 1283.78 65.60 1154.89 42.14 1001.24 42.14 C 929.03 42.14 851.36 47.32 779.02 62.55 C 701.10 78.96 644.14 88.91 590.17 88.91 C 523.59 88.91 461.57 73.76 370.38 36.91 C 302.05 9.30 232.73 0.10 170.69 0.10 Z M 170.69 0.10 " />
+</clipPath>
+<clipPath id="clip-9">
+<rect x="0" y="0" width="1284" height="207" />
+</clipPath>
+<g id="source-8" clip-path="url(#clip-9)">
+<g clip-path="url(#clip-7)">
+<g clip-path="url(#clip-8)">
+<rect x="-316.8" y="-781.19" width="2073.6" height="1166.39" fill="rgb(100%, 79.60%, 1.56%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-10">
+<path clip-rule="nonzero" d="M 0 624.55 L 1440 624.55 L 1440 810 L 0 810 Z M 0 624.55 " />
+</clipPath>
+<clipPath id="clip-11">
+<path clip-rule="nonzero" d="M 1466.12 627.22 C 1466.12 627.22 1251.19 604.32 1045.81 693.97 C 910.00 753.25 813.27 774.06 682.35 751.53 C 551.43 729.00 225.87 710.65 -48.00 738.18 L -48.00 873.26 L 1466.12 873.26 Z M 1466.12 627.22 " />
+</clipPath>
+<clipPath id="clip-12">
+<path clip-rule="nonzero" d="M 0 0.55 L 1440 0.55 L 1440 186 L 0 186 Z M 0 0.55 " />
+</clipPath>
+<clipPath id="clip-13">
+<path clip-rule="nonzero" d="M 1466.12 3.22 C 1466.12 3.22 1251.19 -19.67 1045.81 69.97 C 910.00 129.25 813.27 150.06 682.35 127.53 C 551.43 105.00 225.87 86.65 -48.00 114.18 L -48.00 249.26 L 1466.12 249.26 Z M 1466.12 3.22 " />
+</clipPath>
+<clipPath id="clip-14">
+<rect x="0" y="0" width="1440" height="186" />
+</clipPath>
+<g id="source-11" clip-path="url(#clip-14)">
+<g clip-path="url(#clip-12)">
+<g clip-path="url(#clip-13)">
+<rect x="-316.8" y="-802.19" width="2073.6" height="1166.39" fill="rgb(94.50%, 35.28%, 18.81%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+</defs><g clip-path="url(#clip-0)">
+<g clip-path="url(#clip-1)">
+<use xlink:href="#source-5" transform="matrix(1, 0, 0, 1, 107, 467)" />
+</g>
+</g>
+<g clip-path="url(#clip-5)">
+<g clip-path="url(#clip-6)">
+<use xlink:href="#source-8" transform="matrix(1, 0, 0, 1, 0, 603)" />
+</g>
+</g>
+<g clip-path="url(#clip-10)">
+<g clip-path="url(#clip-11)">
+<use xlink:href="#source-11" transform="matrix(1, 0, 0, 1, 0, 624)" />
+</g>
+</g>
+</svg>

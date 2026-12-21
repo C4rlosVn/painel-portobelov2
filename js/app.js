@@ -45,8 +45,7 @@
      CÉU DINÂMICO
      ========================================================= */
   const hero = $(".hero");
-  const sunG = $(".scene .sun");
-  const reflect = $(".scene .reflect");
+  const PHASE_COLOR = { day: "#FFCB04", dawn: "#00BFD7", sunset: "#F15A30", night: "#0072BC" };
 
   function updateSky() {
     const now = spNow();
@@ -54,29 +53,12 @@
     const t = now.mins;
     let phase;
     if (t < sun.rise - 40 || t > sun.set + 35) phase = "night";
-    else if (t < sun.rise + 45) phase = "dawn";
-    else if (t > sun.set - 70) phase = "sunset";
+    else if (t < sun.rise + 60) phase = "dawn";
+    else if (t > sun.set - 80) phase = "sunset";
     else phase = "day";
     if (hero.dataset.phase !== phase) hero.dataset.phase = phase;
-    $('meta[name="theme-color"]').content = phase === "day" ? "#0A1F33" : "#060d22";
-
-    // Posição do sol (ou da lua, à noite) num arco sobre a enseada
-    let p, isSun = t >= sun.rise - 20 && t <= sun.set + 20;
-    if (isSun) p = (t - sun.rise) / (sun.set - sun.rise);
-    else {
-      const nightLen = 1440 - (sun.set - sun.rise);
-      const since = t > sun.set ? t - sun.set : t + 1440 - sun.set;
-      p = since / nightLen;
-    }
-    p = Math.min(1.04, Math.max(-0.04, p));
-    const x = 520 + p * 860;
-    const y = 520 - Math.sin(Math.PI * Math.min(1, Math.max(0, p))) * 400;
-    sunG.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-    const disc = $(".disc", sunG);
-    disc.setAttribute("r", isSun ? 34 : 22);
-    const show = y < 520;
-    reflect.setAttribute("d", show ? `M${x - 26} 532 L${x + 26} 532 L${x + 140} 760 L${x - 140} 760Z` : "M0 0");
-    reflect.style.opacity = phase === "night" ? 0.18 : 0.45;
+    $('meta[name="theme-color"]').content = PHASE_COLOR[phase];
+    const isSun = t >= sun.rise && t <= sun.set;
     $("#nowIcon use").setAttribute("href", state.wx ? wxIcon(state.wx.current.weather_code, state.wx.current.is_day) : isSun ? "#i-sun" : "#i-moon");
   }
 
@@ -86,9 +68,9 @@
   function renderSOS() {
     $("#sosRow").innerHTML = D.sos.map((s) => `
       <a class="sos-card" role="listitem" href="tel:${s.tel}" aria-label="Ligar ${s.tel}, ${esc(s.nome)}">
-        <span class="sos-top"><span class="sos-num">${s.tel}</span>${icon(s.icone)}</span>
+        <span class="sos-badge">${icon(s.icone)}</span>
+        <span class="sos-num">${s.tel}</span>
         <span class="sos-name">${esc(s.nome)}</span>
-        <span class="sos-sub">${esc(s.sub)}</span>
       </a>`).join("");
   }
 
@@ -200,7 +182,7 @@
     }).join("") + (!state.q && state.cat === "todos" ? `
       <article class="card card-cta">
         <div class="card-body">
-          <span class="card-ico">${icon("info")}</span>
+          <img src="assets/marca/barco.svg" alt="" aria-hidden="true" />
           <h3>Não achou o que procura?</h3>
           <p class="card-org">Em perigo, não espere: ligue <a href="tel:190">190</a> ou <a href="tel:193">193</a>. Contatos da Prefeitura de Porto Belo entram aqui assim que forem confirmados.</p>
         </div>
@@ -237,7 +219,7 @@
     const cat = catById[s.categoria];
     history.replaceState(null, "", `#s=${s.id}`);
     openSheet(`
-      <div style="--c:var(--${colorVar(s.categoria)});--c-soft:color-mix(in srgb,var(--c) 10%,white)">
+      <div style="${catStyle(s.categoria)}">
         <span class="card-ico">${icon(s.icone)}</span>
         <h2 id="sheetTitle">${esc(s.nome)}</h2>
         <p class="card-org">${esc(s.orgao)}</p>
@@ -253,22 +235,24 @@
         ${s.link ? `<a class="sheet-link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.link.texto)} ${icon("ext")}</a>` : ""}
       </div>`, s.categoria);
   }
-  function colorVar(cat) {
-    return { emergencias: "coral", seguranca: "ocean", mar: "emerald", saude: "rose", servicos: "sun" }[cat] || "ocean";
+  const CAT_COLOR = { emergencias: ["cultura", "#fff"], seguranca: ["mar", "#fff"], mar: ["pesca", "var(--ink)"], saude: ["natureza", "#fff"], servicos: ["sol", "var(--ink)"] };
+  function catStyle(cat) {
+    const [c, on] = CAT_COLOR[cat] || CAT_COLOR.seguranca;
+    return `--c:var(--${c});--on-c:${on}`;
   }
   function openSOS() {
-    const colors = ["coral", "rose", "ocean", "emerald"];
+    const colors = [["cultura", "#fff"], ["natureza", "#fff"], ["mar", "#fff"], ["pesca", "var(--ink)"]];
     openSheet(`
       <h2 id="sheetTitle">Emergência</h2>
       <p class="card-org">Toque para ligar. As ligações são gratuitas.</p>
       <div class="sos-list">
         ${D.sos.map((s, i) => `
-          <a class="sos-item" href="tel:${s.tel}" style="--c:var(--${colors[i]});--c-soft:color-mix(in srgb,var(--c) 12%,white)">
+          <a class="sos-item" href="tel:${s.tel}" style="--c:var(--${colors[i][0]});--on-c:${colors[i][1]}">
             <span class="card-ico">${icon(s.icone)}</span>
             <span><b>${esc(s.nome)}</b><small>${esc(s.sub)}</small></span>
             <span class="sos-num">${s.tel}</span>
           </a>`).join("")}
-        <a class="sos-item" href="tel:199" style="--c:var(--sun);--c-soft:color-mix(in srgb,var(--c) 18%,white)">
+        <a class="sos-item" href="tel:199" style="--c:var(--sol);--on-c:var(--ink)">
           <span class="card-ico">${icon("storm")}</span>
           <span><b>Defesa Civil</b><small>Alagamento, deslizamento, temporal</small></span>
           <span class="sos-num">199</span>
@@ -371,11 +355,11 @@
   const dir = (deg) => DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
   function uvLevel(u) {
     if (u == null) return null;
-    if (u < 3) return ["Baixo", "#22c58b"];
-    if (u < 6) return ["Moderado", "#e0b400"];
-    if (u < 8) return ["Alto", "#ff8a3d"];
-    if (u < 11) return ["Muito alto", "#ff4d4d"];
-    return ["Extremo", "#a64dff"];
+    if (u < 3) return ["Baixo", "#00805f"];
+    if (u < 6) return ["Moderado", "#8a6a00"];
+    if (u < 8) return ["Alto", "#c9431c"];
+    if (u < 11) return ["Muito alto", "#b3261e"];
+    return ["Extremo", "#6a1fb0"];
   }
   const num = (v, d = 0) => (v == null || Number.isNaN(v) ? null : Number(v).toFixed(d).replace(".", ","));
 
@@ -434,7 +418,7 @@
         const uvMax = W.daily.uv_index_max[di];
         const l2 = uvLevel(uvMax);
         $("#sUv").textContent = num(uvMax) ?? "--";
-        if (l2) $("#sUvSub").innerHTML = `<span class="lvl" style="background:${l2[1]}22;color:${l2[1]}">${l2[0]}</span>${uvMax >= 6 ? " · use protetor" : ""}`;
+        if (l2) $("#sUvSub").innerHTML = `<span class="lvl">${l2[0]}</span>${uvMax >= 6 ? " · use protetor" : ""}`;
       }
     }
     if (S) {
@@ -475,13 +459,13 @@
     const c = state.wx?.current;
     const uv = state.wx ? hourVal(state.wx, "uv_index") : null;
     const list = [];
-    if (c && c.weather_code >= 95) list.push({ p: 10, c: "var(--coral)", i: "storm", t: "Trovoadas na região", x: "Saia da água e da faixa de areia e procure abrigo coberto. Raios atingem o ponto mais alto, e na praia esse ponto é você." });
-    if (state.wave != null && state.wave >= 1.5) list.push({ p: 9, c: "var(--coral)", i: "wave-h", t: `Mar agitado: ondas de ${num(state.wave, 1)} m`, x: "Entre na água só em frente a um posto de guarda-vidas e fique onde dá pé." });
-    if (now.mins > sun.set + 20 || now.mins < sun.rise) list.push({ p: 8, c: "var(--ocean)", i: "moon", t: "À noite, fique fora do mar", x: "Guarda-vidas trabalham durante o dia. Sem luz, ninguém consegue te ver se você precisar de ajuda." });
-    else if (now.mins >= 600 && now.mins < 960) list.push({ p: 7, c: "#f08c00", i: "uv", t: uv != null && uv >= 8 ? `Índice UV ${uvLevel(uv)[0].toLowerCase()} agora (${num(uv)})` : "Sol forte até as 16h", x: `Procure sombra e reaplique o protetor. Faltam <b data-until="960">--:--:--</b> para o sol ficar mais fraco.` });
-    else if (uv != null && uv >= 6) list.push({ p: 6, c: "#f08c00", i: "uv", t: `Índice UV ${uvLevel(uv)[0].toLowerCase()} (${num(uv)})`, x: "Use protetor solar e chapéu, e beba água mesmo sem sede." });
-    list.push({ p: 2, c: "var(--emerald)", i: "turtle", t: "Viu um animal marinho na areia?", x: `Não toque e não devolva ao mar. Ligue <a href="tel:08006423341">0800 642 3341</a> (Monitoramento de Praias).` });
-    list.push({ p: 1, c: "var(--rose)", i: "child", t: "Criança perdida? Vá ao guarda-vidas", x: `Combine um ponto de encontro e coloque pulseira com telefone. Emergência: <a href="tel:193">193</a>.` });
+    if (c && c.weather_code >= 95) list.push({ p: 10, c: "var(--cultura)", i: "storm", t: "Trovoadas na região", x: "Saia da água e da faixa de areia e procure abrigo coberto. Raios atingem o ponto mais alto, e na praia esse ponto é você." });
+    if (state.wave != null && state.wave >= 1.5) list.push({ p: 9, c: "var(--cultura)", i: "wave-h", t: `Mar agitado: ondas de ${num(state.wave, 1)} m`, x: "Entre na água só em frente a um posto de guarda-vidas e fique onde dá pé." });
+    if (now.mins > sun.set + 20 || now.mins < sun.rise) list.push({ p: 8, c: "var(--mar)", i: "moon", t: "À noite, fique fora do mar", x: "Guarda-vidas trabalham durante o dia. Sem luz, ninguém consegue te ver se você precisar de ajuda." });
+    else if (now.mins >= 600 && now.mins < 960) list.push({ p: 7, c: "var(--sol)", on: "var(--ink)", i: "uv", t: uv != null && uv >= 8 ? `Índice UV ${uvLevel(uv)[0].toLowerCase()} agora (${num(uv)})` : "Sol forte até as 16h", x: `Procure sombra e reaplique o protetor. Faltam <b data-until="960">--:--:--</b> para o sol ficar mais fraco.` });
+    else if (uv != null && uv >= 6) list.push({ p: 6, c: "var(--sol)", on: "var(--ink)", i: "uv", t: `Índice UV ${uvLevel(uv)[0].toLowerCase()} (${num(uv)})`, x: "Use protetor solar e chapéu, e beba água mesmo sem sede." });
+    list.push({ p: 2, c: "var(--natureza)", i: "turtle", t: "Viu um animal marinho na areia?", x: `Não toque e não devolva ao mar. Ligue <a href="tel:08006423341">0800 642 3341</a> (Monitoramento de Praias).` });
+    list.push({ p: 1, c: "var(--pesca)", on: "var(--ink)", i: "child", t: "Criança perdida? Vá ao guarda-vidas", x: `Combine um ponto de encontro e coloque pulseira com telefone. Emergência: <a href="tel:193">193</a>.` });
     alerts = list.sort((a, b) => b.p - a.p);
     alertIdx = 0;
     showAlert(false);
@@ -494,6 +478,7 @@
     if (!a) { el.hidden = true; return; }
     el.hidden = false;
     el.style.setProperty("--alert-c", a.c);
+    $(".alert-ico", el).style.color = a.on || "#fff";
     $(".alert-ico", el).innerHTML = icon(a.i);
     $("#alertTitle").textContent = a.t;
     $("#alertText").innerHTML = a.x;
@@ -603,6 +588,7 @@
      INÍCIO
      ========================================================= */
   $("#ftSeason").textContent = D.temporada;
+  $("#heroSeason").textContent = D.temporada;
   const [ay, am, ad] = D.atualizadoEm.split("-");
   $("#ftUpdated").textContent = `${ad}/${am}/${ay}`;
 

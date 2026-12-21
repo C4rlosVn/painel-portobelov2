@@ -6,7 +6,8 @@ Site estático, sem framework e sem build: HTML, CSS e JavaScript puros. Abre di
 
 ## O que tem
 
-- **Céu dinâmico no topo**: amanhecer, dia, pôr do sol e noite seguem o horário real de Porto Belo, e o sol (ou a lua) se move no céu.
+- **Identidade visual oficial de Porto Belo**: logotipo, paleta (Sol, Cultura, Areia, Natureza, Mar, Pesca), tipografia IBM Plex Sans, tagline "Belo de ver. Melhor de viver." e as ilustrações do manual (tucano, onda, feira, camarão, igreja, boi, barco e ondas).
+- **Topo que muda com o dia**: amanhecer (Pesca), dia (Sol), pôr do sol (Cultura) e noite (Mar) seguem o horário real de Porto Belo, e o logo troca de cor junto.
 - **"Agora na orla"**: temperatura, sensação térmica, água do mar, ondas, índice UV, vento, nascer e pôr do sol. Os dados vêm da Open-Meteo, que é grátis e não pede chave. Sem internet, o nascer e o pôr do sol são calculados no próprio aparelho.
 - **Alertas que mudam sozinhos**: trovoada, mar agitado, sol forte (com contagem até as 16h), noite e animal marinho.
 - **Discagem rápida**: 193, 192, 190 e 185 no topo, botão SOS e barra fixa no celular.
@@ -26,8 +27,24 @@ js/data.js            TODOS os dados (telefones, praias, eventos), o único arqu
 js/app.js             lógica
 sw.js                 modo offline
 manifest.webmanifest  instalação como app
-assets/icon.svg       ícone
+assets/icon.svg       ícone (sol da marca)
+assets/marca/         ilustrações vetoriais extraídas do manual de identidade visual
 ```
+
+## Identidade visual
+
+| Cor | Hex | Uso no site |
+|---|---|---|
+| Sol | `#FFCB04` | topo de dia, serviços, UV |
+| Cultura | `#F15A30` | logo, emergências, eventos, rodapé |
+| Areia | `#FFF0D9` | fundos de seção |
+| Natureza | `#00A77E` | saúde, balneabilidade |
+| Mar | `#0072BC` | segurança, dicas, topo à noite |
+| Pesca | `#00BFD7` | mar e animais, topo ao amanhecer |
+
+O logotipo está embutido no `index.html` como símbolo SVG (`#pb-logo`) e herda a cor via CSS (`color`).
+
+> **Uso da marca:** logotipo, tagline e ilustrações são da Prefeitura de Porto Belo. Antes de publicar, garanta autorização formal da Prefeitura (ou que o site seja publicado por ela).
 
 ## Rodar localmente
 

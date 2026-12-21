@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Painel Porto Belo · Para quem ligar na temporada</title>
   <meta name="description" content="Para quem ligar em Porto Belo/SC: emergências, segurança, mar, animais marinhos, saúde e serviços. Clima, mar e pôr do sol em tempo real. Temporada 2026–2027." />
-  <meta name="theme-color" content="#0A1F33" />
+  <meta name="theme-color" content="#FFCB04" />
   <meta property="og:title" content="Painel Porto Belo · Para quem ligar na temporada" />
   <meta property="og:description" content="Contatos rápidos de emergência e serviços, condições do mar e dicas de segurança em Porto Belo/SC." />
   <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -22,70 +22,23 @@
 
   <!-- ============ HERO ============ -->
   <header class="hero" id="topo" data-phase="day">
-    <svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" class="sky-0" />
-          <stop offset=".55" class="sky-1" />
-          <stop offset="1" class="sky-2" />
-        </linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" class="sea-0" />
-          <stop offset="1" class="sea-1" />
-        </linearGradient>
-        <radialGradient id="glow">
-          <stop offset="0" stop-color="#fff6d6" stop-opacity=".95" />
-          <stop offset=".35" class="glow-1" stop-opacity=".45" />
-          <stop offset="1" class="glow-1" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".55" />
-          <stop offset="1" stop-color="#fff" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="760" fill="url(#sky)" />
-      <g class="stars">
-        <circle cx="120" cy="80" r="1.4" /><circle cx="260" cy="150" r="1" /><circle cx="410" cy="60" r="1.6" />
-        <circle cx="560" cy="120" r="1" /><circle cx="700" cy="40" r="1.3" /><circle cx="860" cy="110" r="1.1" />
-        <circle cx="990" cy="70" r="1.6" /><circle cx="1130" cy="140" r="1" /><circle cx="1260" cy="50" r="1.4" />
-        <circle cx="1370" cy="120" r="1.1" /><circle cx="330" cy="230" r=".9" /><circle cx="1050" cy="220" r=".9" />
-        <circle cx="620" cy="200" r=".8" /><circle cx="1320" cy="250" r=".8" /><circle cx="190" cy="260" r=".8" />
-      </g>
-      <g class="clouds">
-        <path class="cloud c1" d="M180 190c10-24 46-30 62-12 14-18 52-14 58 12 22 0 34 20 18 32H172c-22-4-18-32 8-32z" />
-        <path class="cloud c2" d="M980 140c8-20 38-26 52-10 12-16 44-12 50 10 18 0 28 18 14 28H974c-18-4-16-28 6-28z" />
-        <path class="cloud c3" d="M620 250c6-14 28-18 38-7 9-11 32-8 36 7 13 0 20 12 10 20H615c-13-3-11-20 5-20z" />
-      </g>
-      <g class="sun"><circle r="150" fill="url(#glow)" /><circle class="disc" r="34" /></g>
-      <!-- Silhuetas: morros ao fundo, península, ilha -->
-      <path class="hill-far" d="M0 470 C120 430 210 400 330 418 C430 432 470 372 590 382 C700 392 740 440 860 436 C960 432 1010 392 1120 396 C1240 400 1330 440 1440 428 V560 H0Z" />
-      <path class="hill-mid" d="M760 520 C840 470 930 452 1030 470 C1120 486 1180 446 1280 452 C1360 458 1410 480 1440 486 V560 H760Z" />
-      <path class="island" d="M380 532 C410 500 446 486 488 492 C522 497 540 512 566 516 C590 520 612 526 624 536 Z" />
-      <g class="town">
-        <rect x="1010" y="500" width="12" height="16" /><rect x="1026" y="494" width="10" height="22" /><rect x="1040" y="502" width="14" height="14" />
-        <rect x="1060" y="490" width="9" height="26" /><rect x="1072" y="498" width="12" height="18" /><rect x="1088" y="504" width="16" height="12" />
-        <rect x="1108" y="496" width="10" height="20" /><rect x="1122" y="502" width="12" height="14" /><rect x="1138" y="506" width="14" height="10" />
-      </g>
-      <rect y="530" width="1440" height="230" fill="url(#sea)" />
-      <path class="reflect" d="M0 0" />
-      <g class="boat b1"><path d="M0 0 h46 l-8 10 h-32z" /><path d="M20 0 V-34 L40 -2z" class="sail" /></g>
-      <g class="boat b2"><path d="M0 0 h30 l-6 7 h-20z" /><path d="M13 0 V-22 L27 -1z" class="sail" /></g>
-      <g class="waves">
-        <path class="wave w1" d="M0 590 Q60 578 120 590 T240 590 T360 590 T480 590 T600 590 T720 590 T840 590 T960 590 T1080 590 T1200 590 T1320 590 T1440 590 T1560 590 T1680 590 T1800 590 T1920 590 T2040 590 T2160 590 T2280 590 T2400 590 T2520 590 T2640 590 T2760 590 T2880 590 V760 H0Z" />
-        <path class="wave w2" d="M0 640 Q80 624 160 640 T320 640 T480 640 T640 640 T800 640 T960 640 T1120 640 T1280 640 T1440 640 T1600 640 T1760 640 T1920 640 T2080 640 T2240 640 T2400 640 T2560 640 T2720 640 T2880 640 V760 H0Z" />
-        <path class="wave w3" d="M0 700 Q100 682 200 700 T400 700 T600 700 T800 700 T1000 700 T1200 700 T1400 700 T1600 700 T1800 700 T2000 700 T2200 700 T2400 700 T2600 700 T2800 700 T3000 700 V760 H0Z" />
-      </g>
-    </svg>
-    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-deco" aria-hidden="true">
+      <img class="deco deco-camarao" src="assets/marca/camarao.svg" alt="" />
+      <img class="deco deco-boi ghost" src="assets/marca/boi.svg" alt="" />
+      <img class="deco deco-barco ghost" src="assets/marca/barco.svg" alt="" />
+      <img class="deco deco-sol" src="assets/marca/sol.svg" alt="" />
+      <span class="stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
 
-    <div class="hero-inner wrap">
+    <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="kicker"><span class="kicker-dot"></span>Porto Belo · SC <span class="sep">/</span> Costa Esmeralda</p>
-        <h1>Para quem ligar em <em>Porto&nbsp;Belo</em>?</h1>
-        <p class="lead">Emergências, mar, saúde e serviços públicos em um só lugar. Ache o contato certo em segundos e ligue com um toque.</p>
-
-        <div class="sos-row" role="list" aria-label="Discagem rápida de emergência" id="sosRow"></div>
-        <p class="sos-note">Ligações gratuitas, funcionam de qualquer celular, mesmo sem crédito.</p>
+        <p class="pill pill-hero"><span class="pill-dot"></span><span id="heroSeason">Temporada 2026–2027</span></p>
+        <h1>
+          <span class="h1-top">Para quem ligar em</span>
+          <svg class="h1-logo" viewBox="0 0 592.05 526.17" role="img" aria-label="Porto Belo"><use href="#pb-logo" /></svg>
+        </h1>
+        <p class="tagline">Belo de ver. Melhor de viver.</p>
+        <p class="lead">Emergências, mar, saúde e serviços públicos num só lugar. Ache o contato certo em segundos e ligue com um toque.</p>
       </div>
 
       <aside class="now" aria-labelledby="nowTitle" aria-live="polite">
@@ -112,7 +65,10 @@
       </aside>
     </div>
 
-    <div class="wrap">
+    <div class="wrap hero-bottom">
+      <div class="sos-row" role="list" aria-label="Discagem rápida de emergência" id="sosRow"></div>
+      <p class="sos-note">Ligações gratuitas. Funcionam de qualquer celular, mesmo sem crédito.</p>
+
       <div class="alert" id="alert" hidden>
         <div class="alert-ico"><svg class="ico"><use href="#i-sun" /></svg></div>
         <div class="alert-body">
@@ -122,20 +78,22 @@
         <div class="alert-count" id="alertCount" hidden></div>
       </div>
     </div>
+
+    <img class="hero-waves" src="assets/marca/ondas.svg" alt="" aria-hidden="true" />
   </header>
 
   <!-- ============ NAV ============ -->
   <nav class="nav" aria-label="Seções">
     <div class="wrap nav-inner">
       <a class="brand" href="#topo" aria-label="Painel Porto Belo, voltar ao topo">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo" /></svg>
-        <span>Painel <b>Porto Belo</b></span>
+        <svg class="brand-logo" viewBox="0 0 592.05 526.17" aria-hidden="true"><use href="#pb-logo" /></svg>
+        <span class="brand-sub">Painel da<br />temporada</span>
       </a>
       <div class="nav-links" role="list">
         <a role="listitem" href="#contatos" data-spy="contatos">Contatos</a>
-        <a role="listitem" href="#praias" data-spy="praias">Praias e Mar</a>
+        <a role="listitem" href="#praias" data-spy="praias">Praias e mar</a>
         <a role="listitem" href="#eventos" data-spy="eventos">Eventos</a>
-        <a role="listitem" href="#dicas" data-spy="dicas">Dicas e Segurança</a>
+        <a role="listitem" href="#dicas" data-spy="dicas">Dicas e segurança</a>
       </div>
       <button class="sos-btn" type="button" id="sosOpen" aria-haspopup="dialog">
         <span class="pulse-dot" aria-hidden="true"></span>SOS
@@ -148,9 +106,11 @@
     <section class="section" id="contatos" aria-labelledby="contatosTitle">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">01 · Contatos</p>
-          <h2 id="contatosTitle">O que aconteceu?</h2>
-          <p class="section-lead">Escreva ou fale do seu jeito: “tartaruga na areia”, “som alto”, “criança perdida”. A gente mostra quem resolve.</p>
+          <img class="section-art" src="assets/marca/tucano.svg" alt="" aria-hidden="true" />
+          <div>
+            <h2 id="contatosTitle">Contatos<span class="dot">.</span></h2>
+            <p class="section-lead">O que aconteceu? Escreva ou fale do seu jeito: “tartaruga na areia”, “som alto”, “criança perdida”. A gente mostra quem resolve.</p>
+          </div>
         </div>
 
         <div class="search" role="search">
@@ -161,7 +121,7 @@
             <svg class="ico" aria-hidden="true"><use href="#i-mic" /></svg><span class="mic-label">Segure para falar</span>
           </button>
         </div>
-        <p class="search-hint" id="searchHint">Dica: digite uma palavra como <button type="button" class="hint-chip">afogamento</button> <button type="button" class="hint-chip">tartaruga</button> <button type="button" class="hint-chip">sem luz</button> <button type="button" class="hint-chip">som alto</button></p>
+        <p class="search-hint" id="searchHint">Experimente: <button type="button" class="hint-chip">afogamento</button> <button type="button" class="hint-chip">tartaruga</button> <button type="button" class="hint-chip">sem luz</button> <button type="button" class="hint-chip">som alto</button></p>
 
         <div class="chips" role="tablist" aria-label="Filtrar por categoria" id="chips"></div>
         <p class="count" id="count" aria-live="polite"></p>
@@ -169,7 +129,7 @@
         <div class="grid" id="grid"></div>
 
         <div class="empty" id="empty" hidden>
-          <svg class="ico ico-xl" aria-hidden="true"><use href="#i-search" /></svg>
+          <img src="assets/marca/esfera.svg" alt="" aria-hidden="true" />
           <h3>Não achamos esse serviço</h3>
           <p>Tente outra palavra. Se for urgente, não espere: ligue <a href="tel:190">190</a> (polícia) ou <a href="tel:193">193</a> (bombeiros).</p>
         </div>
@@ -177,19 +137,21 @@
     </section>
 
     <!-- ============ PRAIAS ============ -->
-    <section class="section section-sand" id="praias" aria-labelledby="praiasTitle">
+    <section class="section section-areia" id="praias" aria-labelledby="praiasTitle">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">02 · Praias e Mar</p>
-          <h2 id="praiasTitle">Antes de entrar no mar</h2>
-          <p class="section-lead">Condições da água agora, qualidade para banho e o caminho até cada praia.</p>
+          <img class="section-art" src="assets/marca/onda.svg" alt="" aria-hidden="true" />
+          <div>
+            <h2 id="praiasTitle">Praias e mar<span class="dot">.</span></h2>
+            <p class="section-lead">Antes de entrar na água: condições agora, qualidade para banho e o caminho até cada praia.</p>
+          </div>
         </div>
 
         <div class="sea-stats" id="seaStats">
-          <div class="stat"><span class="stat-label">Temperatura da água</span><span class="stat-val" id="sSea">--</span><span class="stat-sub">na enseada</span></div>
-          <div class="stat"><span class="stat-label">Altura das ondas</span><span class="stat-val" id="sWave">--</span><span class="stat-sub" id="sWaveSub">—</span></div>
-          <div class="stat"><span class="stat-label">Índice UV máximo hoje</span><span class="stat-val" id="sUv">--</span><span class="stat-sub" id="sUvSub">—</span></div>
-          <div class="stat"><span class="stat-label">Pôr do sol</span><span class="stat-val" id="sSet">--</span><span class="stat-sub" id="sSetSub">—</span></div>
+          <div class="stat stat-pesca"><span class="stat-label">Temperatura da água</span><span class="stat-val" id="sSea">--</span><span class="stat-sub">na enseada</span></div>
+          <div class="stat stat-mar"><span class="stat-label">Altura das ondas</span><span class="stat-val" id="sWave">--</span><span class="stat-sub" id="sWaveSub">—</span></div>
+          <div class="stat stat-sol"><span class="stat-label">Índice UV máximo hoje</span><span class="stat-val" id="sUv">--</span><span class="stat-sub" id="sUvSub">—</span></div>
+          <div class="stat stat-cultura"><span class="stat-label">Pôr do sol</span><span class="stat-val" id="sSet">--</span><span class="stat-sub" id="sSetSub">—</span></div>
         </div>
 
         <div class="beach-layout">
@@ -202,7 +164,7 @@
         </div>
 
         <a class="balneab" href="https://balneabilidade.ima.sc.gov.br/" target="_blank" rel="noopener">
-          <span class="balneab-ico"><svg class="ico"><use href="#i-flask" /></svg></span>
+          <img class="balneab-art" src="assets/marca/prancha.svg" alt="" aria-hidden="true" />
           <span class="balneab-body">
             <strong>A praia está própria para banho?</strong>
             <span>Consulte o relatório oficial de balneabilidade do IMA/SC, atualizado semanalmente, com os pontos de coleta de Porto Belo.</span>
@@ -216,13 +178,18 @@
     <section class="section" id="eventos" aria-labelledby="eventosTitle">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">03 · Eventos</p>
-          <h2 id="eventosTitle">Fim de ano em Porto Belo</h2>
+          <img class="section-art" src="assets/marca/feira.svg" alt="" aria-hidden="true" />
+          <div>
+            <h2 id="eventosTitle">Eventos<span class="dot">.</span></h2>
+            <p class="section-lead">Fim de ano em Porto Belo: o que vem por aí e como aproveitar com segurança.</p>
+          </div>
         </div>
 
         <div class="countdown" id="countdown">
+          <img class="cd-art cd-igreja" src="assets/marca/igreja.svg" alt="" aria-hidden="true" />
+          <img class="cd-art cd-boi" src="assets/marca/boi.svg" alt="" aria-hidden="true" />
           <div class="countdown-copy">
-            <p class="countdown-kicker">Contagem regressiva</p>
+            <p class="pill pill-light">Contagem regressiva</p>
             <h3 id="cdTitle">Virada para 2027</h3>
             <p>Na virada, a orla lota: combine um ponto de encontro com a família e identifique as crianças com pulseira e telefone.</p>
           </div>
@@ -242,11 +209,15 @@
     </section>
 
     <!-- ============ DICAS ============ -->
-    <section class="section section-ink" id="dicas" aria-labelledby="dicasTitle">
+    <section class="section section-mar" id="dicas" aria-labelledby="dicasTitle">
+      <img class="dicas-wave" src="assets/marca/onda.svg" alt="" aria-hidden="true" />
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">04 · Dicas e Segurança</p>
-          <h2 id="dicasTitle">O que salva vidas na praia</h2>
+          <img class="section-art" src="assets/marca/sol.svg" alt="" aria-hidden="true" />
+          <div>
+            <h2 id="dicasTitle">Dicas e segurança<span class="dot">.</span></h2>
+            <p class="section-lead">O básico que salva vidas na praia.</p>
+          </div>
         </div>
 
         <div class="bento">
@@ -310,23 +281,24 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <a class="brand brand-light" href="#topo">
-          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo" /></svg>
-          <span>Painel <b>Porto Belo</b></span>
-        </a>
-        <p class="footer-tag">Porto Belo/SC · <span id="ftSeason">Temporada 2026–2027</span><br />Informação que ajuda a cuidar da nossa orla.</p>
-      </div>
-      <div class="footer-notes">
-        <p><strong>Privacidade:</strong> este site não usa rastreadores, não pede cadastro e não guarda dados pessoais. A busca por voz é processada pelo seu navegador.</p>
-        <p><strong>Aviso:</strong> os contatos vêm de canais oficiais e podem mudar. Atualizado em <span id="ftUpdated">—</span>. Clima e mar: Open-Meteo. Mapa: © colaboradores do OpenStreetMap.</p>
+    <img class="footer-waves" src="assets/marca/ondas.svg" alt="" aria-hidden="true" />
+    <div class="footer-body">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <svg class="footer-logo" viewBox="0 0 592.05 526.17" role="img" aria-label="Porto Belo"><use href="#pb-logo" /></svg>
+          <p class="footer-tag">Belo de ver.<br />Melhor de viver.</p>
+        </div>
+        <div class="footer-notes">
+          <p class="footer-season">Painel da temporada · <span id="ftSeason">Temporada 2026–2027</span><br />Informação que ajuda a cuidar da nossa orla.</p>
+          <p><strong>Privacidade:</strong> este site não usa rastreadores, não pede cadastro e não guarda dados pessoais. A busca por voz é processada pelo seu navegador.</p>
+          <p><strong>Aviso:</strong> os contatos vêm de canais oficiais e podem mudar. Atualizado em <span id="ftUpdated">—</span>. Clima e mar: Open-Meteo. Mapa: © colaboradores do OpenStreetMap.</p>
+        </div>
       </div>
     </div>
   </footer>
 
   <!-- Barra fixa de emergência (celular) -->
-  <div class="dock" aria-hidden="false">
+  <div class="dock">
     <a href="tel:193" class="dock-btn"><svg class="ico"><use href="#i-lifebuoy" /></svg>193</a>
     <a href="tel:192" class="dock-btn"><svg class="ico"><use href="#i-pulse" /></svg>192</a>
     <a href="tel:190" class="dock-btn"><svg class="ico"><use href="#i-shield" /></svg>190</a>
@@ -343,15 +315,363 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- ============ MARCA (lettering oficial, cor via CSS currentColor) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="lg-clip-0">
+<path clip-rule="nonzero" d="M 527 261.18 L 645.98 261.18 L 645.98 380 L 527 380 Z M 527 261.18 " />
+</clipPath>
+<clipPath id="lg-clip-1">
+<path clip-rule="nonzero" d="M 555.50 326.15 C 552.38 315.64 554.92 304.39 562.30 296.08 C 568.78 288.76 577.96 284.89 587.44 285.30 C 588.76 285.36 590.08 285.50 591.40 285.72 C 604.00 287.80 614.56 298.26 617.09 311.14 L 617.10 311.19 C 619.67 322.88 614.32 335.91 604.04 342.92 C 595.60 348.90 585.16 350.39 575.39 347.01 C 565.67 343.64 558.42 336.04 555.50 326.15 M 547.28 276.17 C 531.25 290.38 524.31 311.52 528.73 332.73 C 532.93 352.51 546.84 368.60 565.95 375.80 C 572.03 378.08 578.29 379.34 584.54 379.62 C 597.96 380.20 611.30 376.21 622.35 367.97 C 641.48 353.92 650.34 327.89 643.89 304.67 C 639.08 286.01 624.59 270.61 606.07 264.50 C 585.41 257.50 563.44 261.87 547.28 276.17 " />
+</clipPath>
+<clipPath id="lg-clip-2">
+<path clip-rule="nonzero" d="M 0 0.18 L 118.98 0.18 L 118.98 119 L 0 119 Z M 0 0.18 " />
+</clipPath>
+<clipPath id="lg-clip-3">
+<path clip-rule="nonzero" d="M 28.50 65.15 C 25.38 54.64 27.92 43.39 35.30 35.08 C 41.78 27.76 50.96 23.89 60.44 24.30 C 61.76 24.36 63.08 24.50 64.40 24.72 C 77.00 26.80 87.56 37.26 90.09 50.14 L 90.10 50.19 C 92.67 61.88 87.32 74.91 77.04 81.92 C 68.60 87.90 58.16 89.39 48.39 86.01 C 38.67 82.64 31.42 75.04 28.50 65.15 M 20.28 15.17 C 4.25 29.38 -2.68 50.52 1.73 71.73 C 5.93 91.51 19.84 107.60 38.95 114.80 C 45.03 117.08 51.29 118.34 57.54 118.62 C 70.96 119.20 84.30 115.21 95.35 106.97 C 114.48 92.92 123.34 66.89 116.89 43.67 C 112.08 25.01 97.59 9.61 79.07 3.50 C 58.41 -3.49 36.44 0.87 20.28 15.17 " />
+</clipPath>
+<clipPath id="lg-clip-4">
+<rect x="0" y="0" width="119" height="119" />
+</clipPath>
+<g id="lg-source-5" clip-path="url(#lg-clip-4)">
+<g clip-path="url(#lg-clip-2)">
+<g clip-path="url(#lg-clip-3)">
+<rect x="-843.8" y="-439.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-5">
+<path clip-rule="nonzero" d="M 388.65 126.51 L 619.39 126.51 L 619.39 367.55 L 388.65 367.55 Z M 388.65 126.51 " />
+</clipPath>
+<clipPath id="lg-clip-6">
+<path clip-rule="nonzero" d="M 484.45 344.96 C 486.45 351.13 488.70 357.29 491.15 363.26 C 491.83 364.92 493.12 366.19 494.77 366.84 C 495.45 367.11 496.17 367.26 496.87 367.29 C 497.89 367.33 498.90 367.13 499.85 366.69 L 516.26 359.13 C 519.48 357.65 520.91 353.82 519.44 350.58 C 509.57 328.89 502.57 303.37 498.00 272.58 C 497.96 272.27 497.92 271.97 497.87 271.66 C 521.69 269.32 542.38 264.39 561.08 256.62 C 578.37 249.29 592.27 239.70 602.37 228.13 C 617.56 211.01 623.01 189.17 616.97 169.73 C 607.53 139.28 576.08 126.09 549.12 126.53 C 493.85 126.92 435.96 156.07 390.33 206.5 C 389.13 207.82 388.55 209.53 388.67 211.31 C 388.80 213.08 389.64 214.69 391.01 215.83 L 399.57 222.89 C 402.23 225.09 406.14 224.82 408.47 222.25 C 409.11 221.56 409.67 220.95 409.90 220.70 C 420.81 209.19 433.40 198.37 447.32 188.51 C 470.57 172.16 507.08 152.76 549.04 153.24 C 557.58 153.35 565.55 155 572.11 158.01 C 581.84 162.41 588.82 170.43 590.78 179.42 C 591.98 185.55 593.41 206.92 561.61 224.09 C 543.78 233.62 521.23 239.54 494.57 241.72 C 493.17 224.21 492.71 206.67 493.21 189.52 C 493.31 186.05 490.69 183.13 487.24 182.86 L 476.02 182 C 474.30 181.86 472.62 182.41 471.32 183.53 C 470.01 184.66 469.21 186.23 469.08 187.96 C 469 189.16 468.91 190.26 468.87 190.78 C 467.82 207.41 467.62 224.86 468.27 242.68 C 456.58 242.64 444.30 242.05 430.81 240.87 C 427.26 240.57 424.14 243.19 423.81 246.73 L 422.14 264.89 C 421.97 266.64 422.51 268.33 423.64 269.66 C 424.78 271 426.37 271.81 428.12 271.94 C 437.20 272.61 445.67 273.03 454.02 273.23 C 459.61 273.32 465.09 273.30 470.34 273.20 C 472.98 299.80 477.60 323.28 484.45 344.94 " />
+</clipPath>
+<clipPath id="lg-clip-7">
+<path clip-rule="nonzero" d="M 0.65 0.51 L 231.39 0.51 L 231.39 241.44 L 0.65 241.44 Z M 0.65 0.51 " />
+</clipPath>
+<clipPath id="lg-clip-8">
+<path clip-rule="nonzero" d="M 96.45 218.96 C 98.45 225.13 100.70 231.29 103.15 237.26 C 103.83 238.92 105.12 240.19 106.77 240.84 C 107.45 241.11 108.17 241.26 108.87 241.29 C 109.89 241.33 110.90 241.13 111.85 240.69 L 128.26 233.13 C 131.48 231.65 132.91 227.82 131.44 224.58 C 121.57 202.89 114.57 177.37 110.00 146.58 C 109.96 146.27 109.92 145.97 109.87 145.66 C 133.69 143.32 154.38 138.39 173.08 130.62 C 190.37 123.29 204.27 113.70 214.37 102.13 C 229.56 85.01 235.01 63.17 228.97 43.73 C 219.53 13.28 188.08 0.09 161.12 0.53 C 105.85 0.92 47.96 30.07 2.33 80.5 C 1.13 81.82 0.55 83.53 0.67 85.31 C 0.80 87.08 1.64 88.69 3.01 89.83 L 11.57 96.89 C 14.23 99.09 18.14 98.82 20.47 96.25 C 21.11 95.56 21.67 94.95 21.90 94.70 C 32.81 83.19 45.40 72.37 59.32 62.51 C 82.57 46.16 119.08 26.76 161.04 27.24 C 169.58 27.35 177.55 29 184.11 32.01 C 193.84 36.41 200.82 44.43 202.78 53.42 C 203.98 59.55 205.41 80.92 173.61 98.09 C 155.78 107.62 133.23 113.54 106.57 115.72 C 105.17 98.21 104.71 80.67 105.21 63.52 C 105.31 60.05 102.69 57.13 99.24 56.86 L 88.02 56 C 86.30 55.86 84.62 56.41 83.32 57.53 C 82.01 58.66 81.21 60.23 81.08 61.96 C 81 63.16 80.91 64.26 80.87 64.78 C 79.82 81.41 79.62 98.86 80.27 116.68 C 68.58 116.64 56.30 116.05 42.81 114.87 C 39.26 114.57 36.14 117.19 35.81 120.73 L 34.14 138.89 C 33.97 140.64 34.51 142.33 35.64 143.66 C 36.78 145 38.37 145.81 40.12 145.94 C 49.20 146.61 57.67 147.03 66.02 147.23 C 71.61 147.32 77.09 147.30 82.34 147.20 C 84.98 173.80 89.60 197.28 96.45 218.94 " />
+</clipPath>
+<clipPath id="lg-clip-9">
+<rect x="0" y="0" width="232" height="242" />
+</clipPath>
+<g id="lg-source-8" clip-path="url(#lg-clip-9)">
+<g clip-path="url(#lg-clip-7)">
+<g clip-path="url(#lg-clip-8)">
+<rect x="-704.8" y="-304.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-10">
+<path clip-rule="nonzero" d="M 459.42 396.22 L 651.49 396.22 L 651.49 647 L 459.42 647 Z M 459.42 396.22 " />
+</clipPath>
+<clipPath id="lg-clip-11">
+<path clip-rule="nonzero" d="M 611.29 486.40 L 611.28 486.40 C 604.32 482.55 596.39 479.59 588.14 477.74 C 599.26 467.61 605.77 456.25 607.5 443.98 C 610.73 421.38 594.55 400.75 570.70 397.04 C 557.73 394.73 545.23 397.77 533.61 401.41 C 507.02 410.20 483.63 427.60 467.75 450.41 C 466.71 451.89 466.33 453.76 466.73 455.53 C 467.13 457.29 468.23 458.81 469.79 459.72 L 479.34 465.28 C 482.25 466.97 485.92 466.16 487.89 463.41 C 488.41 462.67 488.95 461.94 489.5 461.22 C 505.78 439.92 529.57 425.18 554.80 420.79 C 564.90 418.92 577.87 421.53 582.49 431.70 C 585.33 438.07 584.21 449.36 571.69 460.24 C 563.46 467.42 553.14 473.22 540.16 477.94 C 540.15 477.89 540.14 477.83 540.13 477.78 C 538.83 469.03 537.93 461.94 537.30 455.48 C 536.95 452.05 534.00 449.51 530.54 449.66 L 519.35 450.21 C 517.61 450.30 516.00 451.07 514.84 452.37 C 513.68 453.68 513.10 455.34 513.21 457.09 C 513.62 463.44 514.39 474.98 514.97 480.96 C 518.99 519.05 525.91 552.24 536.13 582.37 C 537.42 586.49 539.51 591.88 541.18 596.20 C 541.83 597.87 543.08 599.16 544.73 599.85 C 546.38 600.53 548.17 600.51 549.81 599.80 L 566.31 592.58 C 567.90 591.89 569.12 590.62 569.75 589.01 C 570.37 587.40 570.34 585.63 569.63 584.05 L 569.43 583.58 C 568.23 580.86 566.92 577.88 566.14 576.08 C 557.12 553.81 549.83 528.94 544.44 502.12 C 577.34 495.83 596.34 506.21 604.80 513.06 C 626.29 530.78 630.39 562.80 614.13 585.97 C 599.83 606.77 573.65 618.98 547.37 617.04 C 545.50 616.96 543.25 616.63 541.26 616.34 L 540.06 616.17 C 537.87 615.74 535.09 615.17 532.86 614.53 C 525.89 612.61 519.08 609.57 512.60 605.50 C 502.92 599.42 494.06 590.90 486.25 580.17 C 484.17 577.30 480.25 576.61 477.33 578.60 L 462.25 588.98 C 460.78 589.98 459.82 591.5 459.52 593.24 C 459.23 594.97 459.63 596.71 460.68 598.13 C 483.62 629.32 516.80 646.69 551.19 646.69 C 559.55 646.69 567.99 645.66 576.37 643.56 C 595.51 638.89 613.44 628.53 626.86 614.39 C 641.24 599.26 649.55 581.02 650.91 561.67 C 653.39 531.21 637.48 500.96 611.30 486.39 " />
+</clipPath>
+<clipPath id="lg-clip-12">
+<path clip-rule="nonzero" d="M 0.42 0.22 L 192.49 0.22 L 192.49 250.80 L 0.42 250.80 Z M 0.42 0.22 " />
+</clipPath>
+<clipPath id="lg-clip-13">
+<path clip-rule="nonzero" d="M 152.29 90.40 L 152.28 90.40 C 145.32 86.55 137.39 83.59 129.14 81.74 C 140.26 71.61 146.77 60.25 148.5 47.98 C 151.73 25.38 135.55 4.75 111.70 1.04 C 98.73 -1.26 86.23 1.77 74.61 5.41 C 48.02 14.20 24.63 31.60 8.75 54.41 C 7.71 55.89 7.33 57.76 7.73 59.53 C 8.13 61.29 9.23 62.81 10.79 63.72 L 20.34 69.28 C 23.25 70.97 26.92 70.16 28.89 67.41 C 29.41 66.67 29.95 65.94 30.5 65.22 C 46.78 43.92 70.57 29.18 95.80 24.79 C 105.90 22.92 118.87 25.53 123.49 35.70 C 126.33 42.07 125.21 53.36 112.69 64.24 C 104.46 71.42 94.14 77.22 81.16 81.94 C 81.15 81.89 81.14 81.83 81.13 81.78 C 79.83 73.03 78.93 65.94 78.30 59.48 C 77.95 56.05 75.00 53.51 71.54 53.66 L 60.35 54.21 C 58.61 54.30 57.00 55.07 55.84 56.37 C 54.68 57.68 54.10 59.34 54.21 61.09 C 54.62 67.44 55.39 78.98 55.97 84.96 C 59.99 123.05 66.91 156.24 77.13 186.37 C 78.42 190.49 80.51 195.88 82.18 200.20 C 82.83 201.87 84.08 203.16 85.73 203.85 C 87.38 204.53 89.17 204.51 90.81 203.80 L 107.31 196.58 C 108.90 195.89 110.12 194.62 110.75 193.01 C 111.37 191.40 111.34 189.63 110.63 188.05 L 110.43 187.58 C 109.23 184.86 107.92 181.88 107.14 180.08 C 98.12 157.81 90.83 132.94 85.44 106.12 C 118.34 99.83 137.34 110.21 145.80 117.06 C 167.29 134.78 171.39 166.80 155.13 189.97 C 140.83 210.77 114.65 222.98 88.37 221.04 C 86.50 220.96 84.25 220.63 82.26 220.34 L 81.06 220.17 C 78.87 219.74 76.09 219.17 73.86 218.53 C 66.89 216.61 60.08 213.57 53.60 209.50 C 43.92 203.42 35.06 194.90 27.25 184.17 C 25.17 181.30 21.25 180.61 18.33 182.60 L 3.25 192.98 C 1.78 193.98 0.82 195.5 0.52 197.24 C 0.23 198.97 0.63 200.71 1.68 202.13 C 24.62 233.32 57.80 250.69 92.19 250.69 C 100.55 250.69 108.99 249.66 117.37 247.56 C 136.51 242.89 154.44 232.53 167.86 218.39 C 182.24 203.26 190.55 185.02 191.91 165.67 C 194.39 135.21 178.48 104.96 152.30 90.39 " />
+</clipPath>
+<clipPath id="lg-clip-14">
+<rect x="0" y="0" width="193" height="251" />
+</clipPath>
+<g id="lg-source-11" clip-path="url(#lg-clip-14)">
+<g clip-path="url(#lg-clip-12)">
+<g clip-path="url(#lg-clip-13)">
+<rect x="-775.8" y="-574.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-15">
+<path clip-rule="nonzero" d="M 638 400 L 756.10 400 L 756.10 523.99 L 638 523.99 Z M 638 400 " />
+</clipPath>
+<clipPath id="lg-clip-16">
+<path clip-rule="nonzero" d="M 721.60 443.75 C 719.33 447.67 714.82 449.81 711.43 450.91 C 706.78 452.44 700.88 453.09 693.88 452.86 C 684.06 452.63 675.01 450.35 668.73 446.56 C 668.85 446.22 668.97 445.88 669.10 445.55 C 672.87 435.44 682.99 428.66 696.18 427.41 L 696.19 427.41 C 704.75 426.55 715.66 428.00 720.73 433.16 C 723.20 435.96 723.57 440.39 721.60 443.75 M 753.82 491.52 L 740.17 479.86 C 737.61 477.67 733.73 477.84 731.34 480.26 C 728.35 483.29 724.98 485.87 721.29 487.98 C 705.76 497.13 682.30 496.30 672.14 480.48 C 670.71 478.24 669.60 475.85 668.75 473.30 C 676.01 475.80 684.26 477.32 692.87 477.75 C 709.35 478.56 722.28 475.62 732.39 468.78 C 747.51 458.83 753.16 439.38 745.55 423.57 C 741.42 414.37 732.39 407.03 720.78 403.41 C 697.41 396.13 671.79 401.36 655.47 416.75 C 639.44 432.26 634.08 457.53 641.5 482.72 C 646.83 499.57 658.87 512.48 675.40 519.06 C 683.40 522.25 692.00 523.82 700.68 523.82 C 712.83 523.82 725.12 520.73 736.10 514.66 C 742.76 511.03 748.87 506.42 754.25 500.96 C 755.49 499.69 756.16 497.94 756.08 496.16 C 756.01 494.37 755.18 492.67 753.82 491.51 " />
+</clipPath>
+<clipPath id="lg-clip-17">
+<path clip-rule="nonzero" d="M 0 0 L 118.10 0 L 118.10 123.92 L 0 123.92 Z M 0 0 " />
+</clipPath>
+<clipPath id="lg-clip-18">
+<path clip-rule="nonzero" d="M 83.60 43.75 C 81.33 47.67 76.82 49.81 73.43 50.91 C 68.78 52.44 62.88 53.09 55.88 52.86 C 46.06 52.63 37.01 50.35 30.73 46.56 C 30.85 46.22 30.97 45.88 31.10 45.55 C 34.87 35.44 44.99 28.66 58.18 27.41 L 58.19 27.41 C 66.75 26.55 77.66 28.00 82.73 33.16 C 85.20 35.96 85.57 40.39 83.60 43.75 M 115.82 91.52 L 102.17 79.86 C 99.61 77.67 95.73 77.84 93.34 80.26 C 90.35 83.29 86.98 85.87 83.29 87.98 C 67.76 97.13 44.30 96.30 34.14 80.48 C 32.71 78.24 31.60 75.85 30.75 73.30 C 38.01 75.80 46.26 77.32 54.87 77.75 C 71.35 78.56 84.28 75.62 94.39 68.78 C 109.51 58.83 115.16 39.38 107.55 23.57 C 103.42 14.37 94.39 7.03 82.78 3.41 C 59.41 -3.86 33.79 1.36 17.47 16.75 C 1.44 32.26 -3.91 57.53 3.5 82.72 C 8.83 99.57 20.87 112.48 37.40 119.06 C 45.40 122.25 54.00 123.82 62.68 123.82 C 74.83 123.82 87.12 120.73 98.10 114.66 C 104.76 111.03 110.87 106.42 116.25 100.96 C 117.49 99.69 118.16 97.94 118.08 96.16 C 118.01 94.37 117.18 92.67 115.82 91.51 " />
+</clipPath>
+<clipPath id="lg-clip-19">
+<rect x="0" y="0" width="119" height="124" />
+</clipPath>
+<g id="lg-source-14" clip-path="url(#lg-clip-19)">
+<g clip-path="url(#lg-clip-17)">
+<g clip-path="url(#lg-clip-18)">
+<rect x="-954.8" y="-578.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-20">
+<path clip-rule="nonzero" d="M 826.01 400.28 L 946.92 400.28 L 946.92 519.48 L 826.01 519.48 Z M 826.01 400.28 " />
+</clipPath>
+<clipPath id="lg-clip-21">
+<path clip-rule="nonzero" d="M 915.33 457.98 L 915.33 458.01 C 915.06 467.85 909.86 477.08 901.41 482.70 C 892.94 488.34 882.80 489.53 873.58 485.94 C 865.84 483.09 859.65 477.29 856.12 469.62 C 852.58 461.89 852.23 453.34 855.16 445.50 C 858.54 436.05 866.53 428.69 876.52 425.83 C 879.44 425.00 882.36 424.59 885.24 424.59 C 891.78 424.59 898.06 426.71 903.23 430.80 C 911.12 437 915.76 447.41 915.34 457.98 M 946.07 458.02 C 945.80 439.07 936.20 421.94 919.72 411.03 C 902.60 399.69 881.46 397.38 863.21 404.83 C 841.85 413.22 826.64 435.10 826.23 458.01 C 825.67 478.10 835.21 496.94 851.76 508.43 C 862.03 515.55 873.98 519.20 886.04 519.20 C 893.67 519.20 901.35 517.74 908.66 514.77 C 931.42 505.88 946.80 482.55 946.07 458.02 " />
+</clipPath>
+<clipPath id="lg-clip-22">
+<path clip-rule="nonzero" d="M 0.01 0.28 L 120.92 0.28 L 120.92 119.35 L 0.01 119.35 Z M 0.01 0.28 " />
+</clipPath>
+<clipPath id="lg-clip-23">
+<path clip-rule="nonzero" d="M 89.33 57.98 L 89.33 58.01 C 89.06 67.85 83.86 77.08 75.41 82.70 C 66.94 88.34 56.80 89.53 47.58 85.94 C 39.84 83.09 33.65 77.29 30.12 69.62 C 26.58 61.89 26.23 53.34 29.16 45.50 C 32.54 36.05 40.53 28.69 50.52 25.83 C 53.44 25.00 56.36 24.59 59.24 24.59 C 65.78 24.59 72.06 26.71 77.23 30.80 C 85.12 37 89.76 47.41 89.34 57.98 M 120.07 58.02 C 119.80 39.07 110.20 21.94 93.72 11.03 C 76.60 -0.30 55.46 -2.61 37.21 4.83 C 15.85 13.22 0.64 35.10 0.23 58.01 C -0.32 78.10 9.21 96.94 25.76 108.43 C 36.03 115.55 47.98 119.20 60.04 119.20 C 67.67 119.20 75.35 117.74 82.66 114.77 C 105.42 105.88 120.80 82.55 120.07 58.02 " />
+</clipPath>
+<clipPath id="lg-clip-24">
+<rect x="0" y="0" width="121" height="120" />
+</clipPath>
+<g id="lg-source-17" clip-path="url(#lg-clip-24)">
+<g clip-path="url(#lg-clip-22)">
+<g clip-path="url(#lg-clip-23)">
+<rect x="-1142.8" y="-578.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-25">
+<path clip-rule="nonzero" d="M 771.12 399.42 L 851.74 399.42 L 851.74 553.78 L 771.12 553.78 Z M 771.12 399.42 " />
+</clipPath>
+<clipPath id="lg-clip-26">
+<path clip-rule="nonzero" d="M 848.85 528.13 C 848.42 524.60 845.19 522.06 841.65 522.49 C 828.62 524.07 814.13 525.00 806.95 516.05 C 806.44 515.39 805.85 514.55 805.34 513.73 C 804.92 512.92 804.48 511.85 804.09 510.67 C 800.48 498.36 799.51 485.12 798.59 472.32 L 798.38 469.34 C 797.32 451.41 796.92 432.37 797.17 411.14 C 797.19 409.96 797.21 408.29 797.23 406.73 C 797.30 403.21 794.58 400.33 791.07 400.17 L 779.82 399.64 C 776.28 399.46 773.27 402.21 773.06 405.73 C 772.92 408.15 772.80 410.55 772.68 412.96 C 772.10 424.98 771.75 436.22 771.59 447.35 C 771.42 467.18 771.49 486.59 774.11 505.96 C 775.21 513.10 776.36 519.57 779.48 526.39 C 786.48 540.75 800.33 550.37 817.47 552.81 C 822.06 553.53 826.77 553.78 831.21 553.78 C 836.46 553.78 841.33 553.42 845.17 553.08 C 846.93 552.92 848.51 552.08 849.62 550.71 C 850.73 549.33 851.23 547.62 851.01 545.86 Z M 848.85 528.13 " />
+</clipPath>
+<clipPath id="lg-clip-27">
+<path clip-rule="nonzero" d="M 0.35 0.42 L 80.28 0.42 L 80.28 154.78 L 0.35 154.78 Z M 0.35 0.42 " />
+</clipPath>
+<clipPath id="lg-clip-28">
+<path clip-rule="nonzero" d="M 77.85 129.13 C 77.42 125.60 74.19 123.06 70.65 123.49 C 57.62 125.07 43.13 126.00 35.95 117.05 C 35.44 116.39 34.85 115.55 34.34 114.73 C 33.92 113.92 33.48 112.85 33.09 111.67 C 29.48 99.36 28.51 86.12 27.59 73.32 L 27.38 70.34 C 26.32 52.41 25.92 33.37 26.17 12.14 C 26.19 10.96 26.21 9.29 26.23 7.73 C 26.30 4.21 23.58 1.33 20.07 1.17 L 8.82 0.64 C 5.28 0.46 2.27 3.21 2.06 6.73 C 1.92 9.15 1.80 11.55 1.68 13.96 C 1.10 25.98 0.75 37.22 0.59 48.35 C 0.42 68.18 0.49 87.59 3.11 106.96 C 4.21 114.10 5.36 120.57 8.48 127.39 C 15.48 141.75 29.33 151.37 46.47 153.81 C 51.06 154.53 55.77 154.78 60.21 154.78 C 65.46 154.78 70.33 154.42 74.17 154.08 C 75.93 153.92 77.51 153.08 78.62 151.71 C 79.73 150.33 80.23 148.62 80.01 146.86 Z M 77.85 129.13 " />
+</clipPath>
+<clipPath id="lg-clip-29">
+<rect x="0" y="0" width="81" height="155" />
+</clipPath>
+<g id="lg-source-20" clip-path="url(#lg-clip-29)">
+<g clip-path="url(#lg-clip-27)">
+<g clip-path="url(#lg-clip-28)">
+<rect x="-1087.8" y="-577.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-30">
+<path clip-rule="nonzero" d="M 909.19 380 L 928.92 380 L 928.92 403.71 L 909.19 403.71 Z M 909.19 380 " />
+</clipPath>
+<clipPath id="lg-clip-31">
+<path clip-rule="nonzero" d="M 927.48 403.60 L 909.75 395.48 C 909.17 395.21 909.07 394.42 909.57 394.02 L 926.48 380.52 C 927.03 380.08 927.85 380.46 927.87 381.16 L 928.69 402.78 C 928.72 403.42 928.05 403.86 927.47 403.60 " />
+</clipPath>
+<clipPath id="lg-clip-32">
+<path clip-rule="nonzero" d="M 0.19 0 L 19.80 0 L 19.80 23.71 L 0.19 23.71 Z M 0.19 0 " />
+</clipPath>
+<clipPath id="lg-clip-33">
+<path clip-rule="nonzero" d="M 18.48 23.60 L 0.75 15.48 C 0.17 15.21 0.07 14.42 0.57 14.02 L 17.48 0.52 C 18.03 0.08 18.85 0.46 18.87 1.16 L 19.69 22.78 C 19.72 23.42 19.05 23.86 18.47 23.60 " />
+</clipPath>
+<clipPath id="lg-clip-34">
+<rect x="0" y="0" width="20" height="24" />
+</clipPath>
+<g id="lg-source-23" clip-path="url(#lg-clip-34)">
+<g clip-path="url(#lg-clip-32)">
+<g clip-path="url(#lg-clip-33)">
+<rect x="-1225.8" y="-558.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-35">
+<path clip-rule="nonzero" d="M 944.35 421.72 L 968.36 421.72 L 968.36 441 L 944.35 441 Z M 944.35 421.72 " />
+</clipPath>
+<clipPath id="lg-clip-36">
+<path clip-rule="nonzero" d="M 953.70 440.46 L 944.99 423.01 C 944.71 422.43 945.13 421.76 945.76 421.76 L 967.40 421.87 C 968.11 421.87 968.51 422.67 968.09 423.24 L 955.16 440.58 C 954.77 441.10 953.99 441.02 953.70 440.45 " />
+</clipPath>
+<clipPath id="lg-clip-37">
+<path clip-rule="nonzero" d="M 0.64 0.72 L 24.36 0.72 L 24.36 20 L 0.64 20 Z M 0.64 0.72 " />
+</clipPath>
+<clipPath id="lg-clip-38">
+<path clip-rule="nonzero" d="M 9.70 19.46 L 0.99 2.01 C 0.71 1.43 1.13 0.76 1.76 0.76 L 23.40 0.87 C 24.11 0.87 24.51 1.67 24.09 2.24 L 11.16 19.58 C 10.77 20.10 9.99 20.02 9.70 19.45 " />
+</clipPath>
+<clipPath id="lg-clip-39">
+<rect x="0" y="0" width="25" height="20" />
+</clipPath>
+<g id="lg-source-26" clip-path="url(#lg-clip-39)">
+<g clip-path="url(#lg-clip-37)">
+<g clip-path="url(#lg-clip-38)">
+<rect x="-1260.8" y="-599.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-40">
+<path clip-rule="nonzero" d="M 952 465 L 975 465 L 975 486 L 952 486 Z M 952 465 " />
+</clipPath>
+<clipPath id="lg-clip-41">
+<path clip-rule="nonzero" d="M 952.05 484.83 L 956.22 465.78 C 956.36 465.15 957.11 464.89 957.61 465.29 L 974.39 478.96 C 974.94 479.41 974.74 480.28 974.06 480.45 L 953.10 485.84 C 952.49 486 951.91 485.44 952.05 484.83 " />
+</clipPath>
+<clipPath id="lg-clip-42">
+<path clip-rule="nonzero" d="M 0 0 L 23 0 L 23 21 L 0 21 Z M 0 0 " />
+</clipPath>
+<clipPath id="lg-clip-43">
+<path clip-rule="nonzero" d="M 0.05 19.83 L 4.22 0.78 C 4.36 0.15 5.11 -0.10 5.61 0.29 L 22.39 13.96 C 22.94 14.41 22.74 15.28 22.06 15.45 L 1.10 20.84 C 0.49 21 -0.08 20.44 0.05 19.83 " />
+</clipPath>
+<clipPath id="lg-clip-44">
+<rect x="0" y="0" width="23" height="21" />
+</clipPath>
+<g id="lg-source-29" clip-path="url(#lg-clip-44)">
+<g clip-path="url(#lg-clip-42)">
+<g clip-path="url(#lg-clip-43)">
+<rect x="-1268.8" y="-643.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-45">
+<path clip-rule="nonzero" d="M 923 506 L 945 506 L 945 529.78 L 923 529.78 Z M 923 506 " />
+</clipPath>
+<clipPath id="lg-clip-46">
+<path clip-rule="nonzero" d="M 923.61 518.95 L 938.82 506.74 C 939.31 506.33 940.06 506.60 940.19 507.23 L 944.68 528.39 C 944.83 529.08 944.12 529.65 943.49 529.35 L 923.79 520.40 C 923.21 520.14 923.11 519.35 923.61 518.95 " />
+</clipPath>
+<clipPath id="lg-clip-47">
+<path clip-rule="nonzero" d="M 0.03 0.16 L 21.87 0.16 L 21.87 23.67 L 0.03 23.67 Z M 0.03 0.16 " />
+</clipPath>
+<clipPath id="lg-clip-48">
+<path clip-rule="nonzero" d="M 0.61 12.95 L 15.82 0.74 C 16.31 0.33 17.06 0.60 17.19 1.23 L 21.68 22.39 C 21.83 23.08 21.12 23.65 20.49 23.35 L 0.79 14.40 C 0.21 14.14 0.11 13.35 0.61 12.95 " />
+</clipPath>
+<clipPath id="lg-clip-49">
+<rect x="0" y="0" width="22" height="24" />
+</clipPath>
+<g id="lg-source-32" clip-path="url(#lg-clip-49)">
+<g clip-path="url(#lg-clip-47)">
+<g clip-path="url(#lg-clip-48)">
+<rect x="-1239.8" y="-684.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-50">
+<path clip-rule="nonzero" d="M 833 192 L 952 192 L 952 311.96 L 833 311.96 Z M 833 192 " />
+</clipPath>
+<clipPath id="lg-clip-51">
+<path clip-rule="nonzero" d="M 861.38 245.04 C 862.62 234.13 869.35 224.77 879.39 219.99 C 884.26 217.67 889.49 216.63 894.63 216.85 C 900.09 217.09 905.46 218.75 910.24 221.80 C 921.04 228.63 926.71 242.38 924.01 255.24 L 924.01 255.29 C 921.83 267.08 911.81 277.02 899.60 279.48 C 889.48 281.70 879.26 279.00 871.57 272.05 C 863.92 265.14 860.21 255.30 861.39 245.04 M 851.71 294.77 C 862.33 304.88 875.94 310.57 890.03 311.19 C 895.55 311.42 901.13 310.89 906.65 309.53 C 929.73 304.07 948.03 283.58 951.14 259.71 C 954.01 240.66 946.67 220.84 932.02 207.99 C 915.73 193.5 893.80 188.95 873.35 195.82 C 853.05 202.66 838.42 219.41 834.23 240.66 C 830.41 260.5 836.93 280.72 851.71 294.78 " />
+</clipPath>
+<clipPath id="lg-clip-52">
+<path clip-rule="nonzero" d="M 0 0 L 119 0 L 119 119.51 L 0 119.51 Z M 0 0 " />
+</clipPath>
+<clipPath id="lg-clip-53">
+<path clip-rule="nonzero" d="M 28.38 53.04 C 29.62 42.13 36.35 32.77 46.39 27.99 C 51.26 25.67 56.49 24.63 61.63 24.85 C 67.09 25.09 72.46 26.75 77.24 29.80 C 88.04 36.63 93.71 50.38 91.01 63.24 L 91.01 63.29 C 88.83 75.08 78.81 85.02 66.60 87.48 C 56.48 89.70 46.26 87.00 38.57 80.05 C 30.92 73.14 27.21 63.30 28.39 53.04 M 18.71 102.77 C 29.33 112.88 42.94 118.57 57.03 119.19 C 62.55 119.42 68.13 118.89 73.65 117.53 C 96.73 112.07 115.03 91.58 118.14 67.71 C 121.01 48.66 113.67 28.84 99.02 15.99 C 82.73 1.5 60.80 -3.04 40.35 3.82 C 20.05 10.66 5.42 27.41 1.23 48.66 C -2.58 68.5 3.93 88.72 18.71 102.78 " />
+</clipPath>
+<clipPath id="lg-clip-54">
+<rect x="0" y="0" width="119" height="120" />
+</clipPath>
+<g id="lg-source-35" clip-path="url(#lg-clip-54)">
+<g clip-path="url(#lg-clip-52)">
+<g clip-path="url(#lg-clip-53)">
+<rect x="-1149.8" y="-370.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-55">
+<path clip-rule="nonzero" d="M 656.21 192 L 895 192 L 895 373.70 L 656.21 373.70 Z M 656.21 192 " />
+</clipPath>
+<clipPath id="lg-clip-56">
+<path clip-rule="nonzero" d="M 681.92 236.00 C 682.52 229.65 685.88 223.71 691.15 219.71 C 696.37 215.76 702.91 214.14 709.13 215.28 C 718.23 216.82 726.10 224.76 727.86 234.21 C 729.63 242.65 725.66 252.07 718.15 257.14 C 710.62 262.37 701.10 262.79 693.27 258.23 C 685.44 253.68 681.09 245.16 681.92 236.00 M 656.42 240.40 L 656.37 241.85 C 655.45 282.74 658.89 321.99 666.62 358.47 C 666.99 360.23 668.03 361.71 669.54 362.65 C 671.05 363.60 672.83 363.86 674.55 363.42 L 689.97 359.49 C 691.65 359.06 693.07 357.99 693.94 356.49 C 694.82 354.98 695.06 353.23 694.62 351.55 L 693.83 348.61 C 691.65 340.54 689.63 330.90 688.12 323.42 C 687.66 320.96 687.20 318.45 686.77 315.92 C 698.56 332.92 714.90 347.17 733.63 356.65 C 752.96 366.57 774.75 372.14 797.14 373.12 C 808.72 373.62 820.49 372.89 832.14 370.90 C 848.73 368.17 864.83 363.31 880.03 356.49 C 884.42 354.49 888.04 352.66 891.41 350.75 C 892.96 349.87 894.10 348.38 894.51 346.66 C 894.94 344.94 894.63 343.09 893.67 341.60 L 884.80 327.83 C 882.92 324.92 879.09 324.01 876.08 325.77 C 846.57 342.93 809.98 349.99 778.23 344.66 C 746.28 339.29 719.05 322.43 703.51 298.40 C 701.69 295.60 700.04 292.80 698.58 290.03 C 711.60 292.03 724.83 288.78 735.44 280.83 C 751.37 269.10 758.69 247.39 753.26 228.06 C 749.23 212.56 737.14 199.80 721.74 194.78 C 706.91 189.80 691.05 191.85 678.25 200.41 C 665.47 208.96 657.55 222.57 656.51 237.75 L 656.51 237.83 C 656.46 238.65 656.43 239.54 656.42 240.40 " />
+</clipPath>
+<clipPath id="lg-clip-57">
+<path clip-rule="nonzero" d="M 0.21 0 L 238.96 0 L 238.96 181.67 L 0.21 181.67 Z M 0.21 0 " />
+</clipPath>
+<clipPath id="lg-clip-58">
+<path clip-rule="nonzero" d="M 25.92 44.00 C 26.52 37.65 29.88 31.71 35.15 27.71 C 40.37 23.76 46.91 22.14 53.13 23.28 C 62.23 24.82 70.10 32.76 71.86 42.21 C 73.63 50.65 69.66 60.07 62.15 65.14 C 54.62 70.37 45.10 70.79 37.27 66.23 C 29.44 61.68 25.09 53.16 25.92 44.00 M 0.42 48.40 L 0.37 49.85 C -0.54 90.74 2.89 129.99 10.62 166.47 C 10.99 168.23 12.03 169.71 13.54 170.65 C 15.05 171.60 16.83 171.86 18.55 171.42 L 33.97 167.49 C 35.65 167.06 37.07 165.99 37.94 164.49 C 38.82 162.98 39.06 161.23 38.62 159.55 L 37.83 156.61 C 35.65 148.54 33.63 138.90 32.12 131.42 C 31.66 128.96 31.20 126.45 30.77 123.92 C 42.56 140.92 58.90 155.17 77.63 164.65 C 96.96 174.57 118.75 180.14 141.14 181.12 C 152.72 181.62 164.49 180.89 176.14 178.90 C 192.73 176.17 208.83 171.31 224.03 164.49 C 228.42 162.49 232.04 160.66 235.41 158.75 C 236.96 157.87 238.10 156.38 238.51 154.66 C 238.94 152.94 238.63 151.09 237.67 149.60 L 228.80 135.83 C 226.92 132.92 223.09 132.01 220.08 133.77 C 190.57 150.93 153.98 157.99 122.23 152.66 C 90.28 147.29 63.05 130.43 47.51 106.40 C 45.69 103.60 44.04 100.80 42.58 98.03 C 55.60 100.03 68.83 96.78 79.44 88.83 C 95.37 77.10 102.69 55.39 97.26 36.06 C 93.23 20.56 81.14 7.80 65.74 2.78 C 50.91 -2.19 35.05 -0.14 22.25 8.41 C 9.47 16.96 1.55 30.57 0.51 45.75 L 0.51 45.83 C 0.46 46.65 0.43 47.54 0.42 48.40 " />
+</clipPath>
+<clipPath id="lg-clip-59">
+<rect x="0" y="0" width="239" height="182" />
+</clipPath>
+<g id="lg-source-38" clip-path="url(#lg-clip-59)">
+<g clip-path="url(#lg-clip-57)">
+<g clip-path="url(#lg-clip-58)">
+<rect x="-972.8" y="-370.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="lg-clip-60">
+<path clip-rule="nonzero" d="M 758.26 188.47 L 832 188.47 L 832 317.96 L 758.26 317.96 Z M 758.26 188.47 " />
+</clipPath>
+<clipPath id="lg-clip-61">
+<path clip-rule="nonzero" d="M 761.53 208.71 C 762.34 211.82 765.30 214.16 768.45 213.52 C 772.72 212.64 777.96 211.26 782.08 211.66 C 781.73 213.68 781.37 215.85 781.00 218.25 C 776.85 246.72 776.45 277.41 779.77 312.09 C 779.93 313.69 780.70 315.11 781.96 316.11 C 782.94 316.87 784.13 317.31 785.35 317.36 C 785.70 317.38 786.05 317.36 786.40 317.31 L 805.36 314.69 C 806.94 314.48 808.32 313.65 809.26 312.38 C 810.21 311.11 810.60 309.55 810.35 307.98 C 809.21 300.75 808.27 294.11 807.57 288.28 C 806.59 279.37 805.91 271.46 805.54 264.76 C 804.57 245.17 804.89 229.35 806.56 215.19 C 807.87 215.30 809.17 215.37 810.43 215.42 C 817.79 215.76 822.44 214.56 826.05 213.30 C 827.58 212.77 829.14 212.30 830.12 211.01 C 831.10 209.72 831.5 208.04 831.20 206.44 L 829.02 194.30 C 828.48 191.30 825.78 189.23 822.75 189.50 C 817.99 189.92 808.76 191.35 796.73 189.62 C 780.50 187.29 768.92 189.13 763.34 189.94 C 761.69 190.18 760.23 191.10 759.30 192.50 C 758.39 193.89 758.10 195.60 758.52 197.21 Z M 761.53 208.71 " />
+</clipPath>
+<clipPath id="lg-clip-62">
+<path clip-rule="nonzero" d="M 0.26 0.47 L 73.60 0.47 L 73.60 129.51 L 0.26 129.51 Z M 0.26 0.47 " />
+</clipPath>
+<clipPath id="lg-clip-63">
+<path clip-rule="nonzero" d="M 3.53 20.71 C 4.34 23.82 7.30 26.16 10.45 25.52 C 14.72 24.64 19.96 23.26 24.08 23.66 C 23.73 25.68 23.37 27.85 23.00 30.25 C 18.85 58.72 18.45 89.41 21.77 124.09 C 21.93 125.69 22.70 127.11 23.96 128.11 C 24.94 128.87 26.13 129.31 27.35 129.36 C 27.70 129.38 28.05 129.36 28.40 129.31 L 47.36 126.69 C 48.94 126.48 50.32 125.65 51.26 124.38 C 52.21 123.11 52.60 121.55 52.35 119.98 C 51.21 112.75 50.27 106.11 49.57 100.28 C 48.59 91.37 47.91 83.46 47.54 76.76 C 46.57 57.17 46.89 41.35 48.56 27.19 C 49.87 27.30 51.17 27.37 52.43 27.42 C 59.79 27.76 64.44 26.56 68.05 25.30 C 69.58 24.77 71.14 24.30 72.12 23.01 C 73.10 21.72 73.5 20.04 73.20 18.44 L 71.02 6.30 C 70.48 3.30 67.78 1.23 64.75 1.50 C 59.99 1.92 50.76 3.35 38.73 1.62 C 22.50 -0.70 10.92 1.13 5.34 1.94 C 3.69 2.18 2.23 3.10 1.30 4.50 C 0.39 5.89 0.10 7.60 0.52 9.21 Z M 3.53 20.71 " />
+</clipPath>
+<clipPath id="lg-clip-64">
+<rect x="0" y="0" width="74" height="130" />
+</clipPath>
+<g id="lg-source-41" clip-path="url(#lg-clip-64)">
+<g clip-path="url(#lg-clip-62)">
+<g clip-path="url(#lg-clip-63)">
+<rect x="-1074.8" y="-366.19" width="2073.6" height="1166.39" fill="currentColor" fill-opacity="1" />
+</g>
+</g>
+</g>
+</defs><symbol id="pb-logo" viewBox="385.66 123.52 592.05 526.17"><g clip-path="url(#lg-clip-0)">
+<g clip-path="url(#lg-clip-1)">
+<use xlink:href="#lg-source-5" transform="matrix(1, 0, 0, 1, 527, 261)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-5)">
+<g clip-path="url(#lg-clip-6)">
+<use xlink:href="#lg-source-8" transform="matrix(1, 0, 0, 1, 388, 126)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-10)">
+<g clip-path="url(#lg-clip-11)">
+<use xlink:href="#lg-source-11" transform="matrix(1, 0, 0, 1, 459, 396)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-15)">
+<g clip-path="url(#lg-clip-16)">
+<use xlink:href="#lg-source-14" transform="matrix(1, 0, 0, 1, 638, 400)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-20)">
+<g clip-path="url(#lg-clip-21)">
+<use xlink:href="#lg-source-17" transform="matrix(1, 0, 0, 1, 826, 400)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-25)">
+<g clip-path="url(#lg-clip-26)">
+<use xlink:href="#lg-source-20" transform="matrix(1, 0, 0, 1, 771, 399)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-30)">
+<g clip-path="url(#lg-clip-31)">
+<use xlink:href="#lg-source-23" transform="matrix(1, 0, 0, 1, 909, 380)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-35)">
+<g clip-path="url(#lg-clip-36)">
+<use xlink:href="#lg-source-26" transform="matrix(1, 0, 0, 1, 944, 421)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-40)">
+<g clip-path="url(#lg-clip-41)">
+<use xlink:href="#lg-source-29" transform="matrix(1, 0, 0, 1, 952, 465)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-45)">
+<g clip-path="url(#lg-clip-46)">
+<use xlink:href="#lg-source-32" transform="matrix(1, 0, 0, 1, 923, 506)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-50)">
+<g clip-path="url(#lg-clip-51)">
+<use xlink:href="#lg-source-35" transform="matrix(1, 0, 0, 1, 833, 192)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-55)">
+<g clip-path="url(#lg-clip-56)">
+<use xlink:href="#lg-source-38" transform="matrix(1, 0, 0, 1, 656, 192)" />
+</g>
+</g>
+<g clip-path="url(#lg-clip-60)">
+<g clip-path="url(#lg-clip-61)">
+<use xlink:href="#lg-source-41" transform="matrix(1, 0, 0, 1, 758, 188)" />
+</g>
+</g>
+</symbol></svg>
+
   <!-- ============ ÍCONES ============ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="logo" viewBox="0 0 40 40">
-        <rect width="40" height="40" rx="12" fill="#0A1F33" />
-        <circle cx="26" cy="14" r="5" fill="#FFC24B" />
-        <path d="M5 25 C11 18 16 18 21 23 C25 27 30 26 35 21 V35 H5Z" fill="#12B39A" />
-        <path d="M5 30 C10 27 14 27 19 30 C24 33 29 32 35 28 V35 H5Z" fill="#7FE3D2" />
-      </symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></symbol>
       <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></symbol>

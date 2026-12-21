@@ -1,0 +1,757 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="1085.22 471.25 233.25 166.57"><defs><clipPath id="clip-513">
+<path clip-rule="nonzero" d="M 1115.34 511 L 1134.61 511 L 1134.61 530.61 L 1115.34 530.61 Z M 1115.34 511 " />
+</clipPath>
+<clipPath id="clip-514">
+<path clip-rule="nonzero" d="M 1134.43 514.14 C 1134.43 512.46 1133.07 511.09 1131.39 511.09 C 1122.58 511.09 1115.44 518.23 1115.44 527.04 C 1115.44 528.72 1116.80 530.08 1118.48 530.08 C 1127.28 530.08 1134.42 522.94 1134.42 514.13 " />
+</clipPath>
+<clipPath id="clip-515">
+<path clip-rule="nonzero" d="M 0.34 0 L 19.48 0 L 19.48 19.16 L 0.34 19.16 Z M 0.34 0 " />
+</clipPath>
+<clipPath id="clip-516">
+<path clip-rule="nonzero" d="M 19.43 3.14 C 19.43 1.46 18.07 0.09 16.39 0.09 C 7.58 0.09 0.44 7.23 0.44 16.04 C 0.44 17.72 1.80 19.08 3.48 19.08 C 12.28 19.08 19.42 11.94 19.42 3.13 " />
+</clipPath>
+<clipPath id="clip-517">
+<rect x="0" y="0" width="20" height="20" />
+</clipPath>
+<g id="source-314" clip-path="url(#clip-517)">
+<g clip-path="url(#clip-515)">
+<g clip-path="url(#clip-516)">
+<rect x="-1431.8" y="-689.19" width="2073.6" height="1166.39" fill="rgb(11.36%, 11.75%, 11.36%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-518">
+<path clip-rule="nonzero" d="M 1109 490.75 L 1109.36 490.75 L 1109.36 491.42 L 1109 491.42 Z M 1109 490.75 " />
+</clipPath>
+<clipPath id="clip-519">
+<path clip-rule="nonzero" d="M 1109.22 491.17 C 1109.22 491.18 1109.19 490.81 1109.19 490.83 C 1109.20 490.93 1109.21 491.08 1109.22 491.17 Z M 1109.22 491.17 " />
+</clipPath>
+<clipPath id="clip-520">
+<path clip-rule="nonzero" d="M 0.03 0.80 L 0.28 0.80 L 0.28 1.28 L 0.03 1.28 Z M 0.03 0.80 " />
+</clipPath>
+<clipPath id="clip-521">
+<path clip-rule="nonzero" d="M 0.22 1.17 C 0.22 1.18 0.19 0.81 0.19 0.83 C 0.20 0.93 0.21 1.08 0.22 1.17 Z M 0.22 1.17 " />
+</clipPath>
+<clipPath id="clip-522">
+<rect x="0" y="0" width="1" height="2" />
+</clipPath>
+<g id="source-317" clip-path="url(#clip-522)">
+<g clip-path="url(#clip-520)">
+<g clip-path="url(#clip-521)">
+<rect x="-1425.8" y="-668.19" width="2073.6" height="1166.39" fill="rgb(0%, 44.70%, 73.72%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-523">
+<path clip-rule="nonzero" d="M 1099 488 L 1110 488 L 1110 523.97 L 1099 523.97 Z M 1099 488 " />
+</clipPath>
+<clipPath id="clip-524">
+<path clip-rule="nonzero" d="M 1099.14 520.87 C 1099.29 519.76 1099.88 518.54 1100.38 517.48 C 1101.65 514.89 1102.58 512.12 1103.33 509.33 C 1104.55 504.79 1105.12 500.13 1105.95 495.52 C 1106.09 494.71 1106.22 493.90 1106.34 493.07 C 1106.55 491.97 1106.85 487.90 1108.19 488.05 C 1110.70 489.36 1109.41 499.68 1109.11 502.38 C 1108.46 507.89 1107.32 513.41 1105.15 518.55 C 1104.57 519.88 1103.86 521.34 1102.85 522.33 C 1101.08 524.11 1098.72 523.62 1099.13 520.90 Z M 1099.14 520.87 " />
+</clipPath>
+<clipPath id="clip-525">
+<path clip-rule="nonzero" d="M 0 0 L 11 0 L 11 35.97 L 0 35.97 Z M 0 0 " />
+</clipPath>
+<clipPath id="clip-526">
+<path clip-rule="nonzero" d="M 0.14 32.87 C 0.29 31.76 0.88 30.54 1.38 29.48 C 2.65 26.89 3.58 24.12 4.33 21.33 C 5.55 16.79 6.12 12.13 6.95 7.52 C 7.09 6.71 7.22 5.90 7.34 5.07 C 7.55 3.97 7.85 -0.09 9.19 0.05 C 11.70 1.36 10.41 11.68 10.11 14.38 C 9.46 19.89 8.32 25.41 6.15 30.55 C 5.57 31.88 4.86 33.34 3.85 34.33 C 2.08 36.11 -0.27 35.62 0.13 32.90 Z M 0.14 32.87 " />
+</clipPath>
+<clipPath id="clip-527">
+<rect x="0" y="0" width="11" height="36" />
+</clipPath>
+<g id="source-320" clip-path="url(#clip-527)">
+<g clip-path="url(#clip-525)">
+<g clip-path="url(#clip-526)">
+<rect x="-1415.8" y="-666.19" width="2073.6" height="1166.39" fill="rgb(0%, 44.70%, 73.72%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-528">
+<path clip-rule="nonzero" d="M 1108.70 490 L 1109 490 L 1109 490.75 L 1108.70 490.75 Z M 1108.70 490 " />
+</clipPath>
+<clipPath id="clip-529">
+<path clip-rule="nonzero" d="M 1108.75 490.38 C 1108.75 490.38 1108.84 490.03 1108.83 490.05 C 1108.81 490.15 1108.77 490.28 1108.75 490.37 Z M 1108.75 490.38 " />
+</clipPath>
+<clipPath id="clip-530">
+<path clip-rule="nonzero" d="M 0.70 0 L 1 0 L 1 0.55 L 0.70 0.55 Z M 0.70 0 " />
+</clipPath>
+<clipPath id="clip-531">
+<path clip-rule="nonzero" d="M 0.75 0.38 C 0.75 0.38 0.84 0.03 0.83 0.05 C 0.81 0.15 0.77 0.28 0.75 0.37 Z M 0.75 0.38 " />
+</clipPath>
+<clipPath id="clip-532">
+<rect x="0" y="0" width="1" height="1" />
+</clipPath>
+<g id="source-323" clip-path="url(#clip-532)">
+<g clip-path="url(#clip-530)">
+<g clip-path="url(#clip-531)">
+<rect x="-1424.8" y="-668.19" width="2073.6" height="1166.39" fill="rgb(0%, 65.48%, 49.40%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-533">
+<path clip-rule="nonzero" d="M 1088.77 487 L 1109.36 487 L 1109.36 518.66 L 1088.77 518.66 Z M 1088.77 487 " />
+</clipPath>
+<clipPath id="clip-534">
+<path clip-rule="nonzero" d="M 1089.30 514.99 C 1089.82 514.00 1090.78 513.05 1091.60 512.21 C 1093.67 510.19 1095.48 507.90 1097.12 505.52 C 1099.78 501.66 1101.88 497.45 1104.21 493.39 C 1104.61 492.66 1105.01 491.94 1105.40 491.21 C 1105.96 490.24 1107.60 486.51 1108.82 487.09 C 1110.75 489.17 1106.08 498.46 1104.89 500.91 C 1102.44 505.88 1099.51 510.71 1095.75 514.82 C 1094.77 515.89 1093.61 517.01 1092.32 517.60 C 1090.07 518.70 1088.01 517.44 1089.30 515.01 Z M 1089.30 514.99 " />
+</clipPath>
+<clipPath id="clip-535">
+<path clip-rule="nonzero" d="M 0.77 0 L 21.36 0 L 21.36 31.66 L 0.77 31.66 Z M 0.77 0 " />
+</clipPath>
+<clipPath id="clip-536">
+<path clip-rule="nonzero" d="M 1.30 27.99 C 1.82 27.00 2.78 26.05 3.60 25.21 C 5.67 23.19 7.48 20.90 9.12 18.52 C 11.78 14.66 13.88 10.45 16.21 6.39 C 16.61 5.66 17.01 4.94 17.40 4.21 C 17.96 3.24 19.60 -0.48 20.82 0.09 C 22.75 2.17 18.08 11.46 16.89 13.91 C 14.44 18.88 11.51 23.71 7.75 27.82 C 6.77 28.89 5.61 30.01 4.32 30.60 C 2.07 31.70 0.01 30.44 1.30 28.01 Z M 1.30 27.99 " />
+</clipPath>
+<clipPath id="clip-537">
+<rect x="0" y="0" width="22" height="32" />
+</clipPath>
+<g id="source-326" clip-path="url(#clip-537)">
+<g clip-path="url(#clip-535)">
+<g clip-path="url(#clip-536)">
+<rect x="-1404.8" y="-665.19" width="2073.6" height="1166.39" fill="rgb(0%, 65.48%, 49.40%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-538">
+<path clip-rule="nonzero" d="M 1108 488.09 L 1108.70 488.09 L 1108.70 489 L 1108 489 Z M 1108 488.09 " />
+</clipPath>
+<clipPath id="clip-539">
+<path clip-rule="nonzero" d="M 1108.00 488.76 C 1108.00 488.76 1108.15 488.52 1108.14 488.53 C 1108.10 488.60 1108.05 488.69 1108.01 488.76 Z M 1108.00 488.76 " />
+</clipPath>
+<clipPath id="clip-540">
+<path clip-rule="nonzero" d="M 0 0.39 L 0.32 0.39 L 0.32 0.87 L 0 0.87 Z M 0 0.39 " />
+</clipPath>
+<clipPath id="clip-541">
+<path clip-rule="nonzero" d="M 0.00 0.76 C 0.00 0.76 0.15 0.52 0.14 0.53 C 0.10 0.60 0.05 0.69 0.01 0.76 Z M 0.00 0.76 " />
+</clipPath>
+<clipPath id="clip-542">
+<rect x="0" y="0" width="1" height="1" />
+</clipPath>
+<g id="source-329" clip-path="url(#clip-542)">
+<g clip-path="url(#clip-540)">
+<g clip-path="url(#clip-541)">
+<rect x="-1424.8" y="-666.19" width="2073.6" height="1166.39" fill="rgb(93.72%, 34.11%, 17.24%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-543">
+<path clip-rule="nonzero" d="M 1087 486.10 L 1109 486.10 L 1109 506 L 1087 506 Z M 1087 486.10 " />
+</clipPath>
+<clipPath id="clip-544">
+<path clip-rule="nonzero" d="M 1087.89 502.80 C 1088.50 502.18 1089.44 501.69 1090.25 501.25 C 1092.25 500.19 1094.12 498.88 1095.89 497.48 C 1098.75 495.19 1101.27 492.51 1103.93 489.99 C 1104.39 489.54 1104.85 489.09 1105.31 488.62 C 1105.94 488.02 1108.02 485.60 1108.80 486.31 C 1109.78 488.30 1104.18 494.21 1102.74 495.77 C 1099.78 498.94 1096.50 501.90 1092.76 504.13 C 1091.78 504.70 1090.66 505.29 1089.57 505.44 C 1087.63 505.76 1086.36 504.35 1087.89 502.82 Z M 1087.89 502.80 " />
+</clipPath>
+<clipPath id="clip-545">
+<path clip-rule="nonzero" d="M 0 0.10 L 22 0.10 L 22 19.92 L 0 19.92 Z M 0 0.10 " />
+</clipPath>
+<clipPath id="clip-546">
+<path clip-rule="nonzero" d="M 0.89 16.80 C 1.50 16.18 2.44 15.69 3.25 15.25 C 5.25 14.19 7.12 12.88 8.89 11.48 C 11.75 9.19 14.27 6.51 16.93 3.99 C 17.39 3.54 17.85 3.09 18.31 2.62 C 18.94 2.02 21.02 -0.39 21.80 0.31 C 22.78 2.30 17.18 8.21 15.74 9.77 C 12.78 12.94 9.50 15.90 5.76 18.13 C 4.78 18.70 3.66 19.29 2.57 19.44 C 0.63 19.76 -0.63 18.35 0.89 16.82 Z M 0.89 16.80 " />
+</clipPath>
+<clipPath id="clip-547">
+<rect x="0" y="0" width="22" height="20" />
+</clipPath>
+<g id="source-332" clip-path="url(#clip-547)">
+<g clip-path="url(#clip-545)">
+<g clip-path="url(#clip-546)">
+<rect x="-1403.8" y="-664.19" width="2073.6" height="1166.39" fill="rgb(93.72%, 34.11%, 17.24%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-548">
+<path clip-rule="nonzero" d="M 1108.03 473 L 1147.90 473 L 1147.90 514.67 L 1108.03 514.67 Z M 1108.03 473 " />
+</clipPath>
+<clipPath id="clip-549">
+<path clip-rule="nonzero" d="M 1145.24 497.65 C 1145.24 497.65 1151.33 506.58 1142.55 514.42 C 1142.55 514.42 1127.62 516.45 1116.88 506.65 C 1106.14 496.86 1105.55 484.24 1113.50 477.04 C 1120.59 470.62 1129.39 473.03 1125.14 479.17 C 1120.89 485.30 1124.70 492.99 1132.69 496.03 C 1139.18 498.51 1145.24 497.65 1145.24 497.65 " />
+</clipPath>
+<clipPath id="clip-550">
+<path clip-rule="nonzero" d="M 0.03 0 L 39.90 0 L 39.90 41.67 L 0.03 41.67 Z M 0.03 0 " />
+</clipPath>
+<clipPath id="clip-551">
+<path clip-rule="nonzero" d="M 37.24 24.65 C 37.24 24.65 43.33 33.58 34.55 41.42 C 34.55 41.42 19.62 43.45 8.88 33.65 C -1.85 23.86 -2.44 11.24 5.50 4.04 C 12.59 -2.37 21.39 0.03 17.14 6.17 C 12.89 12.30 16.70 19.99 24.69 23.03 C 31.18 25.51 37.24 24.65 37.24 24.65 " />
+</clipPath>
+<clipPath id="clip-552">
+<rect x="0" y="0" width="40" height="42" />
+</clipPath>
+<g id="source-335" clip-path="url(#clip-552)">
+<g clip-path="url(#clip-550)">
+<g clip-path="url(#clip-551)">
+<rect x="-1424.8" y="-651.19" width="2073.6" height="1166.39" fill="rgb(0%, 74.89%, 84.30%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-553">
+<path clip-rule="nonzero" d="M 1108.03 488.76 L 1143 488.76 L 1143 514.67 L 1108.03 514.67 Z M 1108.03 488.76 " />
+</clipPath>
+<clipPath id="clip-554">
+<path clip-rule="nonzero" d="M 1116.88 506.65 C 1110.83 501.13 1108.00 494.72 1108.10 488.88 C 1110.53 496.30 1117.93 500.20 1129.44 499.68 C 1144.73 498.98 1142.55 514.42 1142.55 514.42 C 1142.55 514.42 1127.62 516.45 1116.88 506.65 " />
+</clipPath>
+<clipPath id="clip-555">
+<path clip-rule="nonzero" d="M 0.03 0.87 L 35 0.87 L 35 26.67 L 0.03 26.67 Z M 0.03 0.87 " />
+</clipPath>
+<clipPath id="clip-556">
+<path clip-rule="nonzero" d="M 8.88 18.65 C 2.83 13.13 0.00 6.72 0.10 0.88 C 2.53 8.30 9.93 12.20 21.44 11.68 C 36.73 10.98 34.55 26.42 34.55 26.42 C 34.55 26.42 19.62 28.45 8.88 18.65 " />
+</clipPath>
+<clipPath id="clip-557">
+<rect x="0" y="0" width="35" height="27" />
+</clipPath>
+<g id="source-338" clip-path="url(#clip-557)">
+<g clip-path="url(#clip-555)">
+<g clip-path="url(#clip-556)">
+<rect x="-1424.8" y="-666.19" width="2073.6" height="1166.39" fill="rgb(100%, 79.60%, 1.56%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-558">
+<path clip-rule="nonzero" d="M 1118 516.00 L 1310 516.00 L 1310 628.94 L 1118 628.94 Z M 1118 516.00 " />
+</clipPath>
+<clipPath id="clip-559">
+<path clip-rule="nonzero" d="M 1139.82 538.69 C 1139.82 538.69 1127.69 553.87 1125.48 572.66 C 1123.26 591.45 1118.00 611.60 1118.00 611.60 C 1118.00 611.60 1121.84 625.41 1136.99 625.96 C 1152.14 626.52 1166.48 625.96 1166.48 625.96 L 1197.39 628.72 C 1197.39 628.72 1279.80 625.13 1280.40 625.13 C 1281.00 625.13 1306.05 622.65 1306.05 622.65 L 1309.49 609.67 C 1309.49 609.67 1304.03 578.74 1301.21 562.16 C 1298.38 545.58 1287.48 515.21 1252.73 517.69 C 1217.98 520.17 1170.32 525.98 1156.99 516.32 Z M 1139.82 538.69 " />
+</clipPath>
+<clipPath id="clip-560">
+<path clip-rule="nonzero" d="M 0 0.00 L 191.67 0.00 L 191.67 112.80 L 0 112.80 Z M 0 0.00 " />
+</clipPath>
+<clipPath id="clip-561">
+<path clip-rule="nonzero" d="M 21.82 22.69 C 21.82 22.69 9.69 37.87 7.48 56.66 C 5.26 75.45 0.00 95.60 0.00 95.60 C 0.00 95.60 3.84 109.41 18.99 109.96 C 34.14 110.52 48.48 109.96 48.48 109.96 L 79.39 112.72 C 79.39 112.72 161.80 109.13 162.40 109.13 C 163.00 109.13 188.05 106.65 188.05 106.65 L 191.49 93.67 C 191.49 93.67 186.03 62.74 183.21 46.16 C 180.38 29.58 169.48 -0.78 134.73 1.69 C 99.98 4.17 52.32 9.98 38.99 0.32 Z M 21.82 22.69 " />
+</clipPath>
+<clipPath id="clip-562">
+<rect x="0" y="0" width="192" height="113" />
+</clipPath>
+<g id="source-341" clip-path="url(#clip-562)">
+<g clip-path="url(#clip-560)">
+<g clip-path="url(#clip-561)">
+<rect x="-1434.8" y="-694.19" width="2073.6" height="1166.39" fill="rgb(93.72%, 34.11%, 17.24%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-563">
+<path clip-rule="nonzero" d="M 1118 563.17 L 1310 563.17 L 1310 628.94 L 1118 628.94 Z M 1118 563.17 " />
+</clipPath>
+<clipPath id="clip-564">
+<path clip-rule="nonzero" d="M 1136.99 625.96 C 1152.14 626.52 1166.48 625.96 1166.48 625.96 L 1197.39 628.72 C 1197.39 628.72 1279.80 625.13 1280.40 625.13 C 1281.00 625.13 1306.05 622.65 1306.05 622.65 L 1309.49 609.67 C 1309.49 609.67 1306.08 590.34 1303.26 574.05 C 1281.85 556.36 1249.97 561.62 1213.74 585.99 C 1166.15 618.01 1129.50 600.63 1123.69 584.81 C 1121.22 599.21 1118.00 611.60 1118.00 611.60 C 1118.00 611.60 1121.84 625.41 1136.99 625.96 " />
+</clipPath>
+<clipPath id="clip-565">
+<path clip-rule="nonzero" d="M 0 0.17 L 191.67 0.17 L 191.67 65.80 L 0 65.80 Z M 0 0.17 " />
+</clipPath>
+<clipPath id="clip-566">
+<path clip-rule="nonzero" d="M 18.99 62.96 C 34.14 63.52 48.48 62.96 48.48 62.96 L 79.39 65.72 C 79.39 65.72 161.80 62.13 162.40 62.13 C 163.00 62.13 188.05 59.65 188.05 59.65 L 191.49 46.67 C 191.49 46.67 188.08 27.34 185.26 11.05 C 163.85 -6.63 131.97 -1.37 95.74 22.99 C 48.15 55.01 11.50 37.63 5.69 21.81 C 3.22 36.21 0.00 48.60 0.00 48.60 C 0.00 48.60 3.84 62.41 18.99 62.96 " />
+</clipPath>
+<clipPath id="clip-567">
+<rect x="0" y="0" width="192" height="66" />
+</clipPath>
+<g id="source-344" clip-path="url(#clip-567)">
+<g clip-path="url(#clip-565)">
+<g clip-path="url(#clip-566)">
+<rect x="-1434.8" y="-741.19" width="2073.6" height="1166.39" fill="rgb(0%, 65.48%, 49.40%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-568">
+<path clip-rule="nonzero" d="M 1141.25 519.32 L 1194.41 519.32 L 1194.41 581 L 1141.25 581 Z M 1141.25 519.32 " />
+</clipPath>
+<clipPath id="clip-569">
+<path clip-rule="nonzero" d="M 1141.46 551.29 C 1141.46 551.29 1143.83 578.75 1163.19 580.69 C 1182.56 582.64 1199.56 553.66 1192.73 533.88 C 1185.91 514.09 1175.32 521.06 1175.32 521.06 Z M 1141.46 551.29 " />
+</clipPath>
+<clipPath id="clip-570">
+<path clip-rule="nonzero" d="M 0.44 0.32 L 53.41 0.32 L 53.41 62 L 0.44 62 Z M 0.44 0.32 " />
+</clipPath>
+<clipPath id="clip-571">
+<path clip-rule="nonzero" d="M 0.46 32.29 C 0.46 32.29 2.83 59.75 22.19 61.69 C 41.56 63.64 58.56 34.66 51.73 14.88 C 44.91 -4.90 34.32 2.06 34.32 2.06 Z M 0.46 32.29 " />
+</clipPath>
+<clipPath id="clip-572">
+<rect x="0" y="0" width="54" height="62" />
+</clipPath>
+<g id="source-347" clip-path="url(#clip-572)">
+<g clip-path="url(#clip-570)">
+<g clip-path="url(#clip-571)">
+<rect x="-1457.8" y="-697.19" width="2073.6" height="1166.39" fill="rgb(0%, 74.89%, 84.30%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-573">
+<path clip-rule="nonzero" d="M 1126.64 487.43 L 1193 487.43 L 1193 556.53 L 1126.64 556.53 Z M 1126.64 487.43 " />
+</clipPath>
+<clipPath id="clip-574">
+<path clip-rule="nonzero" d="M 1132.87 507.62 C 1132.87 507.62 1139.57 487.65 1165.19 487.65 C 1190.82 487.65 1194.92 509.14 1191.88 523.93 C 1188.83 538.72 1181.18 557.80 1148.12 556.41 C 1111.68 554.89 1132.88 507.62 1132.88 507.62 " />
+</clipPath>
+<clipPath id="clip-575">
+<path clip-rule="nonzero" d="M 0.64 0.44 L 67 0.44 L 67 69.53 L 0.64 69.53 Z M 0.64 0.44 " />
+</clipPath>
+<clipPath id="clip-576">
+<path clip-rule="nonzero" d="M 6.87 20.62 C 6.87 20.62 13.57 0.65 39.19 0.65 C 64.82 0.65 68.92 22.14 65.88 36.93 C 62.83 51.72 55.18 70.80 22.12 69.41 C -14.31 67.89 6.88 20.62 6.88 20.62 " />
+</clipPath>
+<clipPath id="clip-577">
+<rect x="0" y="0" width="67" height="70" />
+</clipPath>
+<g id="source-350" clip-path="url(#clip-577)">
+<g clip-path="url(#clip-575)">
+<g clip-path="url(#clip-576)">
+<rect x="-1442.8" y="-665.19" width="2073.6" height="1166.39" fill="rgb(11.36%, 11.75%, 11.36%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-578">
+<path clip-rule="nonzero" d="M 1125.31 531 L 1168.5 531 L 1168.5 559 L 1125.31 559 Z M 1125.31 531 " />
+</clipPath>
+<clipPath id="clip-579">
+<path clip-rule="nonzero" d="M 1154.73 558.77 L 1139.13 558.77 C 1131.53 558.77 1125.38 552.61 1125.38 545.01 C 1125.38 537.42 1131.53 531.26 1139.13 531.26 L 1154.73 531.26 C 1162.33 531.26 1168.49 537.42 1168.49 545.01 C 1168.49 552.61 1162.33 558.77 1154.73 558.77 " />
+</clipPath>
+<clipPath id="clip-580">
+<path clip-rule="nonzero" d="M 0.35 0.12 L 43.5 0.12 L 43.5 27.96 L 0.35 27.96 Z M 0.35 0.12 " />
+</clipPath>
+<clipPath id="clip-581">
+<path clip-rule="nonzero" d="M 29.73 27.77 L 14.13 27.77 C 6.53 27.77 0.38 21.61 0.38 14.01 C 0.38 6.42 6.53 0.26 14.13 0.26 L 29.73 0.26 C 37.33 0.26 43.49 6.42 43.49 14.01 C 43.49 21.61 37.33 27.77 29.73 27.77 " />
+</clipPath>
+<clipPath id="clip-582">
+<rect x="0" y="0" width="44" height="28" />
+</clipPath>
+<g id="source-353" clip-path="url(#clip-582)">
+<g clip-path="url(#clip-580)">
+<g clip-path="url(#clip-581)">
+<rect x="-1441.8" y="-709.19" width="2073.6" height="1166.39" fill="rgb(100%, 79.60%, 1.56%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-583">
+<path clip-rule="nonzero" d="M 1188.42 511.35 L 1209.69 511.35 L 1209.69 533 L 1188.42 533 Z M 1188.42 511.35 " />
+</clipPath>
+<clipPath id="clip-584">
+<path clip-rule="nonzero" d="M 1209.17 529.40 C 1209.17 531.24 1207.68 532.72 1205.85 532.72 C 1196.23 532.72 1188.43 524.93 1188.43 515.31 C 1188.43 513.47 1189.92 511.99 1191.75 511.99 C 1201.37 511.99 1209.17 519.78 1209.17 529.40 " />
+</clipPath>
+<clipPath id="clip-585">
+<path clip-rule="nonzero" d="M 0.42 0.92 L 21.35 0.92 L 21.35 21.80 L 0.42 21.80 Z M 0.42 0.92 " />
+</clipPath>
+<clipPath id="clip-586">
+<path clip-rule="nonzero" d="M 21.17 18.40 C 21.17 20.24 19.68 21.72 17.85 21.72 C 8.23 21.72 0.43 13.93 0.43 4.31 C 0.43 2.47 1.92 0.99 3.75 0.99 C 13.37 0.99 21.17 8.78 21.17 18.40 " />
+</clipPath>
+<clipPath id="clip-587">
+<rect x="0" y="0" width="22" height="22" />
+</clipPath>
+<g id="source-356" clip-path="url(#clip-587)">
+<g clip-path="url(#clip-585)">
+<g clip-path="url(#clip-586)">
+<rect x="-1504.8" y="-689.19" width="2073.6" height="1166.39" fill="rgb(11.36%, 11.75%, 11.36%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-588">
+<path clip-rule="nonzero" d="M 1223.64 490.75 L 1224 490.75 L 1224 491.42 L 1223.64 491.42 Z M 1223.64 490.75 " />
+</clipPath>
+<clipPath id="clip-589">
+<path clip-rule="nonzero" d="M 1223.88 491.17 C 1223.88 491.18 1223.91 490.81 1223.91 490.83 C 1223.91 490.93 1223.89 491.08 1223.88 491.17 Z M 1223.88 491.17 " />
+</clipPath>
+<clipPath id="clip-590">
+<path clip-rule="nonzero" d="M 0.76 0.80 L 1 0.80 L 1 1.28 L 0.76 1.28 Z M 0.76 0.80 " />
+</clipPath>
+<clipPath id="clip-591">
+<path clip-rule="nonzero" d="M 0.88 1.17 C 0.88 1.18 0.91 0.81 0.91 0.83 C 0.91 0.93 0.89 1.08 0.88 1.17 Z M 0.88 1.17 " />
+</clipPath>
+<clipPath id="clip-592">
+<rect x="0" y="0" width="1" height="2" />
+</clipPath>
+<g id="source-359" clip-path="url(#clip-592)">
+<g clip-path="url(#clip-590)">
+<g clip-path="url(#clip-591)">
+<rect x="-1539.8" y="-668.19" width="2073.6" height="1166.39" fill="rgb(0%, 44.70%, 73.72%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-593">
+<path clip-rule="nonzero" d="M 1223 488 L 1234.27 488 L 1234.27 523.97 L 1223 523.97 Z M 1223 488 " />
+</clipPath>
+<clipPath id="clip-594">
+<path clip-rule="nonzero" d="M 1233.97 520.87 C 1233.81 519.76 1233.23 518.54 1232.73 517.48 C 1231.46 514.89 1230.53 512.12 1229.77 509.33 C 1228.55 504.79 1227.98 500.13 1227.15 495.52 C 1227.02 494.71 1226.88 493.90 1226.76 493.07 C 1226.55 491.97 1226.25 487.90 1224.91 488.05 C 1222.41 489.36 1223.69 499.68 1224 502.38 C 1224.65 507.89 1225.79 513.41 1227.96 518.55 C 1228.53 519.88 1229.25 521.34 1230.26 522.33 C 1232.02 524.11 1234.38 523.62 1233.98 520.90 Z M 1233.97 520.87 " />
+</clipPath>
+<clipPath id="clip-595">
+<path clip-rule="nonzero" d="M 0 0 L 11.27 0 L 11.27 35.97 L 0 35.97 Z M 0 0 " />
+</clipPath>
+<clipPath id="clip-596">
+<path clip-rule="nonzero" d="M 10.97 32.87 C 10.81 31.76 10.23 30.54 9.73 29.48 C 8.46 26.89 7.53 24.12 6.77 21.33 C 5.55 16.79 4.98 12.13 4.15 7.52 C 4.02 6.71 3.88 5.90 3.76 5.07 C 3.55 3.97 3.25 -0.09 1.91 0.05 C -0.58 1.36 0.69 11.68 1 14.38 C 1.65 19.89 2.79 25.41 4.96 30.55 C 5.53 31.88 6.25 33.34 7.26 34.33 C 9.02 36.11 11.38 35.62 10.98 32.90 Z M 10.97 32.87 " />
+</clipPath>
+<clipPath id="clip-597">
+<rect x="0" y="0" width="12" height="36" />
+</clipPath>
+<g id="source-362" clip-path="url(#clip-597)">
+<g clip-path="url(#clip-595)">
+<g clip-path="url(#clip-596)">
+<rect x="-1539.8" y="-666.19" width="2073.6" height="1166.39" fill="rgb(0%, 44.70%, 73.72%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-598">
+<path clip-rule="nonzero" d="M 1224 490 L 1224.97 490 L 1224.97 490.75 L 1224 490.75 Z M 1224 490 " />
+</clipPath>
+<clipPath id="clip-599">
+<path clip-rule="nonzero" d="M 1224.35 490.38 C 1224.35 490.38 1224.26 490.03 1224.27 490.05 C 1224.30 490.15 1224.33 490.28 1224.35 490.37 Z M 1224.35 490.38 " />
+</clipPath>
+<clipPath id="clip-600">
+<path clip-rule="nonzero" d="M 0.23 0 L 0.48 0 L 0.48 0.55 L 0.23 0.55 Z M 0.23 0 " />
+</clipPath>
+<clipPath id="clip-601">
+<path clip-rule="nonzero" d="M 0.35 0.38 C 0.35 0.38 0.26 0.03 0.27 0.05 C 0.30 0.15 0.33 0.28 0.35 0.37 Z M 0.35 0.38 " />
+</clipPath>
+<clipPath id="clip-602">
+<rect x="0" y="0" width="1" height="1" />
+</clipPath>
+<g id="source-365" clip-path="url(#clip-602)">
+<g clip-path="url(#clip-600)">
+<g clip-path="url(#clip-601)">
+<rect x="-1540.8" y="-668.19" width="2073.6" height="1166.39" fill="rgb(0%, 65.48%, 49.40%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-603">
+<path clip-rule="nonzero" d="M 1223.64 487 L 1244.23 487 L 1244.23 518.66 L 1223.64 518.66 Z M 1223.64 487 " />
+</clipPath>
+<clipPath id="clip-604">
+<path clip-rule="nonzero" d="M 1243.80 514.99 C 1243.28 514.00 1242.32 513.05 1241.50 512.21 C 1239.43 510.19 1237.63 507.90 1235.99 505.52 C 1233.32 501.66 1231.23 497.45 1228.90 493.39 C 1228.5 492.66 1228.10 491.94 1227.71 491.21 C 1227.14 490.24 1225.50 486.51 1224.28 487.09 C 1222.36 489.17 1227.03 498.46 1228.21 500.91 C 1230.67 505.88 1233.60 510.71 1237.35 514.82 C 1238.33 515.89 1239.50 517.01 1240.78 517.60 C 1243.04 518.70 1245.10 517.44 1243.81 515.01 Z M 1243.80 514.99 " />
+</clipPath>
+<clipPath id="clip-605">
+<path clip-rule="nonzero" d="M 0.64 0 L 21.23 0 L 21.23 31.66 L 0.64 31.66 Z M 0.64 0 " />
+</clipPath>
+<clipPath id="clip-606">
+<path clip-rule="nonzero" d="M 20.80 27.99 C 20.28 27.00 19.32 26.05 18.50 25.21 C 16.43 23.19 14.63 20.90 12.99 18.52 C 10.32 14.66 8.23 10.45 5.90 6.39 C 5.5 5.66 5.10 4.94 4.71 4.21 C 4.14 3.24 2.50 -0.48 1.28 0.09 C -0.63 2.17 4.03 11.46 5.21 13.91 C 7.67 18.88 10.60 23.71 14.35 27.82 C 15.33 28.89 16.50 30.01 17.78 30.60 C 20.04 31.70 22.10 30.44 20.81 28.01 Z M 20.80 27.99 " />
+</clipPath>
+<clipPath id="clip-607">
+<rect x="0" y="0" width="22" height="32" />
+</clipPath>
+<g id="source-368" clip-path="url(#clip-607)">
+<g clip-path="url(#clip-605)">
+<g clip-path="url(#clip-606)">
+<rect x="-1539.8" y="-665.19" width="2073.6" height="1166.39" fill="rgb(0%, 65.48%, 49.40%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-608">
+<path clip-rule="nonzero" d="M 1224.30 488.09 L 1225.63 488.09 L 1225.63 489 L 1224.30 489 Z M 1224.30 488.09 " />
+</clipPath>
+<clipPath id="clip-609">
+<path clip-rule="nonzero" d="M 1225.10 488.76 C 1225.10 488.76 1224.96 488.52 1224.96 488.53 C 1225.00 488.60 1225.06 488.69 1225.10 488.76 Z M 1225.10 488.76 " />
+</clipPath>
+<clipPath id="clip-610">
+<path clip-rule="nonzero" d="M 0.96 0.39 L 1.19 0.39 L 1.19 0.87 L 0.96 0.87 Z M 0.96 0.39 " />
+</clipPath>
+<clipPath id="clip-611">
+<path clip-rule="nonzero" d="M 1.10 0.76 C 1.10 0.76 0.96 0.52 0.96 0.53 C 1.00 0.60 1.06 0.69 1.10 0.76 Z M 1.10 0.76 " />
+</clipPath>
+<clipPath id="clip-612">
+<rect x="0" y="0" width="2" height="1" />
+</clipPath>
+<g id="source-371" clip-path="url(#clip-612)">
+<g clip-path="url(#clip-610)">
+<g clip-path="url(#clip-611)">
+<rect x="-1540.8" y="-666.19" width="2073.6" height="1166.39" fill="rgb(93.72%, 34.11%, 17.24%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-613">
+<path clip-rule="nonzero" d="M 1224 486.10 L 1246 486.10 L 1246 506 L 1224 506 Z M 1224 486.10 " />
+</clipPath>
+<clipPath id="clip-614">
+<path clip-rule="nonzero" d="M 1245.21 502.80 C 1244.60 502.18 1243.67 501.69 1242.86 501.25 C 1240.85 500.19 1238.99 498.88 1237.22 497.48 C 1234.35 495.19 1231.83 492.51 1229.18 489.99 C 1228.71 489.54 1228.26 489.09 1227.80 488.62 C 1227.16 488.02 1225.08 485.60 1224.30 486.31 C 1223.33 488.30 1228.92 494.21 1230.36 495.77 C 1233.32 498.94 1236.60 501.90 1240.35 504.13 C 1241.32 504.70 1242.44 505.29 1243.54 505.44 C 1245.48 505.76 1246.74 504.35 1245.22 502.82 Z M 1245.21 502.80 " />
+</clipPath>
+<clipPath id="clip-615">
+<path clip-rule="nonzero" d="M 0 0.10 L 22 0.10 L 22 19.92 L 0 19.92 Z M 0 0.10 " />
+</clipPath>
+<clipPath id="clip-616">
+<path clip-rule="nonzero" d="M 21.21 16.80 C 20.60 16.18 19.67 15.69 18.86 15.25 C 16.85 14.19 14.99 12.88 13.22 11.48 C 10.35 9.19 7.83 6.51 5.18 3.99 C 4.71 3.54 4.26 3.09 3.80 2.62 C 3.16 2.02 1.08 -0.39 0.30 0.31 C -0.66 2.30 4.92 8.21 6.36 9.77 C 9.32 12.94 12.60 15.90 16.35 18.13 C 17.32 18.70 18.44 19.29 19.54 19.44 C 21.48 19.76 22.74 18.35 21.22 16.82 Z M 21.21 16.80 " />
+</clipPath>
+<clipPath id="clip-617">
+<rect x="0" y="0" width="22" height="20" />
+</clipPath>
+<g id="source-374" clip-path="url(#clip-617)">
+<g clip-path="url(#clip-615)">
+<g clip-path="url(#clip-616)">
+<rect x="-1540.8" y="-664.19" width="2073.6" height="1166.39" fill="rgb(93.72%, 34.11%, 17.24%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-618">
+<path clip-rule="nonzero" d="M 1185.77 473 L 1225.63 473 L 1225.63 514.67 L 1185.77 514.67 Z M 1185.77 473 " />
+</clipPath>
+<clipPath id="clip-619">
+<path clip-rule="nonzero" d="M 1187.87 497.65 C 1187.87 497.65 1181.77 506.58 1190.55 514.42 C 1190.55 514.42 1205.48 516.45 1216.23 506.65 C 1226.96 496.86 1227.55 484.24 1219.61 477.04 C 1212.51 470.62 1203.71 473.03 1207.97 479.17 C 1212.22 485.30 1208.40 492.99 1200.42 496.03 C 1193.93 498.51 1187.87 497.65 1187.87 497.65 " />
+</clipPath>
+<clipPath id="clip-620">
+<path clip-rule="nonzero" d="M 0.77 0 L 40.63 0 L 40.63 41.67 L 0.77 41.67 Z M 0.77 0 " />
+</clipPath>
+<clipPath id="clip-621">
+<path clip-rule="nonzero" d="M 2.87 24.65 C 2.87 24.65 -3.22 33.58 5.55 41.42 C 5.55 41.42 20.48 43.45 31.23 33.65 C 41.96 23.86 42.55 11.24 34.61 4.04 C 27.51 -2.37 18.71 0.03 22.97 6.17 C 27.22 12.30 23.40 19.99 15.42 23.03 C 8.93 25.51 2.87 24.65 2.87 24.65 " />
+</clipPath>
+<clipPath id="clip-622">
+<rect x="0" y="0" width="41" height="42" />
+</clipPath>
+<g id="source-377" clip-path="url(#clip-622)">
+<g clip-path="url(#clip-620)">
+<g clip-path="url(#clip-621)">
+<rect x="-1501.8" y="-651.19" width="2073.6" height="1166.39" fill="rgb(0%, 74.89%, 84.30%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-623">
+<path clip-rule="nonzero" d="M 1190.42 488.76 L 1225.63 488.76 L 1225.63 514.67 L 1190.42 514.67 Z M 1190.42 488.76 " />
+</clipPath>
+<clipPath id="clip-624">
+<path clip-rule="nonzero" d="M 1216.23 506.65 C 1222.27 501.13 1225.10 494.72 1225.00 488.88 C 1222.58 496.30 1215.17 500.20 1203.67 499.68 C 1188.38 498.98 1190.56 514.42 1190.56 514.42 C 1190.56 514.42 1205.49 516.44 1216.23 506.65 " />
+</clipPath>
+<clipPath id="clip-625">
+<path clip-rule="nonzero" d="M 0.42 0.87 L 35.19 0.87 L 35.19 26.67 L 0.42 26.67 Z M 0.42 0.87 " />
+</clipPath>
+<clipPath id="clip-626">
+<path clip-rule="nonzero" d="M 26.23 18.65 C 32.27 13.13 35.10 6.72 35.00 0.88 C 32.58 8.30 25.17 12.20 13.67 11.68 C -1.61 10.98 0.56 26.42 0.56 26.42 C 0.56 26.42 15.49 28.44 26.23 18.65 " />
+</clipPath>
+<clipPath id="clip-627">
+<rect x="0" y="0" width="36" height="27" />
+</clipPath>
+<g id="source-380" clip-path="url(#clip-627)">
+<g clip-path="url(#clip-625)">
+<g clip-path="url(#clip-626)">
+<rect x="-1506.8" y="-666.19" width="2073.6" height="1166.39" fill="rgb(100%, 79.60%, 1.56%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-628">
+<path clip-rule="nonzero" d="M 1112.02 609.01 L 1316.65 609.01 L 1316.65 636 L 1112.02 636 Z M 1112.02 609.01 " />
+</clipPath>
+<clipPath id="clip-629">
+<path clip-rule="nonzero" d="M 1118.01 611.60 C 1118.01 611.60 1132.5 628.78 1147.86 614.34 C 1147.86 614.34 1160.45 630.80 1175.39 614.84 C 1175.39 614.84 1186.02 630.29 1201.47 614.84 C 1201.47 614.84 1211.35 630.29 1225.53 614.34 C 1225.53 614.34 1238.70 630.80 1253.14 613.58 C 1253.14 613.58 1266.57 630.55 1281.76 611.81 C 1281.76 611.81 1296.96 629.07 1309.5 609.67 L 1316.46 628.73 C 1316.46 628.73 1300.01 639.01 1282.78 629.79 C 1282.78 629.79 1269.10 641.44 1252.89 630.55 C 1252.89 630.55 1240.09 641.94 1224.08 630.03 C 1224.08 630.03 1211.72 639.91 1200.21 630.79 C 1200.21 630.79 1188.05 641.43 1175.90 630.03 C 1175.90 630.03 1160.61 642.69 1147.86 630.55 C 1147.86 630.55 1123.14 642.45 1112.07 626.24 Z M 1118.01 611.60 " />
+</clipPath>
+<clipPath id="clip-630">
+<path clip-rule="nonzero" d="M 0.02 0.60 L 204.64 0.60 L 204.64 27 L 0.02 27 Z M 0.02 0.60 " />
+</clipPath>
+<clipPath id="clip-631">
+<path clip-rule="nonzero" d="M 6.01 2.60 C 6.01 2.60 20.5 19.78 35.86 5.34 C 35.86 5.34 48.45 21.80 63.39 5.84 C 63.39 5.84 74.02 21.29 89.47 5.84 C 89.47 5.84 99.35 21.29 113.53 5.34 C 113.53 5.34 126.70 21.80 141.14 4.58 C 141.14 4.58 154.57 21.55 169.76 2.81 C 169.76 2.81 184.96 20.07 197.5 0.67 L 204.46 19.73 C 204.46 19.73 188.01 30.01 170.78 20.79 C 170.78 20.79 157.10 32.44 140.89 21.55 C 140.89 21.55 128.09 32.94 112.08 21.03 C 112.08 21.03 99.72 30.91 88.21 21.79 C 88.21 21.79 76.05 32.43 63.90 21.03 C 63.90 21.03 48.61 33.69 35.86 21.55 C 35.86 21.55 11.14 33.45 0.07 17.24 Z M 6.01 2.60 " />
+</clipPath>
+<clipPath id="clip-632">
+<rect x="0" y="0" width="205" height="27" />
+</clipPath>
+<g id="source-383" clip-path="url(#clip-632)">
+<g clip-path="url(#clip-630)">
+<g clip-path="url(#clip-631)">
+<rect x="-1428.8" y="-787.19" width="2073.6" height="1166.39" fill="rgb(100%, 79.60%, 1.56%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-633">
+<path clip-rule="nonzero" d="M 1170.49 512.01 L 1177 512.01 L 1177 519 L 1170.49 519 Z M 1170.49 512.01 " />
+</clipPath>
+<clipPath id="clip-634">
+<path clip-rule="nonzero" d="M 1176.82 515.69 C 1176.82 517.42 1175.41 518.83 1173.68 518.83 C 1171.94 518.83 1170.53 517.42 1170.53 515.69 C 1170.53 513.96 1171.94 512.55 1173.68 512.55 C 1175.41 512.55 1176.82 513.96 1176.82 515.69 " />
+</clipPath>
+<clipPath id="clip-635">
+<path clip-rule="nonzero" d="M 0.49 0.39 L 6.96 0.39 L 6.96 6.87 L 0.49 6.87 Z M 0.49 0.39 " />
+</clipPath>
+<clipPath id="clip-636">
+<path clip-rule="nonzero" d="M 6.82 3.69 C 6.82 5.42 5.41 6.83 3.68 6.83 C 1.94 6.83 0.53 5.42 0.53 3.69 C 0.53 1.96 1.94 0.55 3.68 0.55 C 5.41 0.55 6.82 1.96 6.82 3.69 " />
+</clipPath>
+<clipPath id="clip-637">
+<rect x="0" y="0" width="7" height="7" />
+</clipPath>
+<g id="source-386" clip-path="url(#clip-637)">
+<g clip-path="url(#clip-635)">
+<g clip-path="url(#clip-636)">
+<rect x="-1486.8" y="-690.19" width="2073.6" height="1166.39" fill="rgb(0%, 74.89%, 84.30%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-638">
+<path clip-rule="nonzero" d="M 1134.61 512.01 L 1141.25 512.01 L 1141.25 519 L 1134.61 519 Z M 1134.61 512.01 " />
+</clipPath>
+<clipPath id="clip-639">
+<path clip-rule="nonzero" d="M 1141.07 515.69 C 1141.07 517.42 1139.66 518.83 1137.92 518.83 C 1136.19 518.83 1134.78 517.42 1134.78 515.69 C 1134.78 513.96 1136.19 512.55 1137.92 512.55 C 1139.66 512.55 1141.07 513.96 1141.07 515.69 " />
+</clipPath>
+<clipPath id="clip-640">
+<path clip-rule="nonzero" d="M 0.71 0.39 L 7.19 0.39 L 7.19 6.87 L 0.71 6.87 Z M 0.71 0.39 " />
+</clipPath>
+<clipPath id="clip-641">
+<path clip-rule="nonzero" d="M 7.07 3.69 C 7.07 5.42 5.66 6.83 3.92 6.83 C 2.19 6.83 0.78 5.42 0.78 3.69 C 0.78 1.96 2.19 0.55 3.92 0.55 C 5.66 0.55 7.07 1.96 7.07 3.69 " />
+</clipPath>
+<clipPath id="clip-642">
+<rect x="0" y="0" width="8" height="7" />
+</clipPath>
+<g id="source-389" clip-path="url(#clip-642)">
+<g clip-path="url(#clip-640)">
+<g clip-path="url(#clip-641)">
+<rect x="-1450.8" y="-690.19" width="2073.6" height="1166.39" fill="rgb(0%, 74.89%, 84.30%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-643">
+<path clip-rule="nonzero" d="M 1131.29 541 L 1140.59 541 L 1140.59 549.88 L 1131.29 549.88 Z M 1131.29 541 " />
+</clipPath>
+<clipPath id="clip-644">
+<path clip-rule="nonzero" d="M 1140.08 545.41 C 1140.08 547.71 1138.22 549.58 1135.92 549.58 C 1133.61 549.58 1131.75 547.71 1131.75 545.41 C 1131.75 543.11 1133.61 541.24 1135.92 541.24 C 1138.22 541.24 1140.08 543.11 1140.08 545.41 " />
+</clipPath>
+<clipPath id="clip-645">
+<path clip-rule="nonzero" d="M 0.60 0.19 L 9.23 0.19 L 9.23 8.60 L 0.60 8.60 Z M 0.60 0.19 " />
+</clipPath>
+<clipPath id="clip-646">
+<path clip-rule="nonzero" d="M 9.08 4.41 C 9.08 6.71 7.22 8.58 4.92 8.58 C 2.61 8.58 0.75 6.71 0.75 4.41 C 0.75 2.11 2.61 0.24 4.92 0.24 C 7.22 0.24 9.08 2.11 9.08 4.41 " />
+</clipPath>
+<clipPath id="clip-647">
+<rect x="0" y="0" width="10" height="9" />
+</clipPath>
+<g id="source-392" clip-path="url(#clip-647)">
+<g clip-path="url(#clip-645)">
+<g clip-path="url(#clip-646)">
+<rect x="-1447.8" y="-719.19" width="2073.6" height="1166.39" fill="rgb(11.36%, 11.75%, 11.36%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+<clipPath id="clip-648">
+<path clip-rule="nonzero" d="M 1150.55 541 L 1159.86 541 L 1159.86 549.88 L 1150.55 549.88 Z M 1150.55 541 " />
+</clipPath>
+<clipPath id="clip-649">
+<path clip-rule="nonzero" d="M 1159.21 545.41 C 1159.21 547.71 1157.34 549.58 1155.04 549.58 C 1152.74 549.58 1150.87 547.71 1150.87 545.41 C 1150.87 543.11 1152.74 541.24 1155.04 541.24 C 1157.34 541.24 1159.21 543.11 1159.21 545.41 " />
+</clipPath>
+<clipPath id="clip-650">
+<path clip-rule="nonzero" d="M 0.80 0.19 L 9.44 0.19 L 9.44 8.60 L 0.80 8.60 Z M 0.80 0.19 " />
+</clipPath>
+<clipPath id="clip-651">
+<path clip-rule="nonzero" d="M 9.21 4.41 C 9.21 6.71 7.34 8.58 5.04 8.58 C 2.74 8.58 0.87 6.71 0.87 4.41 C 0.87 2.11 2.74 0.24 5.04 0.24 C 7.34 0.24 9.21 2.11 9.21 4.41 " />
+</clipPath>
+<clipPath id="clip-652">
+<rect x="0" y="0" width="10" height="9" />
+</clipPath>
+<g id="source-395" clip-path="url(#clip-652)">
+<g clip-path="url(#clip-650)">
+<g clip-path="url(#clip-651)">
+<rect x="-1466.8" y="-719.19" width="2073.6" height="1166.39" fill="rgb(11.36%, 11.75%, 11.36%)" fill-opacity="1" />
+</g>
+</g>
+</g>
+</defs><g clip-path="url(#clip-513)">
+<g clip-path="url(#clip-514)">
+<use xlink:href="#source-314" transform="matrix(1, 0, 0, 1, 1115, 511)" />
+</g>
+</g>
+<g clip-path="url(#clip-518)">
+<g clip-path="url(#clip-519)">
+<use xlink:href="#source-317" transform="matrix(1, 0, 0, 1, 1109, 490)" />
+</g>
+</g>
+<g clip-path="url(#clip-523)">
+<g clip-path="url(#clip-524)">
+<use xlink:href="#source-320" transform="matrix(1, 0, 0, 1, 1099, 488)" />
+</g>
+</g>
+<g clip-path="url(#clip-528)">
+<g clip-path="url(#clip-529)">
+<use xlink:href="#source-323" transform="matrix(1, 0, 0, 1, 1108, 490)" />
+</g>
+</g>
+<g clip-path="url(#clip-533)">
+<g clip-path="url(#clip-534)">
+<use xlink:href="#source-326" transform="matrix(1, 0, 0, 1, 1088, 487)" />
+</g>
+</g>
+<g clip-path="url(#clip-538)">
+<g clip-path="url(#clip-539)">
+<use xlink:href="#source-329" transform="matrix(1, 0, 0, 1, 1108, 488)" />
+</g>
+</g>
+<g clip-path="url(#clip-543)">
+<g clip-path="url(#clip-544)">
+<use xlink:href="#source-332" transform="matrix(1, 0, 0, 1, 1087, 486)" />
+</g>
+</g>
+<g clip-path="url(#clip-548)">
+<g clip-path="url(#clip-549)">
+<use xlink:href="#source-335" transform="matrix(1, 0, 0, 1, 1108, 473)" />
+</g>
+</g>
+<g clip-path="url(#clip-553)">
+<g clip-path="url(#clip-554)">
+<use xlink:href="#source-338" transform="matrix(1, 0, 0, 1, 1108, 488)" />
+</g>
+</g>
+<g clip-path="url(#clip-558)">
+<g clip-path="url(#clip-559)">
+<use xlink:href="#source-341" transform="matrix(1, 0, 0, 1, 1118, 516)" />
+</g>
+</g>
+<g clip-path="url(#clip-563)">
+<g clip-path="url(#clip-564)">
+<use xlink:href="#source-344" transform="matrix(1, 0, 0, 1, 1118, 563)" />
+</g>
+</g>
+<g clip-path="url(#clip-568)">
+<g clip-path="url(#clip-569)">
+<use xlink:href="#source-347" transform="matrix(1, 0, 0, 1, 1141, 519)" />
+</g>
+</g>
+<g clip-path="url(#clip-573)">
+<g clip-path="url(#clip-574)">
+<use xlink:href="#source-350" transform="matrix(1, 0, 0, 1, 1126, 487)" />
+</g>
+</g>
+<g clip-path="url(#clip-578)">
+<g clip-path="url(#clip-579)">
+<use xlink:href="#source-353" transform="matrix(1, 0, 0, 1, 1125, 531)" />
+</g>
+</g>
+<g clip-path="url(#clip-583)">
+<g clip-path="url(#clip-584)">
+<use xlink:href="#source-356" transform="matrix(1, 0, 0, 1, 1188, 511)" />
+</g>
+</g>
+<g clip-path="url(#clip-588)">
+<g clip-path="url(#clip-589)">
+<use xlink:href="#source-359" transform="matrix(1, 0, 0, 1, 1223, 490)" />
+</g>
+</g>
+<g clip-path="url(#clip-593)">
+<g clip-path="url(#clip-594)">
+<use xlink:href="#source-362" transform="matrix(1, 0, 0, 1, 1223, 488)" />
+</g>
+</g>
+<g clip-path="url(#clip-598)">
+<g clip-path="url(#clip-599)">
+<use xlink:href="#source-365" transform="matrix(1, 0, 0, 1, 1224, 490)" />
+</g>
+</g>
+<g clip-path="url(#clip-603)">
+<g clip-path="url(#clip-604)">
+<use xlink:href="#source-368" transform="matrix(1, 0, 0, 1, 1223, 487)" />
+</g>
+</g>
+<g clip-path="url(#clip-608)">
+<g clip-path="url(#clip-609)">
+<use xlink:href="#source-371" transform="matrix(1, 0, 0, 1, 1224, 488)" />
+</g>
+</g>
+<g clip-path="url(#clip-613)">
+<g clip-path="url(#clip-614)">
+<use xlink:href="#source-374" transform="matrix(1, 0, 0, 1, 1224, 486)" />
+</g>
+</g>
+<g clip-path="url(#clip-618)">
+<g clip-path="url(#clip-619)">
+<use xlink:href="#source-377" transform="matrix(1, 0, 0, 1, 1185, 473)" />
+</g>
+</g>
+<g clip-path="url(#clip-623)">
+<g clip-path="url(#clip-624)">
+<use xlink:href="#source-380" transform="matrix(1, 0, 0, 1, 1190, 488)" />
+</g>
+</g>
+<g clip-path="url(#clip-628)">
+<g clip-path="url(#clip-629)">
+<use xlink:href="#source-383" transform="matrix(1, 0, 0, 1, 1112, 609)" />
+</g>
+</g>
+<g clip-path="url(#clip-633)">
+<g clip-path="url(#clip-634)">
+<use xlink:href="#source-386" transform="matrix(1, 0, 0, 1, 1170, 512)" />
+</g>
+</g>
+<g clip-path="url(#clip-638)">
+<g clip-path="url(#clip-639)">
+<use xlink:href="#source-389" transform="matrix(1, 0, 0, 1, 1134, 512)" />
+</g>
+</g>
+<g clip-path="url(#clip-643)">
+<g clip-path="url(#clip-644)">
+<use xlink:href="#source-392" transform="matrix(1, 0, 0, 1, 1131, 541)" />
+</g>
+</g>
+<g clip-path="url(#clip-648)">
+<g clip-path="url(#clip-649)">
+<use xlink:href="#source-395" transform="matrix(1, 0, 0, 1, 1150, 541)" />
+</g>
+</g>
+</svg>
