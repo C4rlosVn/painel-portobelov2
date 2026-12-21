@@ -72,10 +72,27 @@
       </div>`;
   }
 
+  // Task 11: chamado administrativo não substitui emergência. O botão abre o mesmo SOS do painel ([data-sos]).
+  function emergencyNotice() {
+    const nums = [["193", t("Bombeiros", "Bomberos")], ["190", t("Polícia", "Policía")], ["192", "SAMU"], ["185", t("No mar", "En el mar")]];
+    return `
+      <aside class="fisc-sos" role="note" aria-labelledby="fiscSosTitle">
+        <span class="fisc-sos-ico" aria-hidden="true">${icon("lifebuoy")}</span>
+        <div class="fisc-sos-body">
+          <strong id="fiscSosTitle">${t("Chamado não é emergência", "Una solicitud no es una emergencia")}</strong>
+          <p>${t("A fiscalização não atende na hora. Perigo agora (afogamento, briga, pessoa ferida, fogo, barco em risco)? Use o SOS.",
+            "La fiscalización no atiende al instante. ¿Peligro ahora (ahogamiento, pelea, persona herida, fuego, barco en riesgo)? Usa el SOS.")}</p>
+          <p class="fisc-sos-nums">${nums.map(([n, l]) => `<a href="tel:${n}" aria-label="${t("Ligar", "Llamar al")} ${n}, ${l}"><b>${n}</b> ${l}</a>`).join("")}</p>
+        </div>
+        <button type="button" class="fisc-sos-btn" data-sos><span class="pulse-dot" aria-hidden="true"></span>${t("Abrir SOS", "Abrir SOS")}</button>
+      </aside>`;
+  }
+
   function render() {
     const r = route();
     if (!r) return;
-    body.innerHTML = r === "inicio" || !OPTIONS.some((o) => o.id === r) ? renderHome() : renderPending(r);
+    const page = r === "inicio" || !OPTIONS.some((o) => o.id === r) ? renderHome() : renderPending(r);
+    body.innerHTML = emergencyNotice() + page;
     document.title = `${t("Fiscalização de Praias", "Fiscalización de Playas")} · Porto Belo`;
   }
 
@@ -111,6 +128,13 @@
   }
 
   window.addEventListener("hashchange", show);
+  // Ao abrir um contato pelo SOS, o painel troca o endereço para #s=… e o limpa ao fechar.
+  // Dentro da fiscalização, devolve o endereço da tela atual (sem mexer no SOS).
+  $("#sheet")?.addEventListener("close", () => {
+    if (current === null || location.hash.startsWith("#fiscalizacao")) return;
+    if (location.hash && !location.hash.startsWith("#s=")) return;
+    history.replaceState(null, "", `${location.pathname}${location.search}#fiscalizacao${current === "inicio" ? "" : "/" + current}`);
+  });
   document.addEventListener("pb:lang", (e) => {
     lang = e.detail === "es" ? "es" : "pt";
     if (current !== null) render();

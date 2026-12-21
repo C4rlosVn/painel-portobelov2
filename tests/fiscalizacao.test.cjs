@@ -82,5 +82,28 @@ test("Fiscalização de Praias", async (t) => {
     assert.ok(grid.y + grid.height <= dock.y, "o destaque não empurra as emergências para baixo da barra");
   });
 
+  await t.test("aviso de emergência abre o mesmo SOS e mantém o endereço", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url + "#fiscalizacao");
+    await page.click('[data-lang="pt"]');
+    assert.match(await page.locator(".fisc-sos").textContent(), /Chamado não é emergência/);
+    assert.deepEqual(await links(".fisc-sos-nums a"), ["tel:193", "tel:190", "tel:192", "tel:185"]);
+    const option = await page.locator(".fisc-option").first().boundingBox();
+    const dock = await page.locator(".dock").boundingBox();
+    assert.ok(option.y + option.height <= dock.y, "Abrir chamado aparece inteiro na primeira tela do celular");
+    await page.click('.fisc-option[href="#fiscalizacao/regras"]');
+    await page.waitForFunction(() => document.activeElement.tagName === "H2");
+    await page.click(".fisc-sos-btn");
+    assert.deepEqual(await links(".sos-list a"), [...emergency, "tel:199"]);
+    await page.click("dialog [data-open=pmp]");
+    assert.equal(await page.evaluate(() => location.hash), "#s=pmp");
+    await page.click("#sheetClose");
+    assert.equal(await page.evaluate(() => location.hash), "#fiscalizacao/regras");
+    assert.ok(await page.locator("#fiscalizacao").isVisible());
+    await page.click('[data-lang="es"]');
+    assert.match(await page.locator(".fisc-sos").textContent(), /Una solicitud no es una emergencia/);
+    await page.click('[data-lang="pt"]');
+  });
+
   assert.deepEqual(errors, []);
 });
