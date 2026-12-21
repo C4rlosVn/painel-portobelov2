@@ -246,9 +246,9 @@
         ${s.link ? `<a class="sheet-link" href="${esc(s.link.url)}" target="_blank" rel="noopener">${esc(s.link.texto)} ${icon("ext")}</a>` : ""}
       </div>`, s.categoria);
   }
-  const CAT_COLOR = { emergencias: ["cultura", "#fff"], seguranca: ["mar", "#fff"], mar: ["pesca", "var(--ink)"], saude: ["natureza", "#fff"], servicos: ["sol", "var(--ink)"] };
+  const CAT_COLOR = { agua: ["mar", "#fff"], areia: ["cultura", "#fff"], cidade: ["sol", "var(--ink)"], apoio: ["natureza", "#fff"] };
   function catStyle(cat) {
-    const [c, on] = CAT_COLOR[cat] || CAT_COLOR.seguranca;
+    const [c, on] = CAT_COLOR[cat] || CAT_COLOR.agua;
     return `--c:var(--${c});--on-c:${on}`;
   }
   function openSOS() {

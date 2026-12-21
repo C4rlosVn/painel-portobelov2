@@ -11,6 +11,7 @@ Site estático, sem framework e sem build: HTML, CSS e JavaScript puros. Abre di
 - **"Agora na orla"**: temperatura, sensação térmica, água do mar, ondas, índice UV, vento, nascer e pôr do sol. Os dados vêm da Open-Meteo, que é grátis e não pede chave. Sem internet, o nascer e o pôr do sol são calculados no próprio aparelho.
 - **Alertas que mudam sozinhos**: trovoada, mar agitado, sol forte (com contagem até as 16h), noite e animal marinho.
 - **Discagem rápida**: 193, 192, 190 e 185 no topo, botão SOS e barra fixa no celular.
+- **Contatos por situação de praia e temporada**: Na água (afogamento, água-viva, embarcação, animal marinho), Na areia e na orla (criança perdida, insolação, furto, Guarda Municipal), Cidade e estrada (golpe do aluguel, água, luz, comida estragada, temporal, BR-101, Prefeitura) e Apoio e denúncia.
 - **Busca inteligente por texto ou voz**: entende "afogando", "som alto", "sem luz", "criança perdida", sem precisar de acento.
 - **Ficha de cada contato**: quando ligar, o que dizer na ligação, ligar, copiar número e compartilhar link direto (ex.: `/#s=pmp`).
 - **Praias**: mapa e botão "Como chegar" para cada praia, mais o link para a balneabilidade do IMA/SC.
