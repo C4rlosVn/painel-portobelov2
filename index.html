@@ -17,11 +17,34 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
-  <a class="skip" href="#contatos">Pular para os contatos</a>
+<body id="topo">
+  <a class="skip" href="#contatos"><span data-es="Ir a los contactos">Pular para os contatos</span></a>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav" aria-label="Seções" data-label-es="Secciones">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#topo" aria-label="Painel Porto Belo, voltar ao topo" data-label-es="Panel Porto Belo, volver al inicio">
+        <svg class="brand-logo" viewBox="0 0 592.05 526.17" aria-hidden="true"><use href="#pb-logo" /></svg>
+        <span class="brand-sub"><span data-es="Guía de verano">Guia de verão</span><br />Porto Belo · SC</span>
+      </a>
+      <div class="nav-links">
+        <a href="#contatos" data-spy="contatos"><span data-es="Contactos">Contatos</span></a>
+        <a href="#praias" data-spy="praias"><span data-es="Playas y mar">Praias e mar</span></a>
+        <a href="#eventos" data-spy="eventos">Eventos</a>
+        <a href="#dicas" data-spy="dicas"><span data-es="Consejos de seguridad">Dicas e segurança</span></a>
+      </div>
+      <div class="languages" role="group" aria-label="Idioma">
+        <button type="button" lang="pt-BR" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
+        <button type="button" lang="es" data-lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+      <button class="sos-btn" type="button" id="sosOpen" aria-haspopup="dialog">
+        <span class="pulse-dot" aria-hidden="true"></span>SOS
+      </button>
+    </div>
+  </nav>
 
   <!-- ============ HERO ============ -->
-  <header class="hero" id="topo" data-phase="day">
+  <header class="hero" data-phase="day">
     <div class="hero-deco" aria-hidden="true">
       <img class="deco deco-camarao" src="assets/marca/camarao.svg" alt="" />
       <img class="deco deco-boi ghost" src="assets/marca/boi.svg" alt="" />
@@ -33,41 +56,51 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="pill pill-hero"><span class="pill-dot"></span><span id="heroSeason">Temporada 2026–2027</span></p>
-        <h1>
-          <span class="h1-top">Para quem ligar em</span>
-          <svg class="h1-logo" viewBox="0 0 592.05 526.17" role="img" aria-label="Porto Belo"><use href="#pb-logo" /></svg>
-        </h1>
-        <p class="tagline">Belo de ver. Melhor de viver.</p>
-        <p class="lead">Emergências, mar, saúde e serviços públicos num só lugar. Ache o contato certo em segundos e ligue com um toque.</p>
+        <h1 data-es="¿Qué pasó?">O que aconteceu?</h1>
+        <div class="search" role="search">
+          <svg class="ico search-ico" aria-hidden="true"><use href="#i-search" /></svg>
+          <label class="sr-only" for="q"><span data-es="Buscar servicio">Buscar serviço</span></label>
+          <input id="q" type="search" placeholder="Ex. criança perdida" data-placeholder-es="Ej. niño perdido" autocomplete="off" enterkeyhint="search" />
+          <button class="mic" id="mic" type="button" aria-label="Buscar por voz: segure para falar" data-label-es="Búsqueda por voz, mantén pulsado para hablar" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-mic" /></svg><span class="mic-label">Segure para falar</span>
+          </button>
+        </div>
+        <p id="searchHint" role="status"></p>
+        <div id="matches" hidden></div>
+        <section class="quick" aria-labelledby="quickTitle">
+          <h2 id="quickTitle" data-es="Emergencias en la playa">Emergências na praia</h2>
+          <div id="beachSOS" class="quick-grid"></div>
+        </section>
+        <a class="all-link" href="#contatos"><span data-es="Ver todos los contactos">Ver todos os contatos</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
 
       <aside class="now" aria-labelledby="nowTitle" aria-live="polite">
         <div class="now-head">
-          <h2 id="nowTitle">Agora na orla</h2>
+          <h2 id="nowTitle"><span data-es="Ahora en la costa">Agora na orla</span></h2>
           <span class="now-clock" id="nowClock">--:--</span>
         </div>
         <div class="now-main">
           <svg class="ico ico-xl" id="nowIcon" aria-hidden="true"><use href="#i-sun" /></svg>
           <div>
             <div class="now-temp"><span id="nowTemp">--</span><sup>°C</sup></div>
-            <div class="now-desc" id="nowDesc">Carregando condições…</div>
+            <div class="now-desc" id="nowDesc"><span data-es="Cargando datos…">Carregando condições…</span></div>
           </div>
         </div>
         <dl class="now-grid">
-          <div><dt><svg class="ico"><use href="#i-waves" /></svg>Água do mar</dt><dd id="nowSea">--</dd></div>
-          <div><dt><svg class="ico"><use href="#i-wave-h" /></svg>Ondas</dt><dd id="nowWave">--</dd></div>
+          <div><dt><svg class="ico"><use href="#i-waves" /></svg><span data-es="Agua del mar">Água do mar</span></dt><dd id="nowSea">--</dd></div>
+          <div><dt><svg class="ico"><use href="#i-wave-h" /></svg><span data-es="Olas">Ondas</span></dt><dd id="nowWave">--</dd></div>
           <div><dt><svg class="ico"><use href="#i-uv" /></svg>Índice UV</dt><dd id="nowUv">--</dd></div>
-          <div><dt><svg class="ico"><use href="#i-wind" /></svg>Vento</dt><dd id="nowWind">--</dd></div>
-          <div><dt><svg class="ico"><use href="#i-sunrise" /></svg>Nascer do sol</dt><dd id="nowRise">--</dd></div>
-          <div><dt><svg class="ico"><use href="#i-sunset" /></svg>Pôr do sol</dt><dd id="nowSet">--</dd></div>
+          <div><dt><svg class="ico"><use href="#i-wind" /></svg><span data-es="Viento">Vento</span></dt><dd id="nowWind">--</dd></div>
+          <div><dt><svg class="ico"><use href="#i-sunrise" /></svg><span data-es="Amanecer">Nascer do sol</span></dt><dd id="nowRise">--</dd></div>
+          <div><dt><svg class="ico"><use href="#i-sunset" /></svg><span data-es="Atardecer">Pôr do sol</span></dt><dd id="nowSet">--</dd></div>
         </dl>
-        <p class="now-foot" id="nowFoot">Dados: Open-Meteo</p>
+        <p class="now-foot" id="nowFoot"><span data-es="Datos de Open-Meteo">Dados: Open-Meteo</span></p>
       </aside>
     </div>
 
     <div class="wrap hero-bottom">
-      <div class="sos-row" role="list" aria-label="Discagem rápida de emergência" id="sosRow"></div>
-      <p class="sos-note">Ligações gratuitas. Funcionam de qualquer celular, mesmo sem crédito.</p>
+      <div class="sos-row" aria-label="Discagem rápida de emergência" data-label-es="Llamadas de emergencia" id="sosRow"></div>
+      <p class="sos-note"><span data-es="Toca el número para llamar. Las llamadas de emergencia son gratuitas.">Toque no número para ligar. As ligações de emergência são gratuitas.</span></p>
 
       <div class="alert" id="alert" hidden>
         <div class="alert-ico"><svg class="ico"><use href="#i-sun" /></svg></div>
@@ -82,25 +115,6 @@
     <img class="hero-waves" src="assets/marca/ondas.svg" alt="" aria-hidden="true" />
   </header>
 
-  <!-- ============ NAV ============ -->
-  <nav class="nav" aria-label="Seções">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#topo" aria-label="Painel Porto Belo, voltar ao topo">
-        <svg class="brand-logo" viewBox="0 0 592.05 526.17" aria-hidden="true"><use href="#pb-logo" /></svg>
-        <span class="brand-sub">Painel da<br />temporada</span>
-      </a>
-      <div class="nav-links" role="list">
-        <a role="listitem" href="#contatos" data-spy="contatos">Contatos</a>
-        <a role="listitem" href="#praias" data-spy="praias">Praias e mar</a>
-        <a role="listitem" href="#eventos" data-spy="eventos">Eventos</a>
-        <a role="listitem" href="#dicas" data-spy="dicas">Dicas e segurança</a>
-      </div>
-      <button class="sos-btn" type="button" id="sosOpen" aria-haspopup="dialog">
-        <span class="pulse-dot" aria-hidden="true"></span>SOS
-      </button>
-    </div>
-  </nav>
-
   <main>
     <!-- ============ CONTATOS ============ -->
     <section class="section" id="contatos" aria-labelledby="contatosTitle">
@@ -108,30 +122,24 @@
         <div class="section-head">
           <img class="section-art" src="assets/marca/tucano.svg" alt="" aria-hidden="true" />
           <div>
-            <h2 id="contatosTitle">Contatos<span class="dot">.</span></h2>
-            <p class="section-lead">Aconteceu algo na praia ou na viagem? Escreva ou fale do seu jeito: “meu filho sumiu”, “queimadura de água-viva”, “golpe do aluguel”. A gente mostra quem resolve.</p>
+            <h2 id="contatosTitle"><span data-es="Contactos">Contatos</span><span class="dot">.</span></h2>
+            <p class="section-lead"><span data-es="Elige una situación para saber a quién llamar y qué decir.">Escolha uma situação para ver quem chamar e o que dizer.</span></p>
           </div>
         </div>
 
-        <div class="search" role="search">
-          <svg class="ico search-ico" aria-hidden="true"><use href="#i-search" /></svg>
-          <label class="sr-only" for="q">Buscar serviço</label>
-          <input id="q" type="search" placeholder="O que aconteceu? Ex.: criança perdida" autocomplete="off" enterkeyhint="search" />
-          <button class="mic" id="mic" type="button" aria-label="Buscar por voz: segure para falar" hidden>
-            <svg class="ico" aria-hidden="true"><use href="#i-mic" /></svg><span class="mic-label">Segure para falar</span>
-          </button>
-        </div>
-        <p class="search-hint" id="searchHint">Experimente: <button type="button" class="hint-chip">criança perdida</button> <button type="button" class="hint-chip">água-viva</button> <button type="button" class="hint-chip">correnteza</button> <button type="button" class="hint-chip">golpe do aluguel</button></p>
+        <button type="button" id="goSearch" class="btn btn-ghost">
+          <svg class="ico"><use href="#i-search"/></svg><span data-es="Nueva búsqueda">Nova busca</span>
+        </button>
 
-        <div class="chips" role="tablist" aria-label="Filtrar por categoria" id="chips"></div>
+        <div class="chips" role="group" aria-label="Filtrar por categoria" data-label-es="Filtrar por categoría" id="chips"></div>
         <p class="count" id="count" aria-live="polite"></p>
 
         <div class="grid" id="grid"></div>
 
         <div class="empty" id="empty" hidden>
           <img src="assets/marca/esfera.svg" alt="" aria-hidden="true" />
-          <h3>Não achamos esse serviço</h3>
-          <p>Tente outra palavra. Se for urgente, não espere: ligue <a href="tel:190">190</a> (polícia) ou <a href="tel:193">193</a> (bombeiros).</p>
+          <h3><span data-es="No encontramos ese servicio">Não achamos esse serviço</span></h3>
+          <p><span data-es="Prueba otra palabra o consulta las emergencias.">Tente outra palavra ou consulte as emergências.</span> <button type="button" data-sos class="btn btn-call">SOS</button></p>
         </div>
       </div>
     </section>
@@ -142,16 +150,16 @@
         <div class="section-head">
           <img class="section-art" src="assets/marca/onda.svg" alt="" aria-hidden="true" />
           <div>
-            <h2 id="praiasTitle">Praias e mar<span class="dot">.</span></h2>
-            <p class="section-lead">Antes de entrar na água: condições agora, qualidade para banho e o caminho até cada praia.</p>
+            <h2 id="praiasTitle"><span data-es="Playas y mar">Praias e mar</span><span class="dot">.</span></h2>
+            <p class="section-lead"><span data-es="Consulta las condiciones, la calidad del agua y cómo llegar a cada playa.">Antes de entrar na água: condições agora, qualidade para banho e o caminho até cada praia.</span></p>
           </div>
         </div>
 
         <div class="sea-stats" id="seaStats">
-          <div class="stat stat-pesca"><span class="stat-label">Temperatura da água</span><span class="stat-val" id="sSea">--</span><span class="stat-sub">na enseada</span></div>
-          <div class="stat stat-mar"><span class="stat-label">Altura das ondas</span><span class="stat-val" id="sWave">--</span><span class="stat-sub" id="sWaveSub">—</span></div>
-          <div class="stat stat-sol"><span class="stat-label">Índice UV máximo hoje</span><span class="stat-val" id="sUv">--</span><span class="stat-sub" id="sUvSub">—</span></div>
-          <div class="stat stat-cultura"><span class="stat-label">Pôr do sol</span><span class="stat-val" id="sSet">--</span><span class="stat-sub" id="sSetSub">—</span></div>
+          <div class="stat stat-pesca"><span class="stat-label"><span data-es="Temperatura del agua">Temperatura da água</span></span><span class="stat-val" id="sSea">--</span><span class="stat-sub"><span data-es="en la bahía">na enseada</span></span></div>
+          <div class="stat stat-mar"><span class="stat-label"><span data-es="Altura de las olas">Altura das ondas</span></span><span class="stat-val" id="sWave">--</span><span class="stat-sub" id="sWaveSub">—</span></div>
+          <div class="stat stat-sol"><span class="stat-label"><span data-es="Índice UV máximo de hoy">Índice UV máximo hoje</span></span><span class="stat-val" id="sUv">--</span><span class="stat-sub" id="sUvSub">—</span></div>
+          <div class="stat stat-cultura"><span class="stat-label"><span data-es="Atardecer">Pôr do sol</span></span><span class="stat-val" id="sSet">--</span><span class="stat-sub" id="sSetSub">—</span></div>
         </div>
 
         <div class="beach-layout">
@@ -166,10 +174,10 @@
         <a class="balneab" href="https://balneabilidade.ima.sc.gov.br/" target="_blank" rel="noopener">
           <img class="balneab-art" src="assets/marca/prancha.svg" alt="" aria-hidden="true" />
           <span class="balneab-body">
-            <strong>A praia está própria para banho?</strong>
-            <span>Consulte o relatório oficial de balneabilidade do IMA/SC, atualizado semanalmente, com os pontos de coleta de Porto Belo.</span>
+            <strong><span data-es="¿El agua es apta para bañarse?">A praia está própria para banho?</span></strong>
+            <span><span data-es="Consulta el informe oficial del IMA/SC con los puntos de muestreo de Porto Belo y las fechas de recolección.">Consulte o relatório oficial de balneabilidade do IMA/SC, atualizado semanalmente, com os pontos de coleta de Porto Belo.</span></span>
           </span>
-          <span class="balneab-cta">Ver relatório ↗</span>
+          <span class="balneab-cta"><span data-es="Ver informe ↗">Ver relatório ↗</span></span>
         </a>
       </div>
     </section>
@@ -181,7 +189,7 @@
           <img class="section-art" src="assets/marca/feira.svg" alt="" aria-hidden="true" />
           <div>
             <h2 id="eventosTitle">Eventos<span class="dot">.</span></h2>
-            <p class="section-lead">Fim de ano em Porto Belo: o que vem por aí e como aproveitar com segurança.</p>
+            <p class="section-lead"><span data-es="Fin de año en Porto Belo y cómo disfrutarlo con seguridad.">Fim de ano em Porto Belo: o que vem por aí e como aproveitar com segurança.</span></p>
           </div>
         </div>
 
@@ -189,12 +197,12 @@
           <img class="cd-art cd-igreja" src="assets/marca/igreja.svg" alt="" aria-hidden="true" />
           <img class="cd-art cd-boi" src="assets/marca/boi.svg" alt="" aria-hidden="true" />
           <div class="countdown-copy">
-            <p class="pill pill-light">Contagem regressiva</p>
+            <p class="pill pill-light"><span data-es="Cuenta regresiva">Contagem regressiva</span></p>
             <h3 id="cdTitle">Virada para 2027</h3>
-            <p>Na virada, a orla lota: combine um ponto de encontro com a família e identifique as crianças com pulseira e telefone.</p>
+            <p><span data-es="En Año Nuevo se llena la costa. Acuerda un punto de encuentro con la familia y pon a los niños una pulsera con teléfono.">Na virada, a orla lota: combine um ponto de encontro com a família e identifique as crianças com pulseira e telefone.</span></p>
           </div>
           <div class="cd-units" aria-live="off">
-            <div><span id="cdD">--</span><small>dias</small></div>
+            <div><span id="cdD">--</span><small><span data-es="días">dias</span></small></div>
             <div><span id="cdH">--</span><small>horas</small></div>
             <div><span id="cdM">--</span><small>min</small></div>
             <div><span id="cdS">--</span><small>seg</small></div>
@@ -203,7 +211,7 @@
 
         <div class="events" id="events"></div>
         <p class="events-empty" id="eventsEmpty" hidden>
-          A programação oficial de Natal e Réveillon é divulgada pela Prefeitura de Porto Belo. Assim que for confirmada, ela aparece aqui.
+          <svg class="ico"><use href="#i-calendar"/></svg><span data-es="La programación de Navidad y Año Nuevo se publicará aquí cuando la municipalidad la confirme.">A programação oficial de Natal e Réveillon aparece aqui quando a Prefeitura confirmar.</span>
         </p>
       </div>
     </section>
@@ -215,8 +223,8 @@
         <div class="section-head">
           <img class="section-art" src="assets/marca/sol.svg" alt="" aria-hidden="true" />
           <div>
-            <h2 id="dicasTitle">Dicas e segurança<span class="dot">.</span></h2>
-            <p class="section-lead">O básico que salva vidas na praia.</p>
+            <h2 id="dicasTitle"><span data-es="Consejos de seguridad">Dicas e segurança</span><span class="dot">.</span></h2>
+            <p class="section-lead"><span data-es="Cómo disfrutar de la playa con seguridad.">Cuidados para aproveitar a praia com segurança.</span></p>
           </div>
         </div>
 
@@ -230,49 +238,49 @@
                 <path class="rip-swim" d="M120 120 H40" />
                 <path class="rip-swim" d="M40 120 C30 140 40 160 60 166" />
                 <circle cx="132" cy="120" r="7" class="rip-person" />
-                <text x="168" y="56" class="rip-label">corrente</text>
-                <text x="36" y="110" class="rip-label">nade na paralela</text>
+                <text x="168" y="56" class="rip-label" data-es="corriente">corrente</text>
+                <text x="36" y="110" class="rip-label" data-es="nada en paralelo">nade na paralela</text>
               </svg>
             </div>
-            <h3>Corrente de retorno: não nade contra</h3>
-            <p>Se a água te puxar para o fundo, não brigue com ela. Nade <strong>paralelo à areia</strong> até sair da corrente e só depois volte. Se cansar, boie e levante o braço pedindo ajuda.</p>
-            <p class="tip-meta">Sinais: faixa de água mais escura e calma, sem ondas quebrando, com espuma indo para o mar.</p>
+            <h3><span data-es="No nades contra la corriente de retorno">Corrente de retorno: não nade contra</span></h3>
+            <p><span data-es="Si el agua te arrastra, no luches contra la corriente. Nada en paralelo a la playa hasta salir de ella y luego vuelve. Si te cansas, flota y levanta el brazo para pedir ayuda.">Se a água te puxar, não lute contra ela. Nade paralelo à areia até sair da corrente e só depois volte. Se cansar, boie e levante o braço pedindo ajuda.</span></p>
+            <p class="tip-meta"><span data-es="Puede verse una franja de agua más oscura y tranquila, sin olas rompiendo y con espuma que se aleja de la costa.">Sinais: faixa de água mais escura e calma, sem ondas quebrando, com espuma indo para o mar.</span></p>
           </article>
 
           <article class="tip">
             <span class="tip-ico"><svg class="ico"><use href="#i-flag" /></svg></span>
-            <h3>Respeite as bandeiras</h3>
-            <p>Entre no mar perto de um posto de guarda-vidas. Bandeira vermelha indica perigo: corrente forte ou buraco. Na dúvida, pergunte ao guarda-vidas.</p>
+            <h3><span data-es="Respeta las banderas">Respeite as bandeiras</span></h3>
+            <p><span data-es="Entra al mar cerca de un puesto de guardavidas. La bandera roja indica peligro. Si tienes dudas, pregunta al guardavidas.">Entre no mar perto de um posto de guarda-vidas. Bandeira vermelha indica perigo: corrente forte ou buraco. Na dúvida, pergunte ao guarda-vidas.</span></p>
           </article>
 
           <article class="tip">
             <span class="tip-ico"><svg class="ico"><use href="#i-child" /></svg></span>
-            <h3>Criança na praia</h3>
-            <p>Pulseira com nome e telefone, roupa de cor viva e um ponto de encontro combinado. Se se perder, procure o guarda-vidas mais próximo.</p>
+            <h3><span data-es="Niños en la playa">Criança na praia</span></h3>
+            <p><span data-es="Usa una pulsera con nombre y teléfono, ropa llamativa y un punto de encuentro. Si se pierde un menor, avisa al guardavidas más cercano.">Pulseira com nome e telefone, roupa de cor viva e um ponto de encontro combinado. Se se perder, procure o guarda-vidas mais próximo.</span></p>
           </article>
 
           <article class="tip">
             <span class="tip-ico"><svg class="ico"><use href="#i-uv" /></svg></span>
-            <h3>Sol e calor</h3>
-            <p>Evite o sol forte entre 10h e 16h, reaplique protetor a cada 2 horas e depois de entrar na água, e beba água mesmo sem sede.</p>
+            <h3><span data-es="Sol y calor">Sol e calor</span></h3>
+            <p><span data-es="Evita el sol fuerte de 10 a 16 h. Reaplica protector solar cada dos horas y al salir del agua. Bebe agua aunque no tengas sed.">Evite o sol forte entre 10h e 16h, reaplique protetor a cada 2 horas e depois de entrar na água, e beba água mesmo sem sede.</span></p>
           </article>
 
           <article class="tip">
             <span class="tip-ico"><svg class="ico"><use href="#i-turtle" /></svg></span>
-            <h3>Animal marinho na areia</h3>
-            <p>Não toque, não devolva ao mar e mantenha cães longe. Ligue para o Monitoramento de Praias: <a href="tel:08006423341">0800 642 3341</a>.</p>
+            <h3><span data-es="Animal marino en la arena">Animal marinho na areia</span></h3>
+            <p><span data-es="No lo toques ni lo devuelvas al mar. Mantén alejados a los perros. Llama a Monitoreo de Playas.">Não toque, não devolva ao mar e mantenha cães longe. Ligue para o Monitoramento de Praias.</span> <a href="tel:08006423341">0800 642 3341</a>.</p>
           </article>
 
           <article class="tip tip-wide">
             <span class="tip-ico"><svg class="ico"><use href="#i-drop" /></svg></span>
-            <h3>Dengue não tira férias</h3>
-            <p>Vire garrafas e baldes, tampe caixas d’água e não deixe água parada em vasos. Febre alta com dor no corpo? Procure atendimento.</p>
+            <h3><span data-es="El dengue no se toma vacaciones">Dengue não tira férias</span></h3>
+            <p><span data-es="Da vuelta botellas y baldes, tapa los depósitos y evita el agua estancada. Si tienes fiebre alta y dolor corporal, busca atención médica.">Vire garrafas e baldes, tampe caixas d’água e não deixe água parada em vasos. Febre alta com dor no corpo? Procure atendimento.</span></p>
           </article>
 
           <article class="tip tip-wide">
             <span class="tip-ico"><svg class="ico"><use href="#i-shield" /></svg></span>
-            <h3>Golpe do aluguel de temporada</h3>
-            <p>Desconfie de preço muito abaixo do normal e de pressa para pagar. Confirme que o imóvel existe (videochamada ou visita) e não pague sinal por PIX a quem você não consegue verificar. Caiu no golpe? Registre B.O. na <a href="https://delegaciavirtual.sc.gov.br" target="_blank" rel="noopener">Delegacia Virtual</a>.</p>
+            <h3><span data-es="Estafa de alquiler de temporada">Golpe do aluguel de temporada</span></h3>
+            <p><span data-es="Desconfía de precios muy bajos y de la presión para pagar. Verifica la vivienda y la identidad de quien cobra antes de enviar dinero por PIX. Si sufriste una estafa, denúnciala en la">Desconfie de preço muito abaixo do normal e de pressa para pagar. Confirme que o imóvel existe e não pague sinal por PIX a quem você não consegue verificar. Caiu no golpe? Registre B.O. na</span> <a href="https://delegaciavirtual.sc.gov.br" target="_blank" rel="noopener"><span data-es="Comisaría virtual">Delegacia Virtual</span></a>.</p>
           </article>
         </div>
       </div>
@@ -286,29 +294,28 @@
       <div class="wrap footer-inner">
         <div class="footer-brand">
           <svg class="footer-logo" viewBox="0 0 592.05 526.17" role="img" aria-label="Porto Belo"><use href="#pb-logo" /></svg>
-          <p class="footer-tag">Belo de ver.<br />Melhor de viver.</p>
+          <p class="footer-tag"><span data-es="Bello para ver.">Belo de ver.</span><br /><span data-es="Mejor para vivir.">Melhor de viver.</span></p>
         </div>
         <div class="footer-notes">
-          <p class="footer-season">Painel da temporada · <span id="ftSeason">Temporada 2026–2027</span><br />Informação que ajuda a cuidar da nossa orla.</p>
-          <p><strong>Privacidade:</strong> este site não usa rastreadores, não pede cadastro e não guarda dados pessoais. A busca por voz é processada pelo seu navegador.</p>
-          <p><strong>Aviso:</strong> os contatos vêm de canais oficiais e podem mudar. Atualizado em <span id="ftUpdated">—</span>. Clima e mar: Open-Meteo. Mapa: © colaboradores do OpenStreetMap.</p>
+          <p class="footer-season"><span id="ftSeason">Temporada 2026–2027</span><br /><span data-es="Información para cuidar nuestra costa.">Informação que ajuda a cuidar da nossa orla.</span></p>
+          <p><span data-es="El sitio guarda tu idioma y el clima en este dispositivo. La búsqueda por voz usa el servicio de tu navegador.">O site guarda o idioma e o clima neste aparelho. A busca por voz usa o serviço do navegador.</span></p>
+          <p><span data-es="Los contactos pueden cambiar. Actualizado el">Os contatos podem mudar. Atualizado em</span> <span id="ftUpdated">—</span>. <span data-es="Clima y mar de Open-Meteo. Mapa © colaboradores de OpenStreetMap.">Clima e mar da Open-Meteo. Mapa © colaboradores do OpenStreetMap.</span></p>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Barra fixa de emergência (celular) -->
-  <div class="dock">
-    <a href="tel:193" class="dock-btn"><svg class="ico"><use href="#i-lifebuoy" /></svg>193</a>
-    <a href="tel:192" class="dock-btn"><svg class="ico"><use href="#i-pulse" /></svg>192</a>
-    <a href="tel:190" class="dock-btn"><svg class="ico"><use href="#i-shield" /></svg>190</a>
-    <button type="button" class="dock-btn dock-sos" id="sosOpen2">SOS</button>
-  </div>
+  <nav class="dock" aria-label="Discagem rápida de emergência" data-label-es="Llamadas de emergencia">
+    <a class="dock-btn" href="tel:193">193 <small>Resgate</small></a>
+    <a class="dock-btn" href="tel:192">192 <small>SAMU</small></a>
+    <a class="dock-btn" href="tel:190">190 <small>Polícia</small></a>
+    <a class="dock-btn" href="tel:185">185 <small>No mar</small></a>
+  </nav>
 
-  <!-- ============ MODAL ============ -->
   <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
     <div class="sheet-card">
-      <button class="sheet-close" type="button" id="sheetClose" aria-label="Fechar"><svg class="ico"><use href="#i-x" /></svg></button>
+      <button class="sheet-close" type="button" id="sheetClose" aria-label="Fechar" data-label-es="Cerrar"><svg class="ico"><use href="#i-x" /></svg></button>
       <div class="sheet-content" id="sheetContent"></div>
     </div>
   </dialog>
@@ -696,6 +703,7 @@
       <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8" /></symbol>
       <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M2 18h2M20 18h2M18.4 11.6l1.4-1.4M22 22H2M8 6l4-4 4 4" /></symbol>
       <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.2 10.2l1.4 1.4M2 18h2M20 18h2M18.4 11.6l1.4-1.4M22 22H2M16 5l-4 4-4-4" /></symbol>
+      <symbol id="i-jellyfish" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0c0 1.5-2.8 2-4.5.4-1.4 1.6-3 1.6-4.5 0-1.5 1.6-3.1 1.6-4.5 0C5.8 13 3 12.5 3 11ZM6 15c2 2-2 3 0 5m4-5c2 2-2 4 0 7m4-7c2 2-2 4 0 7m4-7c2 2-2 3 0 5"/></symbol>
       <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M9.2 14.8l-4.3 4.3" /></symbol>
       <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6" /></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></symbol>
@@ -721,6 +729,7 @@
   </svg>
 
   <script src="js/data.js"></script>
+  <script src="js/es.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
