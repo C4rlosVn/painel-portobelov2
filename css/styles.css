@@ -322,9 +322,14 @@ p { margin: 0; }
 .btn-ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
 .btn-ghost:hover { background: var(--areia); }
 .btn-whats { background: var(--natureza); color: #fff; }
+.btn-call-whats { background: var(--natureza); }
+.btn-call-whats:hover { background: #008a68; color: #fff; }
+.card-hours { display: flex; gap: 6px; align-items: flex-start; margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 500; }
+.card-hours .ico { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+.sheet-hours { margin: -4px 0 14px; font-size: 14px; }
 .card .btn-ghost .ico { width: 18px; height: 18px; }
 
-.card-cta { background: transparent; border: 1.5px dashed rgba(35, 31, 32, .3); justify-content: center; }
+.card-cta { grid-column: span var(--span, 1); background: transparent; border: 1.5px dashed rgba(35, 31, 32, .3); justify-content: center; }
 .card-cta:hover { transform: none; box-shadow: none; border-color: rgba(35, 31, 32, .3); }
 .card-cta .card-body { display: flex; flex-direction: column; justify-content: center; }
 .card-cta img { width: 74px; margin-bottom: 14px; }

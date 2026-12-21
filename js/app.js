@@ -111,6 +111,7 @@
       total += best;
     }
     if (!matched) return 0;
+    if (entry.title.startsWith(toks[0])) total += 2; // "guarda" -> Guarda Municipal antes de guarda-vidas
     return total * (matched / toks.length) ** 1.5;
   }
   function highlight(text, toks) {
@@ -136,7 +137,11 @@
   function results() {
     const toks = tokens(state.q);
     let list = index.map((e) => ({ e, sc: toks.length ? score(e, toks) : 1 })).filter((x) => x.sc > 0);
-    if (toks.length) list.sort((a, b) => b.sc - a.sc);
+    if (toks.length) {
+      list.sort((a, b) => b.sc - a.sc);
+      const top = list[0]?.sc || 0;
+      list = list.filter((x) => x.sc >= top * 0.3); // corta resultados fracos demais
+    }
     const counts = { todos: list.length };
     for (const x of list) counts[x.e.s.categoria] = (counts[x.e.s.categoria] || 0) + 1;
     if (state.cat !== "todos") list = list.filter((x) => x.e.s.categoria === state.cat);
@@ -172,19 +177,22 @@
           <h3>${highlight(s.nome, toks)}</h3>
           <p class="card-org">${esc(s.orgao)}</p>
           <p class="card-num ${num.length > 5 ? "long" : ""}">${esc(num)}</p>
+          ${s.horario ? `<p class="card-hours">${icon("clock")}<span>${esc(s.horario)}</span></p>` : ""}
         </div>
         <div class="card-actions">
-          <a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}Ligar</a>
-          ${s.whatsapp ? `<a class="btn btn-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("whats")}</a>` : ""}
+          ${s.canal === "whatsapp"
+            ? `<a class="btn btn-call btn-call-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}WhatsApp</a>`
+            : `<a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}Ligar</a>
+          ${s.whatsapp ? `<a class="btn btn-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("whats")}</a>` : ""}`}
           <button class="btn btn-ghost" type="button" data-open="${s.id}">Quando ligar ${icon("arrow")}</button>
         </div>
       </article>`;
     }).join("") + (!state.q && state.cat === "todos" ? `
-      <article class="card card-cta">
+      <article class="card card-cta" style="--span:${3 - (n % 3)}">
         <div class="card-body">
           <img src="assets/marca/barco.svg" alt="" aria-hidden="true" />
           <h3>Não achou o que procura?</h3>
-          <p class="card-org">Em perigo, não espere: ligue <a href="tel:190">190</a> ou <a href="tel:193">193</a>. Contatos da Prefeitura de Porto Belo entram aqui assim que forem confirmados.</p>
+          <p class="card-org">Em perigo, não espere: ligue <a href="tel:190">190</a> ou <a href="tel:193">193</a>. Sem saber qual setor procurar? Fale com a <a href="#s=prefeitura" data-open="prefeitura">Prefeitura e Ouvidoria</a>.</p>
         </div>
       </article>` : "");
   }
@@ -224,9 +232,12 @@
         <h2 id="sheetTitle">${esc(s.nome)}</h2>
         <p class="card-org">${esc(s.orgao)}</p>
         <div class="sheet-num"><span>${esc(telFmt(s))}</span><small>${esc(cat?.nome || "")}</small></div>
+        ${s.horario ? `<p class="card-hours sheet-hours">${icon("clock")}<span>${esc(s.horario)}</span></p>` : ""}
         <div class="sheet-actions">
-          <a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}Ligar agora</a>
-          ${s.whatsapp ? `<a class="btn btn-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}WhatsApp</a>` : ""}
+          ${s.canal === "whatsapp"
+            ? `<a class="btn btn-call btn-call-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}Chamar no WhatsApp</a>`
+            : `<a class="btn btn-call" href="tel:${s.tel}">${icon("phone")}Ligar agora</a>
+          ${s.whatsapp ? `<a class="btn btn-whats" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">${icon("whats")}WhatsApp</a>` : ""}`}
           <button class="btn btn-ghost" type="button" data-copy="${esc(telFmt(s))}">${icon("copy")}Copiar número</button>
           <button class="btn btn-ghost" type="button" data-share="${s.id}">${icon("share")}Compartilhar</button>
         </div>
@@ -571,7 +582,7 @@
     const t = e.target.closest("[data-cat].chip, [data-open], [data-copy], [data-share], .hint-chip, #sosOpen, #sosOpen2");
     if (!t) return;
     if (t.classList.contains("chip")) { state.cat = t.dataset.cat; renderGrid(); }
-    else if (t.dataset.open) openService(t.dataset.open);
+    else if (t.dataset.open) { e.preventDefault(); openService(t.dataset.open); }
     else if (t.dataset.copy) copy(t.dataset.copy);
     else if (t.dataset.share) share(t.dataset.share);
     else if (t.classList.contains("hint-chip")) { $("#q").value = t.textContent; state.q = t.textContent; state.cat = "todos"; renderGrid(); $("#q").focus(); }

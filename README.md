@@ -56,7 +56,7 @@ Depois abra http://localhost:8000.
 
 ## Checklist antes de publicar
 
-Os 14 contatos ativos são números nacionais ou estaduais. Mesmo assim, **confirme cada um em canal oficial** antes de divulgar:
+Os contatos nacionais e estaduais também devem ser **confirmados em canal oficial** antes de divulgar:
 
 - [ ] 0800 642 3341: Projeto de Monitoramento de Praias (UNIVALI). Confirmar que cobre Porto Belo.
 - [ ] 0800 048 0196: Celesc, falta de energia.
@@ -64,14 +64,18 @@ Os 14 contatos ativos são números nacionais ou estaduais. Mesmo assim, **confi
 - [ ] Link da Delegacia Virtual SC: `delegaciavirtual.sc.gov.br`.
 - [ ] 40199: SMS de alertas da Defesa Civil.
 
-**Contatos locais da Prefeitura**: já estão em `js/data.js`, mas desativados (`ativo: false`) porque não confirmei os números. Para ativar, preencha `tel` e troque para `ativo: true`:
+**Contatos locais ativados** (fontes: site da Prefeitura de Porto Belo e, para o SAMAE, notícias de out/nov 2026). Confirme por telefone antes de divulgar:
 
-- [ ] Guarda Municipal
+- [ ] Guarda Municipal: WhatsApp (47) 99209-2034, das 8h às 22h. Fonte: notícia da Prefeitura.
+- [ ] Vigilância Sanitária: (47) 3369-9048 e WhatsApp de plantão (47) 98828-0495. Fonte: página "Locais e Endereços" da Prefeitura. **Confirmar se o WhatsApp é mesmo da Vigilância** ou da fiscalização em geral.
+- [ ] SAMAE (água e esgoto): 0800 123 0477, WhatsApp (47) 98431-0515, fixo (47) 3514-0097. Fonte: notícias de imprensa local, não página oficial.
+- [ ] Prefeitura (central): (47) 3369-4111, seg. a sex., 8h–12h e 13h–17h. Ouvidoria: WhatsApp (47) 98869-2817, das 8h às 14h.
+
+**Ainda desativados** (`ativo: false` em `js/data.js`), sem número oficial encontrado. Até lá, a busca leva para "Prefeitura e Ouvidoria":
+
 - [ ] Fiscalização (ambulantes, som, faixa de areia)
-- [ ] Vigilância Sanitária
-- [ ] Assistência Social / abordagem social
+- [ ] Assistência Social / abordagem social (CRAS/CREAS)
 - [ ] Bem-estar animal (cães e gatos)
-- [ ] Água e esgoto
 
 **Outros pontos:**
 

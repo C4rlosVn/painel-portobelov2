@@ -1,6 +1,6 @@
 /* Service worker: deixa o site abrindo mesmo sem sinal na praia.
    Troque a versão sempre que publicar mudanças nos arquivos. */
-const VERSION = "pb-v2";
+const VERSION = "pb-v3";
 const ASSETS = ["./", "index.html", "css/styles.css", "js/data.js", "js/app.js", "assets/icon.svg", "manifest.webmanifest",
   "assets/marca/ondas.svg", "assets/marca/camarao.svg", "assets/marca/sol.svg", "assets/marca/boi.svg", "assets/marca/barco.svg",
   "assets/marca/tucano.svg", "assets/marca/onda.svg", "assets/marca/feira.svg", "assets/marca/igreja.svg", "assets/marca/prancha.svg", "assets/marca/esfera.svg"];
