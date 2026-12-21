@@ -1,0 +1,108 @@
+/* =========================================================
+   Painel Porto Belo — Fiscalização de Praias
+   Usa a paleta, a tipografia e os componentes de styles.css.
+   ========================================================= */
+
+/* ---------- Aba no menu ---------- */
+.nav-links .nav-fisc { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+.nav-links .nav-fisc::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cultura); flex: none; }
+
+/* ---------- Destaque na página inicial ---------- */
+.fisc-cta {
+  margin-top: 16px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 12px 12px 12px 14px; border-radius: 20px;
+  background: var(--paper); color: var(--ink); text-decoration: none;
+  border: 1.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.fisc-cta:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+.fisc-cta:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.fisc-cta-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--cultura); color: #fff; }
+.fisc-cta-ico .ico { width: 24px; height: 24px; }
+.fisc-cta-body { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.fisc-cta-body strong { font-size: 17px; letter-spacing: -.01em; }
+.fisc-cta-body span { font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+.fisc-cta-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap;
+}
+.fisc-cta-btn .ico { width: 18px; height: 18px; }
+
+/* ---------- Vista da fiscalização ---------- */
+.fisc { background: var(--paper); }
+.fisc-top { position: relative; overflow: hidden; background: var(--areia); padding: 28px 0 40px; border-bottom: 1.5px solid var(--ink); }
+.fisc-top-art { position: absolute; right: -40px; bottom: -30px; width: clamp(160px, 26vw, 340px); opacity: .9; pointer-events: none; }
+.fisc-top .wrap { position: relative; }
+.fisc-back {
+  display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 44px;
+  font-weight: 600; font-size: 15px; color: var(--ink-soft); text-decoration: none;
+}
+.fisc-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.fisc-back .ico, .ico-back { transform: rotate(180deg); }
+.fisc-pill { margin-top: 10px; color: var(--ink); }
+.fisc h1 { margin: 16px 0 0; font-size: clamp(36px, 5.4vw, 64px); font-weight: 700; letter-spacing: -.035em; max-width: 14ch; }
+.fisc h1:focus { outline: none; }
+.fisc-lead { margin-top: 14px; font-size: 18px; color: var(--ink-soft); max-width: 56ch; }
+.fisc-body { padding: 36px 0 clamp(64px, 9vw, 112px); }
+
+/* Três opções principais */
+.fisc-options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fisc-options li { display: flex; animation: fadeUp .5s var(--ease) both; }
+.fisc-option {
+  --on-c: #fff;
+  flex: 1; display: flex; flex-direction: column; gap: 16px;
+  padding: 22px; border-radius: var(--r-lg);
+  background: #fff; color: var(--ink); text-decoration: none;
+  border: 1.5px solid var(--ink);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.fisc-option:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--c); }
+.fisc-option:active { transform: none; box-shadow: none; }
+.fisc-option-ico { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--c); color: var(--on-c); flex: none; }
+.fisc-option-ico .ico { width: 28px; height: 28px; }
+.fisc-option-body { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.fisc-option-body strong { font-size: 22px; line-height: 1.15; letter-spacing: -.02em; }
+.fisc-option-body span { font-size: 15.5px; color: var(--ink-soft); }
+.fisc-option-go { align-self: flex-end; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.fisc-option:hover .fisc-option-go { background: var(--ink); color: #fff; }
+
+/* Tela provisória das próximas etapas */
+.fisc-panel { max-width: 640px; padding: 28px; border-radius: var(--r-lg); border: 1.5px dashed rgba(35, 31, 32, .3); }
+.fisc-panel h2 { margin: 16px 0 8px; font-size: 28px; letter-spacing: -.025em; }
+.fisc-panel h2:focus { outline: none; }
+.fisc-panel p { color: var(--ink-soft); margin-bottom: 18px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1240px) and (min-width: 946px) {
+  .brand-sub { display: none; }
+}
+@media (max-width: 1080px) and (min-width: 946px) {
+  .nav-links { gap: 2px; }
+  .nav-links a { padding-inline: 8px; font-size: 14.5px; }
+}
+@media (max-width: 900px) {
+  .fisc-options { grid-template-columns: 1fr; }
+  .fisc-option { flex-direction: row; align-items: center; }
+  .fisc-option-go { align-self: center; }
+}
+@media (max-width: 640px) {
+  .fisc-cta { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 12px; border-radius: 18px; }
+  .fisc-cta-ico { width: 40px; height: 40px; border-radius: 12px; }
+  .fisc-cta-body strong { font-size: 16px; }
+  .fisc-cta-btn { grid-column: 1 / -1; justify-content: center; height: 48px; font-size: 16px; }
+  .fisc-top { padding: 14px 0 28px; }
+  .fisc-top-art { display: none; }
+  .fisc h1 { font-size: clamp(32px, 9vw, 40px); }
+  .fisc-lead { font-size: 16.5px; }
+  .fisc-body { padding: 22px 0 calc(112px + env(safe-area-inset-bottom)); }
+  .fisc-options { gap: 12px; }
+  .fisc-option { padding: 16px; gap: 14px; border-radius: var(--r); }
+  .fisc-option-ico { width: 50px; height: 50px; }
+  .fisc-option-ico .ico { width: 25px; height: 25px; }
+  .fisc-option-body { gap: 4px; }
+  .fisc-option-body strong { font-size: 18px; }
+  .fisc-option-body span { font-size: 14.5px; }
+  .fisc-option-go { display: none; }
+  .fisc-panel { padding: 22px 18px; }
+}

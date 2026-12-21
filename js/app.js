@@ -775,6 +775,8 @@
       updateSky();
       buildAlerts();
     }
+    // Avisa os outros módulos (ex.: Fiscalização de Praias) que o idioma mudou.
+    document.dispatchEvent(new CustomEvent("pb:lang", { detail: lang }));
   }
   $("#ftUpdated").textContent = D.atualizadoEm.split("-").reverse().join("/");
   renderLanguage();

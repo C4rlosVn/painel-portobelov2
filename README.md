@@ -29,6 +29,9 @@ css/styles.css        visual
 js/data.js            telefones, serviços, praias e eventos em português
 js/es.js              textos dos serviços e praias em espanhol, por ID
 js/app.js             lógica
+js/fiscalizacao.js    Fiscalização de Praias (vista #fiscalizacao)
+css/fiscalizacao.css  visual da Fiscalização de Praias
+docs/fiscalizacao-praias/  planejamento do módulo
 sw.js                 modo offline
 manifest.webmanifest  instalação como app
 assets/icon.svg       ícone (sol da marca)
@@ -72,7 +75,7 @@ Com Node.js 20 ou posterior, instale o Playwright para desenvolvimento e execute
 ```bash
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
-node --test tests/painel.test.cjs
+node --test tests/painel.test.cjs tests/fiscalizacao.test.cjs
 ```
 
 Para usar um Chromium já instalado, defina `CHROMIUM_PATH` com o caminho do executável. Os testes conferem os destinos dos botões sem discar e simulam o reconhecimento de voz.

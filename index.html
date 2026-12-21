@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/fiscalizacao.css" />
 </head>
 <body id="topo">
   <a class="skip" href="#contatos"><span data-es="Ir a los contactos">Pular para os contatos</span></a>
@@ -32,6 +33,7 @@
         <a href="#praias" data-spy="praias"><span data-es="Playas y mar">Praias e mar</span></a>
         <a href="#eventos" data-spy="eventos">Eventos</a>
         <a href="#dicas" data-spy="dicas"><span data-es="Consejos de seguridad">Dicas e segurança</span></a>
+        <a href="#fiscalizacao" class="nav-fisc" data-route-link="fiscalizacao"><span data-es="Fiscalización de Playas">Fiscalização de Praias</span></a>
       </div>
       <div class="languages" role="group" aria-label="Idioma">
         <button type="button" lang="pt-BR" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
@@ -71,6 +73,14 @@
           <h2 id="quickTitle" data-es="Emergencias en la playa">Emergências na praia</h2>
           <div id="beachSOS" class="quick-grid"></div>
         </section>
+        <a class="fisc-cta" href="#fiscalizacao/abrir">
+          <span class="fisc-cta-ico" aria-hidden="true"><svg class="ico"><use href="#i-megaphone" /></svg></span>
+          <span class="fisc-cta-body">
+            <strong data-es="¿Viste algo irregular en la playa?">Viu algo irregular na praia?</strong>
+            <span data-es="Avisa a la fiscalización municipal y sigue la atención.">Avise a fiscalização municipal e acompanhe o atendimento.</span>
+          </span>
+          <span class="fisc-cta-btn"><span data-es="Abrir solicitud">Abrir chamado</span><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+        </a>
         <a class="all-link" href="#contatos"><span data-es="Ver todos los contactos">Ver todos os contatos</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
 
@@ -285,6 +295,20 @@
         </div>
       </div>
     </section>
+  </main>
+
+  <!-- ============ FISCALIZAÇÃO DE PRAIAS (vista aberta por #fiscalizacao) ============ -->
+  <main class="fisc" id="fiscalizacao" aria-labelledby="fiscTitle" hidden>
+    <div class="fisc-top">
+      <img class="fisc-top-art" src="assets/marca/onda.svg" alt="" aria-hidden="true" />
+      <div class="wrap">
+        <a class="fisc-back" href="#topo" data-fisc-back><svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg><span data-es="Volver al panel">Voltar ao painel</span></a>
+        <p class="pill fisc-pill"><span class="pill-dot"></span><span data-es="Atención ciudadana">Atendimento ao cidadão</span></p>
+        <h1 id="fiscTitle" tabindex="-1"><span data-es="Fiscalización de Playas">Fiscalização de Praias</span><span class="dot">.</span></h1>
+        <p class="fisc-lead" data-es="¿Viste algo irregular en la arena o en el mar? Abre una solicitud a la fiscalización municipal y sigue la atención por el número de protocolo.">Viu algo irregular na areia ou no mar? Abra um chamado para a fiscalização municipal e acompanhe o atendimento pelo número de protocolo.</p>
+      </div>
+    </div>
+    <div class="wrap fisc-body" id="fiscView" aria-live="polite"></div>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -725,11 +749,15 @@
       <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></symbol>
       <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l9 5V4L7 9H4a1 1 0 0 0-1 1z" /><path d="M7 15l1.5 5.5h3L10.2 16M19.5 9a4 4 0 0 1 0 6" /></symbol>
+      <symbol id="i-track" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2" /><circle cx="5" cy="12" r="2" /><circle cx="5" cy="19" r="2" /><path d="M5 7v3M5 14v3M10 5h10M10 12h10M10 19h6" /></symbol>
+      <symbol id="i-rules" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16" /><path d="M7 7 4 14a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z" /></symbol>
     </defs>
   </svg>
 
   <script src="js/data.js"></script>
   <script src="js/es.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/fiscalizacao.js"></script>
 </body>
 </html>
