@@ -7,7 +7,7 @@ const { readFile } = require("node:fs/promises");
 const { join, extname } = require("node:path");
 
 test("Painel PT/ES e emergências de praia", async (t) => {
-  const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
+  const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
   const server = createServer(async (req, res) => {
     const path = req.url === "/" ? "/index.html" : req.url;
     const mime = types[extname(path)];

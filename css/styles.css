@@ -4,6 +4,13 @@
    Cores oficiais: Sol, Cultura, Areia, Natureza, Mar, Pesca
    Tipografia: IBM Plex Sans
    ========================================================= */
+/* Fonte servida pelo próprio site (licença em assets/fonts/LICENSE.txt) */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); }
+
 :root {
   /* Paleta oficial (CMYK do manual convertido) */
   --sol: #ffcb04;
@@ -670,3 +677,7 @@ mark { background: rgba(255, 203, 4, .6); color: inherit; border-radius: 4px; pa
   .stat { padding: 12px; }
   .stat-val { font-size: 28px; }
 }
+
+/* Reserva o espaço dos botões de emergência até o JavaScript preenchê-los, para a página não pular. */
+#beachSOS:empty { min-height: 162px; }
+@media (max-width: 640px) { #beachSOS:empty { min-height: 219px; } }

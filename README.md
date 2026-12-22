@@ -38,6 +38,7 @@ docs/fiscalizacao-praias/     planejamento do módulo
 sw.js                 modo offline
 manifest.webmanifest  instalação como app
 assets/icon.svg       ícone (sol da marca)
+assets/fonts/         IBM Plex Sans servida pelo próprio site (licença SIL OFL)
 assets/marca/         ilustrações vetoriais extraídas do manual de identidade visual
 ```
 

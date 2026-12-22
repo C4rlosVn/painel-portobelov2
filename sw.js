@@ -1,9 +1,10 @@
 /* Service worker: deixa o site abrindo mesmo sem sinal na praia.
    Troque a versão sempre que publicar mudanças nos arquivos. */
-const VERSION = "pb-v7";
+const VERSION = "pb-v8";
 const ASSETS = ["./", "index.html", "css/styles.css", "js/data.js", "js/es.js", "js/app.js", "css/fiscalizacao.css", "js/fiscalizacao-contatos.js", "js/fiscalizacao-regras.js", "js/fiscalizacao.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "assets/icon.svg", "manifest.webmanifest",
   "assets/marca/ondas.svg", "assets/marca/camarao.svg", "assets/marca/sol.svg", "assets/marca/boi.svg", "assets/marca/barco.svg",
-  "assets/marca/tucano.svg", "assets/marca/onda.svg", "assets/marca/feira.svg", "assets/marca/igreja.svg", "assets/marca/prancha.svg", "assets/marca/esfera.svg"];
+  "assets/marca/tucano.svg", "assets/marca/onda.svg", "assets/marca/feira.svg", "assets/marca/igreja.svg", "assets/marca/prancha.svg", "assets/marca/esfera.svg",
+  "assets/fonts/ibm-plex-sans-latin-400-normal.woff2", "assets/fonts/ibm-plex-sans-latin-500-normal.woff2", "assets/fonts/ibm-plex-sans-latin-600-normal.woff2", "assets/fonts/ibm-plex-sans-latin-700-normal.woff2", "assets/fonts/ibm-plex-sans-latin-400-italic.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -21,9 +22,5 @@ self.addEventListener("fetch", (e) => {
         .catch(() => caches.match(e.request).then((r) => r || caches.match("index.html")))
     );
     return;
-  }
-  // Fontes do Google: cache primeiro
-  if (url.hostname.endsWith("fonts.googleapis.com") || url.hostname.endsWith("fonts.gstatic.com")) {
-    e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return res; })));
   }
 });
