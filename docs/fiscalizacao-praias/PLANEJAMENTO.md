@@ -30,7 +30,7 @@ Links diretos: `#fiscalizacao` abre os cards; `#f=som`, `#f=fogo`, `#f=comercio`
 
 Para cada ocorrência: setor da opção → setor do card → setor `padrao`. Usa o primeiro que estiver `ativo: true` com número. Sem nenhum ativo, o WhatsApp abre sem destinatário e o botão de ligar fica desativado com o aviso "Telefone ainda não cadastrado".
 
-Hoje só **Fiscalização de Praias** está ativa, com WhatsApp (47) 98818-3001, então todos os cards vão para ela. Os setores sugeridos por card (a validar):
+Hoje só **Fiscalização de Praias** está ativa, com WhatsApp (47) 8818-3001, então todos os cards vão para ela. Os setores sugeridos por card (a validar):
 
 | Card | Setor sugerido |
 |---|---|

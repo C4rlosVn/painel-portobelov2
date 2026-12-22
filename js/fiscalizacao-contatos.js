@@ -27,10 +27,10 @@ window.PB_FISC_CONTATOS = {
       nome: "Fiscalização de Praias",
       nomeES: "Fiscalización de Playas",
       telefone: "",
-      whatsapp: "5547988183001", // (47) 98818-3001, informado pelo responsável em 21/12/2026
+      whatsapp: "554788183001", // (47) 8818-3001, informado pelo responsável; sem o 9 na frente, conferido em 22/12/2026
       horario: "",
       ativo: true,
-      confirmadoEm: "2026-12-21",
+      confirmadoEm: "2026-12-22",
     },
     posturas: {
       nome: "Fiscalização de Posturas",

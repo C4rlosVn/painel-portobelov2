@@ -108,7 +108,7 @@ Os contatos nacionais e estaduais também devem ser **confirmados em canal ofici
 
 **Fiscalização de Praias** (`js/fiscalizacao-contatos.js`): cada setor só recebe chamados com `ativo: true` e número preenchido. Sem destino ativo, o WhatsApp abre para o cidadão escolher o contato.
 
-- [x] Fiscalização de Praias: WhatsApp (47) 98818-3001 (destino padrão de todos os cards).
+- [x] Fiscalização de Praias: WhatsApp (47) 8818-3001 (destino padrão de todos os cards).
 - [ ] Fiscalização de Praias: telefone para ligar (o botão "Ligar" fica desativado até preencher).
 - [ ] Fiscalização de Posturas, Guarda Municipal, FAMAP, Fundação Municipal de Turismo, Vigilância Sanitária, Autoridade marítima e Ouvidoria: WhatsApp e telefone de cada um, se forem receber chamados direto.
 - [ ] Conferir qual setor responde por cada card (`setor` em `js/fiscalizacao-regras.js`).
