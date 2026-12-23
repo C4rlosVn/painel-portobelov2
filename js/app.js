@@ -703,10 +703,25 @@
      ========================================================= */
   function setupNav() {
     const links = $$("[data-spy]");
+    const bar = $(".nav-links");
     const spy = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.dataset.spy === e.target.id));
+      for (const e of entries) if (e.isIntersecting) links.forEach((a) => {
+        const on = a.dataset.spy === e.target.id;
+        a.classList.toggle("active", on);
+        // No celular o menu desliza: deixa a seção atual à vista.
+        if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2 });
+      });
     }, { rootMargin: "-45% 0px -50% 0px" });
     ["contatos", "praias", "eventos", "dicas"].forEach((id) => spy.observe(document.getElementById(id)));
+    // Celular: o menu some ao descer (sobra mais tela) e volta ao subir.
+    const nav = $(".nav");
+    let last = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (y > 120 && Math.abs(y - last) < 8) return;
+      nav.classList.toggle("recolhido", y > 120 && y > last);
+      last = y;
+    }, { passive: true });
   }
 
   /* =========================================================

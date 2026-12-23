@@ -271,7 +271,8 @@
         <div class="fisc-map" id="fiscMap" role="application" aria-label="${t("Mapa: toque ou arraste o alfinete para ajustar o local", "Mapa: toca o arrastra el alfiler para ajustar el lugar")}"></div>
         <p class="fisc-coords">${icon("pin")}<span>${S.lat.toFixed(5)}, ${S.lon.toFixed(5)}${S.acc ? ` · ± ${Math.round(S.acc)} m` : ""}</span>
           <button type="button" class="fisc-link-btn" data-loc-clear>${t("Remover", "Quitar")}</button></p>
-        <p class="fisc-hint">${t("Toque no mapa ou arraste o alfinete para ajustar o ponto.", "Toca el mapa o arrastra el alfiler para ajustar el punto.")}</p>` : ""}`;
+        <p class="fisc-hint">${t("Toque no mapa ou arraste o alfinete para ajustar o ponto.", "Toca el mapa o arrastra el alfiler para ajustar el punto.")}</p>` : ""}
+      <p class="fisc-hint">${t("Opcional. O mapa é do OpenStreetMap, que recebe a região aproximada. O ponto exato só segue na mensagem, quando você abre o WhatsApp.", "Opcional. El mapa es de OpenStreetMap, que recibe la región aproximada. El punto exacto solo va en el mensaje, cuando abres WhatsApp.")}</p>`;
   }
 
   function formHTML(cat) {

@@ -5,6 +5,7 @@ const { chromium } = require("playwright");
 const { createServer } = require("node:http");
 const { readFile } = require("node:fs/promises");
 const { join, extname } = require("node:path");
+const cabecalhos = require("./cabecalhos.cjs");
 
 // Imagem PNG mínima (1x1) para simular uma foto.
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
@@ -18,7 +19,7 @@ test("Fiscalização de Praias", async (t) => {
     if (!mime || path.includes("..")) return res.writeHead(404).end();
     try {
       const file = await readFile(join(__dirname, "..", decodeURIComponent(path)));
-      res.writeHead(200, { "Content-Type": mime + "; charset=utf-8" }).end(file);
+      res.writeHead(200, { ...cabecalhos, "Content-Type": mime + "; charset=utf-8" }).end(file);
     } catch { res.writeHead(404).end(); }
   });
   await new Promise((ready) => server.listen(0, "127.0.0.1", ready));

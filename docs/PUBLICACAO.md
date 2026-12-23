@@ -68,11 +68,15 @@ O navegador do cidadão acessa estes endereços. Se houver política de seguran�
 
 Se clima ou mapa ficarem fora do ar, os telefones e a Fiscalização continuam funcionando. A Open-Meteo gratuita é para uso não comercial: confirme se o uso pela Prefeitura se enquadra nos termos.
 
-CSP e permissões testadas com o site:
+Proteções testadas com o site. No Cloudflare, o arquivo `_headers` da raiz já aplica todas; em Apache ou IIS, configure as mesmas no servidor:
 
 ```
-Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://marine-api.open-meteo.com; frame-src https://www.openstreetmap.org
-Permissions-Policy: geolocation=(self), microphone=(self)
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://marine-api.open-meteo.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(self), microphone=(self), camera=(self), payment=(), usb=()
+Strict-Transport-Security: max-age=31536000
 ```
 
 ## Na VPS (Docker)
@@ -99,6 +103,6 @@ O repositório precisa continuar público, porque o servidor baixa os arquivos s
 ## Como atualizar
 
 1. Substitua os arquivos.
-2. Troque o número de `VERSION` no começo do `sw.js` (por exemplo, de `pb-v8` para `pb-v9`).
+2. Troque o número de `VERSION` no começo do `sw.js` (por exemplo, de `pb-v10` para `pb-v11`).
 
 Telefones e WhatsApp ficam em `js/fiscalizacao-contatos.js` (Fiscalização) e `js/data.js` (demais serviços).
