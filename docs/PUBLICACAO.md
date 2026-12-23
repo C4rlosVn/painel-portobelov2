@@ -83,7 +83,9 @@ O arquivo `deploy/compose.yml` publica o site num servidor com Docker, isolado d
 - **Pelo terminal:** `docker compose -f deploy/compose.yml up -d --wait`.
 - **Atualizar:** envie as mudanças ao GitHub, troque o commit completo (40 caracteres) em `PAINEL_VERSAO` e publique o projeto de novo.
 
-A porta 8080 responde só em HTTP. Nela os telefones, a busca por texto e o chamado funcionam, mas GPS, busca por voz e uso sem internet não. Para liberar tudo, coloque um proxy com HTTPS na frente, apontando para `127.0.0.1:8080`. O repositório precisa continuar público, porque o servidor baixa os arquivos sem senha.
+A porta 8080 responde só em HTTP. Nela os telefones, a busca por texto e o chamado funcionam, mas GPS, busca por voz e uso sem internet não. Para liberar tudo, coloque um proxy com HTTPS na frente, apontando para `127.0.0.1:8080`. Se outro site no mesmo domínio envia HSTS, o navegador força HTTPS também na porta 8080 e a página não abre: teste pelo IP do servidor (`http://IP:8080`).
+
+O repositório precisa continuar público, porque o servidor baixa os arquivos sem senha.
 
 ## Conferir depois de publicar
 
