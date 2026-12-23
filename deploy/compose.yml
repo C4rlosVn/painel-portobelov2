@@ -36,7 +36,8 @@ services:
     depends_on: { arquivos: { condition: service_completed_successfully } }
     cap_add: [NET_BIND_SERVICE] # o executável do Caddy exige, mesmo na porta 8080
     mem_limit: 256m
-    ports: ["${PAINEL_PORTA:-8080}:8080"]
+    # Só o próprio servidor alcança; de fora, tudo passa pelo HTTPS do proxy.
+    ports: ["${PAINEL_PORTA:-127.0.0.1:8080}:8080"]
     volumes: ["site:/srv:ro"]
     configs: [{ source: caddyfile, target: /etc/caddy/Caddyfile }]
     healthcheck: { test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"], interval: 30s, start_period: 10s, start_interval: 1s }
