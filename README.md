@@ -36,6 +36,7 @@ css/fiscalizacao.css          visual da Fiscalização de Praias
 vendor/leaflet/               mapa (Leaflet 1.9.4), carregado só ao marcar o local
 docs/fiscalizacao-praias/     planejamento do módulo
 sw.js                 modo offline
+deploy/compose.yml    publicação em servidor com Docker (docs/PUBLICACAO.md)
 manifest.webmanifest  instalação como app
 assets/icon.svg       ícone (sol da marca)
 assets/fonts/         IBM Plex Sans servida pelo próprio site (licença SIL OFL)

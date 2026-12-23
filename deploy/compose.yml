@@ -1,0 +1,72 @@
+# Painel Porto Belo na VPS. Projeto isolado: não depende dos outros sistemas do servidor.
+# Para publicar uma versão nova, troque PAINEL_VERSAO pelo commit completo e recrie o projeto (docs/PUBLICACAO.md).
+name: painel-porto-belo
+
+x-comum: &comum
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  # Baixa os arquivos do commit fixado e termina. O site só sobe se isto der certo.
+  arquivos:
+    <<: *comum
+    image: alpine:3.22
+    restart: "no"
+    environment:
+      PAINEL_VERSAO: ${PAINEL_VERSAO:-c49c885843efaf3e05df936b6fdc8a6adcc743e9}
+    volumes: ["site:/site"]
+    command:
+      - sh
+      - -euc
+      - |
+        pasta=/tmp/painel
+        mkdir -p $$pasta
+        wget -q -O /tmp/painel.tgz "https://codeload.github.com/C4rlosVn/painel-portobelov2/tar.gz/$$PAINEL_VERSAO"
+        tar -xzf /tmp/painel.tgz -C $$pasta --strip-components=1
+        # Só o que o site usa: documentação e testes ficam de fora.
+        rm -rf /site/*
+        for item in index.html sw.js manifest.webmanifest assets css js vendor; do cp -r "$$pasta/$$item" /site/; done
+        echo "Versão $$PAINEL_VERSAO pronta."
+
+  web:
+    <<: *comum
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    depends_on: { arquivos: { condition: service_completed_successfully } }
+    cap_add: [NET_BIND_SERVICE] # o executável do Caddy exige, mesmo na porta 8080
+    mem_limit: 256m
+    ports: ["${PAINEL_PORTA:-8080}:8080"]
+    volumes: ["site:/srv:ro"]
+    configs: [{ source: caddyfile, target: /etc/caddy/Caddyfile }]
+    healthcheck: { test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"], interval: 30s, start_period: 10s, start_interval: 1s }
+
+configs:
+  caddyfile:
+    content: |
+      {
+      	admin off
+      	auto_https off
+      }
+      :8080 {
+      	root * /srv
+      	encode zstd gzip
+      	header {
+      		-Server
+      		X-Content-Type-Options nosniff
+      		X-Frame-Options DENY
+      		Referrer-Policy strict-origin-when-cross-origin
+      		Permissions-Policy "geolocation=(self), microphone=(self)"
+      		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://marine-api.open-meteo.com; frame-src https://www.openstreetmap.org"
+      	}
+      	@semcache path / /index.html /sw.js
+      	header @semcache Cache-Control no-cache
+      	@estaticos path /assets/* /css/* /js/* /vendor/*
+      	header @estaticos Cache-Control "public, max-age=3600"
+      	@manifesto path *.webmanifest
+      	header @manifesto Content-Type application/manifest+json
+      	file_server
+      }
+
+volumes:
+  site:

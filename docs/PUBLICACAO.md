@@ -75,6 +75,16 @@ Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; i
 Permissions-Policy: geolocation=(self), microphone=(self)
 ```
 
+## Na VPS (Docker)
+
+O arquivo `deploy/compose.yml` publica o site num servidor com Docker, isolado dos outros sistemas. Ele baixa do GitHub só os arquivos do site, no commit indicado em `PAINEL_VERSAO`, e serve na porta 8080 com compressão, cache e cabeçalhos de segurança já configurados.
+
+- **Pelo Gerenciador Docker da Hostinger:** projeto `painel-porto-belo`, com o conteúdo de `deploy/compose.yml`.
+- **Pelo terminal:** `docker compose -f deploy/compose.yml up -d --wait`.
+- **Atualizar:** envie as mudanças ao GitHub, troque o commit completo (40 caracteres) em `PAINEL_VERSAO` e publique o projeto de novo.
+
+A porta 8080 responde só em HTTP. Nela os telefones, a busca por texto e o chamado funcionam, mas GPS, busca por voz e uso sem internet não. Para liberar tudo, coloque um proxy com HTTPS na frente, apontando para `127.0.0.1:8080`. O repositório precisa continuar público, porque o servidor baixa os arquivos sem senha.
+
 ## Conferir depois de publicar
 
 - [ ] Abre com `https://` e sem aviso de segurança.
